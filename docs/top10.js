@@ -55,18 +55,29 @@ function listHTML(list) {
 }
 
 function detailHTML(x, r) {
-  return `<a class="back" href="#">‹ Top 10</a><section class="card detail">
-    <div class="top"><span class="rk">${x.rang}</span><span class="nm">${esc(x.nom || r?.nom || x.ticker)}</span><span class="tk">${esc(x.ticker)}</span>
-      <span class="px">${fx(r?.cours)} <span class="tk">${esc(r?.devise || "")}</span></span><span class="ch ${r?.variation_1j_pct >= 0 ? "up" : "dn"}">${pc(r?.variation_1j_pct, 2)}</span></div>
-    <div class="meta">${r?.statut ? `<span class="st ${ST[r.statut] || ""}">${esc(r.statut)}</span>` : ""}
-      <span class="score">QD <b>${r?.score ?? "–"}</b><i><b style="width:${r?.score || 0}%"></b></i></span>
-      <span>Support d'achat <b>${r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–"}</b></span>
-      <span>Distance <b>${r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %"}</b></span>
-      <span>Baisse <b>${pc(r?.baisse_au_creux_pct)}</b></span>
-      <span>Invalidation <b class="dn">${r?.invalidation != null ? fx(r.invalidation) : "–"}</b></span>${r?.prochains_resultats ? `<span>Résultats <b>${esc(r.prochains_resultats)}</b></span>` : ""}</div>
-    <div class="chart" data-t="${esc(x.ticker)}"></div>
-    ${x.pourquoi ? `<div class="why">${esc(x.pourquoi)}</div>` : ""}
-    <div class="meta"><a href="terminal.html#a/${encodeURIComponent(x.ticker)}">Analyse détaillée dans le terminal ›</a></div>
+  const v = r?.variation_1j_pct, cls = v == null ? "" : v >= 0 ? "up" : "dn";
+  const kv = (k, val, c = "") => `<div class="kv"><span>${k}</span><i></i><b class="${c}">${val}</b></div>`;
+  const tkb = String(x.ticker).replace(/\.[A-Z]+$/, ""), mk = (String(x.ticker).match(/\.([A-Z]+)$/) || [, "US"])[1];
+  return `<section class="sec">
+    <div class="secbar"><a class="back" href="#">‹ Top 10</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
+      <span class="secnm">${esc(x.nom || r?.nom || x.ticker)}</span>
+      ${x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(x.verdict)}</span>` : ""}${x.resultats_14j ? ` <span class="v rs">résultats</span>` : ""}</div>
+    <div class="quote"><span class="last">${fx(r?.cours)}</span><span class="ch ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(r?.variation_1j, 2) + "  " + (v > 0 ? "+" : "") + fx(v, 2) + "%"}</span>
+      <span class="cur">${esc(r?.devise || "")} · clôture ${esc(r?.date_cours ? r.date_cours.slice(8, 10) + "/" + r.date_cours.slice(5, 7) : "")}</span>
+      <span class="rng">${["3M", "6M", "1A", "2A"].map(k => `<button data-r="${k}"${k === "1A" ? ' class="on"' : ""}>${k}</button>`).join("")}</span></div>
+    <div class="chart big" data-t="${esc(x.ticker)}"></div>
+    <div class="grid">
+      ${kv("Support d'achat", r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–", "up")}
+      ${kv("Distance au support", r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %")}
+      ${kv("Invalidation", r?.invalidation != null ? fx(r.invalidation) : "–", "dn")}
+      ${kv("Statut", esc(r?.statut || "–"), ST[r?.statut] === "in" ? "up" : "")}
+      ${kv("Baisse au creux", pc(r?.baisse_au_creux_pct))}
+      ${kv("Quality Score", r?.score ?? "–", "amb")}
+      ${kv("Haut / bas du jour", `${fx(r?.haut_1j)} / ${fx(r?.bas_1j)}`)}
+      ${kv("Prochains résultats", esc(r?.prochains_resultats || "–"))}
+    </div>
+    ${x.pourquoi ? `<div class="why"><span class="amb">Analyse</span> ${esc(x.pourquoi)}</div>` : ""}
+    <div class="lnk"><a href="terminal.html#a/${encodeURIComponent(x.ticker)}">Analyse détaillée dans le terminal ›</a></div>
   </section>`;
 }
 
@@ -77,18 +88,25 @@ class SupportBand {
   updateAllViews() {}
   paneViews() {
     const self = this;
-    return [{zOrder: () => "bottom", renderer: () => ({draw(target) {
+    const view = (z, label) => ({zOrder: () => z, renderer: () => ({draw(target) {
       if (!self.s) return;
       const y1 = self.s.priceToCoordinate(self.z.haut), y2 = self.s.priceToCoordinate(self.z.bas);
       if (y1 == null || y2 == null) return;
       target.useBitmapCoordinateSpace(({context: c, bitmapSize: B, verticalPixelRatio: v, horizontalPixelRatio: h}) => {
-        const top = Math.round(Math.min(y1, y2) * v), bot = Math.round(Math.max(y1, y2) * v);
-        c.fillStyle = "rgba(131,181,141,.26)"; c.fillRect(0, top, B.width, Math.max(2, bot - top));
-        c.fillStyle = "rgba(131,181,141,.8)"; c.fillRect(0, top, B.width, Math.max(1, Math.round(v))); c.fillRect(0, bot, B.width, Math.max(1, Math.round(v)));
-        if (top > 16 * v) { c.font = `${Math.round(10.5 * v)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-          c.fillStyle = "#83B58D"; c.fillText(self.label, 6 * h, top - 5 * v); }
+        const top = Math.round(Math.min(y1, y2) * v), bot = Math.round(Math.max(y1, y2) * v), lw = Math.max(1, Math.round(v));
+        if (!label) {   // la bande, sous les bougies
+          c.fillStyle = "rgba(79,209,122,.16)"; c.fillRect(0, top, B.width, Math.max(2, bot - top));
+          c.fillStyle = "rgba(79,209,122,.75)"; c.fillRect(0, top, B.width, lw); c.fillRect(0, bot, B.width, lw);
+          return;
+        }
+        if (top < 22 * v) return;   // l'étiquette, au-dessus des bougies
+        c.font = `${Math.round(11.5 * v)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        const tw = c.measureText(self.label).width, x0 = 8 * h, pad = 5 * h;
+        c.fillStyle = "#000"; c.fillRect(x0 - pad, top - 19 * v, tw + 2 * pad, 16 * v);
+        c.fillStyle = "#4FD17A"; c.fillText(self.label, x0, top - 6 * v);
       });
-    }})}];
+    }})});
+    return [view("bottom", false), view("top", true)];
   }
 }
 
@@ -99,31 +117,40 @@ function estSupport(z) {
 
 async function drawChart(el, row) {
   const a = await get(`data/actifs/${encodeURIComponent(el.dataset.t)}.json`);
-  const bars = (a?.bougies?.["1D"] || []).slice(-250);
-  if (!bars.length || !window.LightweightCharts) { el.innerHTML = '<div class="empty" style="padding:20px">Pas de cours.</div>'; return; }
+  const all = a?.bougies?.["1D"] || [];
+  if (!all.length || !window.LightweightCharts) { el.innerHTML = '<div class="empty" style="padding:20px">Pas de cours.</div>'; return; }
   const C = LightweightCharts;
   const ch = C.createChart(el, {width: el.clientWidth, height: el.clientHeight,
-    layout: {background: {color: "#101310"}, textColor: "#929A90", fontSize: 10, attributionLogo: false},
-    grid: {vertLines: {visible: false}, horzLines: {color: "#181d18"}}, rightPriceScale: {borderVisible: false, scaleMargins: {top: .08, bottom: .12}},
-    timeScale: {borderVisible: false, rightOffset: 4}, crosshair: {mode: C.CrosshairMode.Normal},
+    layout: {background: {color: "#000000"}, textColor: "#8B9095", fontSize: 11, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", attributionLogo: false},
+    grid: {vertLines: {visible: false}, horzLines: {visible: false}},
+    rightPriceScale: {borderVisible: false, scaleMargins: {top: .06, bottom: .06}},
+    timeScale: {borderVisible: false, rightOffset: 3, fixLeftEdge: true},
+    crosshair: {mode: C.CrosshairMode.Normal,
+      vertLine: {color: "#3a3f44", width: 1, style: C.LineStyle.Solid, labelBackgroundColor: "#22262a"},
+      horzLine: {color: "#3a3f44", width: 1, style: C.LineStyle.Solid, labelBackgroundColor: "#22262a"}},
     kineticScroll: {touch: true, mouse: true},
     // glisser à l'horizontale = graphique, à la verticale = la page : pas de conflit au doigt
     handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
     handleScale: {pinch: true, mouseWheel: true, axisPressedMouseMove: true, axisDoubleClickReset: true}});
-  const s = ch.addCandlestickSeries({upColor: "#83B58D", downColor: "#C77D78", borderVisible: false, wickUpColor: "#83B58D", wickDownColor: "#C77D78", priceLineColor: "#E5E9E1"});
-  s.setData(bars.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
+  const s = ch.addCandlestickSeries({upColor: "#4FD17A", downColor: "#F0544F", borderVisible: false, wickUpColor: "#4FD17A", wickDownColor: "#F0544F",
+    priceLineVisible: false, lastValueVisible: true});
+  s.setData(all.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
   // un seul support d'achat : la zone sous le cours qui a vraiment servi de support (rebonds sur des plus bas)
   const z = (a.zones_critiques || []).filter(z => !z.cassee && z.bas <= a.cours && estSupport(z))
     .sort((x, y) => y.haut - x.haut)[0];
   if (z) {
-    s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
+    s.createPriceLine({price: z.invalidation, color: "#F0544F", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
     s.applyOptions({autoscaleInfoProvider: orig => { const r = orig(); if (!r) return r;
       r.priceRange.minValue = Math.min(r.priceRange.minValue, z.invalidation * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, z.haut); return r; }});
-    // dessinée dans le graphique lui-même (même image que les bougies) : suit le zoom et le doigt sans décalage
-    s.attachPrimitive(new SupportBand(z, `Support d'achat · ${z.types.filter(k => k === "bas").length} rebonds`));
+    s.attachPrimitive(new SupportBand(z, `SUPPORT D'ACHAT · ${z.types.filter(k => k === "bas").length} REBONDS`));
   }
   new ResizeObserver(() => ch.applyOptions({width: el.clientWidth, height: el.clientHeight})).observe(el);
-  ch.timeScale().fitContent();
+  // périodes façon terminal
+  const N = {"3M": 63, "6M": 126, "1A": 252, "2A": all.length};
+  const show = k => { const n = Math.min(all.length, N[k]); ch.timeScale().setVisibleLogicalRange({from: all.length - n - .5, to: all.length + 2});
+    document.querySelectorAll(".rng button").forEach(b => b.classList.toggle("on", b.dataset.r === k)); };
+  document.querySelectorAll(".rng button").forEach(b => b.onclick = () => show(b.dataset.r));
+  show(innerWidth < 600 ? "6M" : "1A");
 }
 
 let LIST = [], BYT = {};
@@ -132,6 +159,7 @@ function render() {
   const m = h.match(/^t\/(.+)$/), el = document.getElementById("list");
   const x = m && LIST.find(y => y.ticker === m[1]);
   document.getElementById("note").style.display = x ? "none" : "";
+  document.body.classList.toggle("is-detail", !!x);
   if (x) { el.innerHTML = detailHTML(x, BYT[x.ticker]); drawChart(el.querySelector(".chart"), BYT[x.ticker]); }
   else el.innerHTML = listHTML(LIST);
   scrollTo(0, 0);
