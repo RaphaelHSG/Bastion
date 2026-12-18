@@ -15,7 +15,7 @@
 :root{--bg:#000;--bar:#22262a;--bar2:#16181b;--bd:#2a2e33;--tx:#E8EAEC;--tx2:#8B9095;--amb:#FB8B1E;--up:#4FD17A;--dn:#F0544F;
   --f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 var(--f);-webkit-font-smoothing:antialiased;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:inherit}
@@ -35,8 +35,18 @@ header .right{margin-left:auto;text-align:right;color:var(--tx2);font:12px var(-
 .note b{color:var(--amb);font-weight:500}
 main{max-width:none;margin:0}
 .empty{padding:60px 20px;color:var(--tx2)}
+/* bandeau de cours qui défile */
+.tape{position:relative;overflow:hidden;border-bottom:1px solid var(--bd);background:#050607;height:34px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tape .trk{position:absolute;top:0;left:0;display:flex;white-space:nowrap;height:34px;align-items:center;will-change:transform;animation:tape var(--dur,120s) linear infinite}
+.tape:hover .trk,.tape:active .trk{animation-play-state:paused}
+.tape span.q{font:13px var(--m);padding:0 18px;border-right:1px solid #1a1d21;cursor:default}
+.tape span.q b{color:var(--amb);font-weight:500;margin-right:8px}.tape span.q i{font-style:normal;margin-left:8px}
+.tape span.q.t10{cursor:pointer}.tape span.q.t10 b::before{content:"★ ";color:var(--amb)}
+@keyframes tape{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.tape .trk{animation-duration:600s}}
 /* liste */
-.wl{margin:16px 20px 8px;background:#000;border:1px solid var(--bd);border-radius:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wl{margin:16px 20px 8px;background:#000;border:1px solid var(--bd);border-radius:2px;overflow:hidden}
 .wl table{width:100%;border-collapse:collapse;font:15px/1 var(--m);font-variant-numeric:tabular-nums}
 .wl th{background:var(--bar);color:#C9CDD2;font:500 13px var(--f);text-align:left;padding:11px 14px;white-space:nowrap;border-right:1px solid #33383d}
 .wl th:first-child{color:var(--amb)}
@@ -46,7 +56,7 @@ main{max-width:none;margin:0}
 .wl tbody tr:nth-child(even){background:#07080a}
 .wl tbody tr:hover,.wl tbody tr:active{background:#1a1d21}
 .wl .n{text-align:right}
-.wl td.nm{color:var(--amb);font-family:var(--f);font-size:16px;font-weight:500;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.wl td.nm{color:var(--amb);font-family:var(--f);font-size:16px;font-weight:500;max-width:240px;overflow:hidden;text-overflow:ellipsis}
 .wl .rk{color:#C9CDD2;font:12px var(--m)}
 .wl .tk{color:var(--amb);opacity:.7;font-size:12px}
 .wl td.sp{padding:0 6px;border-left:1px solid #15171a;border-right:1px solid #15171a}.wl svg{display:block}
@@ -55,6 +65,7 @@ main{max-width:none;margin:0}
 .wl .st2{font-size:11.5px;color:#8a918a}.wl .st2.in{color:var(--up)}.wl .st2.near{color:#BFE3C8}.wl .st2.inv{color:var(--dn)}
 .v{display:inline-block;font:11.5px var(--m);padding:2px 7px;border-radius:2px;border:1px solid #3a403a;color:#C9CDD2}
 .v.ok{color:#04110a;background:var(--up);border-color:var(--up)}.v.pr{color:var(--up);border-color:var(--up)}.v.rs{color:var(--amb);border-color:var(--amb)}
+.wl .ds{display:block;color:var(--tx2);font:11.5px var(--m);margin-top:4px;overflow:hidden;text-overflow:ellipsis}
 .wl .mv{color:#C9CDD2;font:11px var(--m)}
 /* fiche titre */
 .sec{padding:0 0 20px}
@@ -82,8 +93,8 @@ body.is-detail footer{display:none}
 /* app sur l'écran d'accueil : iPadOS floute une bande sous la barre d'état ; on y laisse un espace noir */
 @media (display-mode: standalone){body{padding-top:calc(env(safe-area-inset-top) + 34px)}
   body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 34px);background:#000;z-index:50}}
-@media (max-width:1300px){.wl .hide-l{display:none}}
-@media (max-width:820px){.wl .hide-m{display:none}}
+@media (max-width:1500px){.wl .hide-l{display:none}}
+@media (max-width:1150px){.wl .hide-m{display:none}}
 @media (max-width:520px){header{padding:9px 12px}header .sub{display:none}.fn,.note{padding-left:12px;padding-right:12px}.right .hide-s{display:none}
   .wl{margin:10px 6px}.wl .hide-s{display:none}.wl td{padding:0 8px;height:56px}.wl th{padding:9px 8px}.wl td.nm{max-width:120px;font-size:15px}.wl td.sp svg{width:56px}.wl table{font-size:14px}
   .secbar,.quote{padding-left:12px;padding-right:12px}.quote .last{font-size:26px}.rng{margin-left:0;width:100%}.rng button{flex:1}
@@ -93,11 +104,12 @@ body.is-detail footer{display:none}
 <body>
 <header><img src="icon-192.png?v=4" alt=""><div><h1>BASTION</h1><div class="sub">Top 10 Quality Dips · zones critiques</div></div><div class="right" id="when"></div></header>
 <nav class="fn"><a class="on" href="#"><b>1)</b>Top 10</a><span class="cmd">TOP10 &lt;GO&gt;</span></nav>
+<div class="tape" id="tape"></div>
 <div class="note" id="note"></div>
 <main id="list"><div class="empty">Chargement…</div></main>
 <footer>Cours Yahoo Finance, clôtures différées, pas de temps réel. Touche un titre pour ouvrir son graphique : support d'achat en vert (la zone où le cours a rebondi plusieurs fois), invalidation en tirets rouges.
   Recherche uniquement, Bastion n'achète rien, ce n'est pas un conseil financier. · Graphiques : <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script src="top10.js?v=15"></script>
+<script src="top10.js?v=17"></script>
 </body>
 </html>

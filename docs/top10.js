@@ -39,7 +39,8 @@ function rowHTML(x, r) {
   const d = r?.date_cours ? r.date_cours.slice(8, 10) + "/" + r.date_cours.slice(5, 7) : "–";
   const bar = Math.min(100, Math.abs(v || 0) / 3 * 100);
   return `<tr onclick="location.hash='t/${encodeURIComponent(x.ticker)}'">
-    <td class="nm"><span class="rk">${x.rang})</span> ${esc(x.nom || r?.nom || x.ticker)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv">${esc(x.mouvement)}</span>` : ""}</td>
+    <td class="nm">${(() => { const full = r?.nom || x.nom || x.ticker, m = full.match(/^(.*?)\s*\((.+)\)$/);
+      return `<span class="rk">${x.rang})</span> ${esc(m ? m[1] : full)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv hide-s">${esc(x.mouvement)}</span>` : ""}${m ? `<span class="ds">${esc(m[2])}</span>` : ""}`; })()}</td>
     <td class="tk hide-s">${esc(x.ticker)}</td>
     <td class="sp hide-s">${spark(r)}</td>
     <td class="n">${fx(r?.cours)}</td>
@@ -167,6 +168,7 @@ function render() {
   const m = h.match(/^t\/(.+)$/), el = document.getElementById("list");
   const x = m && LIST.find(y => y.ticker === m[1]);
   document.getElementById("note").style.display = x ? "none" : "";
+  document.getElementById("tape").style.display = x ? "none" : "";
   document.body.classList.toggle("is-detail", !!x);
   if (x) { el.innerHTML = detailHTML(x, BYT[x.ticker]); drawChart(el.querySelector(".chart"), BYT[x.ticker]); }
   else el.innerHTML = listHTML(LIST);
@@ -186,6 +188,22 @@ addEventListener("hashchange", render);
   document.getElementById("note").innerHTML = ia.length
     ? `Classement de Claude du ${esc(top.date)}, à partir des zones critiques et d'une vérification des fondamentaux sur le web.`
     : `<b>Classement technique provisoire</b> : le Top 10 de Claude n'est pas encore disponible. En attendant, ce sont les 10 meilleurs scores parmi les baisses de 15 % ou plus proches de leur zone.`;
+  tape(scan);
   render();
 })();
+
+// bandeau de tous les cours suivis (clôtures différées), qui défile en continu ; ★ = dans le Top 10
+function tape(scan) {
+  const rows = scan.lignes.filter(r => r.cours != null);
+  if (!rows.length) return;
+  const inTop = new Set(LIST.map(x => x.ticker));
+  const item = r => { const v = r.variation_1j_pct, c = v == null ? "" : v >= 0 ? "up" : "dn";
+    return `<span class="q${inTop.has(r.ticker) ? " t10" : ""}" data-t="${esc(r.ticker)}"><b>${esc(r.ticker)}</b>${fx(r.cours)}<i class="${c}">${v == null ? "" : (v > 0 ? "▲ +" : "▼ ") + fx(v, 2) + "%"}</i></span>`; };
+  const html = rows.map(item).join("");
+  const el = document.getElementById("tape");
+  el.innerHTML = `<div class="trk">${html}${html}</div>`;
+  const trk = el.firstChild;
+  trk.style.setProperty("--dur", Math.max(60, rows.length * 2.2) + "s");
+  trk.addEventListener("click", e => { const q = e.target.closest(".q.t10"); if (q) location.hash = "t/" + encodeURIComponent(q.dataset.t); });
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
