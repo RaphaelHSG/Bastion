@@ -1,0 +1,510 @@
+{
+ "_note": "Marques connues. Ajoute ou retire des lignes librement. secteur = ETF sectoriel US SPDR utilisé comme référence (approximation pour les titres hors US). Jamais de ticker .MI (Milan).",
+ "titres": [
+  {
+   "ticker": "NESN.SW",
+   "nom": "Nestlé",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "ROG.SW",
+   "nom": "Roche",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "NOVN.SW",
+   "nom": "Novartis",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "LISN.SW",
+   "nom": "Lindt & Sprüngli",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "GIVN.SW",
+   "nom": "Givaudan",
+   "secteur": "XLB"
+  },
+  {
+   "ticker": "CFR.SW",
+   "nom": "Richemont",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "UHR.SW",
+   "nom": "Swatch",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "SIKA.SW",
+   "nom": "Sika",
+   "secteur": "XLB"
+  },
+  {
+   "ticker": "SCHP.SW",
+   "nom": "Schindler",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "PGHN.SW",
+   "nom": "Partners Group",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "STMN.SW",
+   "nom": "Straumann",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "SOON.SW",
+   "nom": "Sonova",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "ALC.SW",
+   "nom": "Alcon",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "GEBN.SW",
+   "nom": "Geberit",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "KNIN.SW",
+   "nom": "Kuehne+Nagel",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "LONN.SW",
+   "nom": "Lonza",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "VACN.SW",
+   "nom": "VAT Group",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "GALD.SW",
+   "nom": "Galderma",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "ONON",
+   "nom": "On Holding",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "MC.PA",
+   "nom": "LVMH",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "RMS.PA",
+   "nom": "Hermès",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "OR.PA",
+   "nom": "L'Oréal",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "AI.PA",
+   "nom": "Air Liquide",
+   "secteur": "XLB"
+  },
+  {
+   "ticker": "EL.PA",
+   "nom": "EssilorLuxottica",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "SU.PA",
+   "nom": "Schneider Electric",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "DSY.PA",
+   "nom": "Dassault Systèmes",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "ASML.AS",
+   "nom": "ASML",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "ADYEN.AS",
+   "nom": "Adyen",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "HEIA.AS",
+   "nom": "Heineken",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "WKL.AS",
+   "nom": "Wolters Kluwer",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "ADS.DE",
+   "nom": "Adidas",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "SAP.DE",
+   "nom": "SAP",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "NOVO-B.CO",
+   "nom": "Novo Nordisk",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "ITX.MC",
+   "nom": "Inditex",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "DGE.L",
+   "nom": "Diageo",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "REL.L",
+   "nom": "RELX",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "LSEG.L",
+   "nom": "London Stock Exchange",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "RACE",
+   "nom": "Ferrari (NYSE)",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "SPOT",
+   "nom": "Spotify",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "AAPL",
+   "nom": "Apple",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "MSFT",
+   "nom": "Microsoft",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "GOOGL",
+   "nom": "Alphabet",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "AMZN",
+   "nom": "Amazon",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "META",
+   "nom": "Meta",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "NVDA",
+   "nom": "Nvidia",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "NFLX",
+   "nom": "Netflix",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "ADBE",
+   "nom": "Adobe",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "CRM",
+   "nom": "Salesforce",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "INTU",
+   "nom": "Intuit",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "NOW",
+   "nom": "ServiceNow",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "AVGO",
+   "nom": "Broadcom",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "TSM",
+   "nom": "TSMC",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "TXN",
+   "nom": "Texas Instruments",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "V",
+   "nom": "Visa",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "MA",
+   "nom": "Mastercard",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "AXP",
+   "nom": "American Express",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "SPGI",
+   "nom": "S&P Global",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "MCO",
+   "nom": "Moody's",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "MSCI",
+   "nom": "MSCI",
+   "secteur": "XLF"
+  },
+  {
+   "ticker": "COST",
+   "nom": "Costco",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "WMT",
+   "nom": "Walmart",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "KO",
+   "nom": "Coca-Cola",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "PEP",
+   "nom": "PepsiCo",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "PG",
+   "nom": "Procter & Gamble",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "CL",
+   "nom": "Colgate-Palmolive",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "MNST",
+   "nom": "Monster Beverage",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "HSY",
+   "nom": "Hershey",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "MDLZ",
+   "nom": "Mondelez",
+   "secteur": "XLP"
+  },
+  {
+   "ticker": "HD",
+   "nom": "Home Depot",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "NKE",
+   "nom": "Nike",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "SBUX",
+   "nom": "Starbucks",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "MCD",
+   "nom": "McDonald's",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "LULU",
+   "nom": "Lululemon",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "DECK",
+   "nom": "Deckers (Hoka, UGG)",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "CMG",
+   "nom": "Chipotle",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "BKNG",
+   "nom": "Booking",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "ABNB",
+   "nom": "Airbnb",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "UBER",
+   "nom": "Uber",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "DIS",
+   "nom": "Disney",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "TSCO",
+   "nom": "Tractor Supply",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "ULTA",
+   "nom": "Ulta Beauty",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "ISRG",
+   "nom": "Intuitive Surgical",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "LLY",
+   "nom": "Eli Lilly",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "JNJ",
+   "nom": "Johnson & Johnson",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "ZTS",
+   "nom": "Zoetis",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "IDXX",
+   "nom": "IDEXX",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "TMO",
+   "nom": "Thermo Fisher",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "ACN",
+   "nom": "Accenture",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "ADP",
+   "nom": "ADP",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "CPRT",
+   "nom": "Copart",
+   "secteur": "XLI"
+  },
+  {
+   "ticker": "6758.T",
+   "nom": "Sony",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "7974.T",
+   "nom": "Nintendo",
+   "secteur": "XLC"
+  },
+  {
+   "ticker": "7203.T",
+   "nom": "Toyota",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "6861.T",
+   "nom": "Keyence",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "9983.T",
+   "nom": "Fast Retailing (Uniqlo)",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "7309.T",
+   "nom": "Shimano",
+   "secteur": "XLY"
+  },
+  {
+   "ticker": "7741.T",
+   "nom": "Hoya",
+   "secteur": "XLV"
+  },
+  {
+   "ticker": "8035.T",
+   "nom": "Tokyo Electron",
+   "secteur": "XLK"
+  },
+  {
+   "ticker": "4911.T",
+   "nom": "Shiseido",
+   "secteur": "XLP"
+  }
+ ]
+}

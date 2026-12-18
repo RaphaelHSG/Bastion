@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bastion</title>
+<meta name="theme-color" content="#0E1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bastion">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0E1116;--card:#161B22;--line:#262D36;--txt:#E6EDF3;--mut:#8B949E;--acc:#4FD1A5;--warn:#E8B04B;--bad:#F2726B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);z-index:2}
+header h1{margin:0;font-size:20px;letter-spacing:.5px}header small{color:var(--mut)}
+main{padding:12px 16px;max-width:720px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:14px 0;font-size:15px}
+nav button.on{color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mut{color:var(--mut);font-size:14px}.big{font-size:18px;font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.tag.ok{color:var(--acc);border-color:var(--acc)}.tag.w{color:var(--warn);border-color:var(--warn)}.tag.b{color:var(--bad);border-color:var(--bad)}
+.alert{border-left:3px solid var(--warn);padding:6px 10px;margin:8px 0;background:#1d1a12;border-radius:6px;font-size:14px}
+.zone{font-size:14px;padding:4px 0;border-top:1px dashed var(--line)}
+.md h1,.md h2{font-size:19px;margin:22px 0 8px}.md h3{font-size:17px;margin:18px 0 6px}.md h4{font-size:15px}
+.md a{color:var(--acc);word-break:break-word}.md ul{padding-left:20px}.md li{margin:3px 0}
+.md code{background:#0b0e12;padding:1px 4px;border-radius:4px}.md hr{border:0;border-top:1px solid var(--line)}
+.md table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}.md td,.md th{border:1px solid var(--line);padding:4px 6px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.empty{color:var(--mut);text-align:center;padding:40px 10px}
+select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px}
+</style>
+</head>
+<body>
+<header><h1>Bastion</h1><small id="sub">Quality Dip</small></header>
+<main id="app"><div class="empty">Chargement…</div></main>
+<nav>
+  <button data-v="rapport" class="on">Rapport</button>
+  <button data-v="suivi">Suivi</button>
+  <button data-v="positions">Positions</button>
+</nav>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+ "_note": "Tes lignes détenues. Exemple : {\"ticker\": \"NKE\", \"date_entree\": \"2027-01-15\", \"prix_entree\": 61.2, \"zone_entree\": [58.5, 60.4], \"investi_chf\": 200}",
+ "lignes": []
+}

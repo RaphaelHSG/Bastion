@@ -1,0 +1,74 @@
+name: Bastion
+
+on:
+  schedule:
+    - cron: "0 17 * * 0"      # rapport « top » : dimanche 18h (heure suisse en hiver)
+    - cron: "30 22 * * 1-5"   # suivi : chaque soir après la clôture US
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "top = rapport complet avec Claude, suivi = contrôle des zones et alertes"
+        type: choice
+        options: [top, suivi]
+        default: top
+  push:
+    branches: [main]
+    paths: ["docs/**", "!docs/data/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bastion
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Analyse
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BASTION_MODEL: ${{ vars.BASTION_MODEL || 'claude-opus-5-5' }}
+          BASTION_EFFORT: ${{ vars.BASTION_EFFORT || 'high' }}
+          BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '40' }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 17 * * 0' && 'top' || 'suivi') }}
+        run: python run.py "$MODE"
+      - name: Enregistrer
+        run: |
+          git config user.name "bastion bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data
+          git diff --cached --quiet || git commit -m "Bastion $MODE du $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+        env:
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 17 * * 0' && 'top' || 'suivi') }}
+
+  deploy:
+    needs: [run]
+    if: always() && (needs.run.result == 'success' || needs.run.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
