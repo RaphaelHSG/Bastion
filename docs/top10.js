@@ -42,6 +42,28 @@ function detailHTML(x, r) {
   </section>`;
 }
 
+class SupportBand {
+  constructor(z, label) { this.z = z; this.label = label; }
+  attached({series}) { this.s = series; }
+  detached() { this.s = null; }
+  updateAllViews() {}
+  paneViews() {
+    const self = this;
+    return [{zOrder: () => "bottom", renderer: () => ({draw(target) {
+      if (!self.s) return;
+      const y1 = self.s.priceToCoordinate(self.z.haut), y2 = self.s.priceToCoordinate(self.z.bas);
+      if (y1 == null || y2 == null) return;
+      target.useBitmapCoordinateSpace(({context: c, bitmapSize: B, verticalPixelRatio: v, horizontalPixelRatio: h}) => {
+        const top = Math.round(Math.min(y1, y2) * v), bot = Math.round(Math.max(y1, y2) * v);
+        c.fillStyle = "rgba(131,181,141,.26)"; c.fillRect(0, top, B.width, Math.max(2, bot - top));
+        c.fillStyle = "rgba(131,181,141,.8)"; c.fillRect(0, top, B.width, Math.max(1, Math.round(v))); c.fillRect(0, bot, B.width, Math.max(1, Math.round(v)));
+        if (top > 16 * v) { c.font = `${Math.round(10.5 * v)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          c.fillStyle = "#83B58D"; c.fillText(self.label, 6 * h, top - 5 * v); }
+      });
+    }})}];
+  }
+}
+
 function estSupport(z) {
   const t = z.types || [], nb = t.filter(k => k === "bas").length;
   return nb >= 2 && (nb >= t.length - nb || t[t.length - 1] === "bas");
@@ -55,41 +77,24 @@ async function drawChart(el, row) {
   const ch = C.createChart(el, {width: el.clientWidth, height: el.clientHeight,
     layout: {background: {color: "#101310"}, textColor: "#929A90", fontSize: 10, attributionLogo: false},
     grid: {vertLines: {visible: false}, horzLines: {color: "#181d18"}}, rightPriceScale: {borderVisible: false, scaleMargins: {top: .08, bottom: .12}},
-    timeScale: {borderVisible: false}, crosshair: {mode: C.CrosshairMode.Magnet}});
+    timeScale: {borderVisible: false, rightOffset: 4}, crosshair: {mode: C.CrosshairMode.Normal},
+    kineticScroll: {touch: true, mouse: true},
+    // glisser à l'horizontale = graphique, à la verticale = la page : pas de conflit au doigt
+    handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
+    handleScale: {pinch: true, mouseWheel: true, axisPressedMouseMove: true, axisDoubleClickReset: true}});
   const s = ch.addCandlestickSeries({upColor: "#83B58D", downColor: "#C77D78", borderVisible: false, wickUpColor: "#83B58D", wickDownColor: "#C77D78", priceLineColor: "#E5E9E1"});
   s.setData(bars.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
-  // supports d'achat : zones sous le cours qui ont rebondi au moins 2 fois sur des plus bas (2 au maximum)
-  const sup = (a.zones_critiques || []).filter(z => !z.cassee && z.bas <= a.cours && estSupport(z))
-    .sort((x, y) => y.haut - x.haut).slice(0, 2);
-  const z = sup[0];
-  if (z) s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
-  if (sup.length) {
-    const lo = Math.min(...sup.map(x => x.invalidation)), hi = Math.max(...sup.map(x => x.haut));
+  // un seul support d'achat : la zone sous le cours qui a vraiment servi de support (rebonds sur des plus bas)
+  const z = (a.zones_critiques || []).filter(z => !z.cassee && z.bas <= a.cours && estSupport(z))
+    .sort((x, y) => y.haut - x.haut)[0];
+  if (z) {
+    s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
     s.applyOptions({autoscaleInfoProvider: orig => { const r = orig(); if (!r) return r;
-      r.priceRange.minValue = Math.min(r.priceRange.minValue, lo * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, hi); return r; }});
-    const bands = sup.map((x, i) => { const d = document.createElement("div"); d.className = "zone" + (i ? " z2" : "");
-      d.innerHTML = `<span>Support ${i ? "suivant" : "d'achat"} · ${(x.types || []).filter(k => k === "bas").length} rebonds</span>`; el.appendChild(d); return [d, x]; });
-    // recalé à chaque image : la bande suit le zoom, le glissement au doigt et l'échelle de prix
-    let last = "";
-    const place = () => {
-      if (!el.isConnected) return;
-      const W = el.clientWidth - ch.priceScale("right").width(), H = el.clientHeight - ch.timeScale().height();
-      const pos = bands.map(([d, x]) => [s.priceToCoordinate(x.haut), s.priceToCoordinate(x.bas)]);
-      const key = W + "," + H + "," + pos.flat().join(",");
-      if (key !== last) {
-        last = key;
-        bands.forEach(([d], i) => { const [y1, y2] = pos[i];
-          if (y1 == null || y2 == null) { d.style.display = "none"; return; }
-          const top = Math.max(0, y1), bot = Math.min(H, y2);
-          if (bot <= top) { d.style.display = "none"; return; }
-          Object.assign(d.style, {display: "", top: top + "px", height: Math.max(2, bot - top) + "px", width: W + "px"});
-          d.firstChild.style.display = y1 < 14 ? "none" : ""; });
-      }
-      requestAnimationFrame(place);
-    };
-    requestAnimationFrame(place);
-    new ResizeObserver(() => ch.applyOptions({width: el.clientWidth})).observe(el);
-  } else new ResizeObserver(() => ch.applyOptions({width: el.clientWidth})).observe(el);
+      r.priceRange.minValue = Math.min(r.priceRange.minValue, z.invalidation * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, z.haut); return r; }});
+    // dessinée dans le graphique lui-même (même image que les bougies) : suit le zoom et le doigt sans décalage
+    s.attachPrimitive(new SupportBand(z, `Support d'achat · ${z.types.filter(k => k === "bas").length} rebonds`));
+  }
+  new ResizeObserver(() => ch.applyOptions({width: el.clientWidth, height: el.clientHeight})).observe(el);
   ch.timeScale().fitContent();
 }
 
