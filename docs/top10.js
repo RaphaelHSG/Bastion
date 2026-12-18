@@ -77,7 +77,6 @@ function detailHTML(x, r) {
       ${kv("Prochains résultats", esc(r?.prochains_resultats || "–"))}
     </div>
     ${x.pourquoi ? `<div class="why"><span class="amb">Analyse</span> ${esc(x.pourquoi)}</div>` : ""}
-    <div class="lnk"><a href="terminal.html#a/${encodeURIComponent(x.ticker)}">Analyse détaillée dans le terminal ›</a></div>
   </section>`;
 }
 
