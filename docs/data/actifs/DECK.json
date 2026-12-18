@@ -3,7 +3,7 @@
  "devise": "USD",
  "bourse": "NYSE",
  "date_cours": "2026-12-18",
- "cours": 76.52,
+ "cours": 76.54,
  "plus_haut_52s": 122.29,
  "date_plus_haut": "2026-02-20",
  "creux_depuis": 71.44,
@@ -423,7 +423,7 @@
   "etalement_mois": 2.3,
   "solidite": 3.7
  },
- "distance_zone_sous_cours_pct": 10.46,
+ "distance_zone_sous_cours_pct": 10.48,
  "zone_resistance_au_dessus": {
   "bas": 76.8017,
   "haut": 78.12,
@@ -483,7 +483,7 @@
   "etalement_mois": 42.9,
   "solidite": 4.5
  },
- "distance_resistance_pct": 0.37,
+ "distance_resistance_pct": 0.35,
  "distance_plus_haut_avant_baisse_pct": 59.8,
  "signal": {
   "creux_plus_haut": false,
@@ -521,6 +521,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4680,8 +4681,8 @@
    74.83,
    76.685,
    74.6825,
-   76.5167,
-   1456565
+   76.535,
+   1490724
   ]
  ]
 }

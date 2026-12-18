@@ -3,18 +3,18 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 643.21,
+ "cours": 642.41,
  "plus_haut_52s": 714.97,
  "date_plus_haut": "2026-02-18",
  "creux_depuis": 443.6,
  "date_creux": "2026-06-30",
  "baisse_au_creux_pct": -38.0,
- "baisse_actuelle_pct": -10.0,
+ "baisse_actuelle_pct": -10.1,
  "sp500_meme_periode_pct": -7.8,
  "secteur_etf": "XLY",
  "secteur_meme_periode_pct": -9.5,
  "mm200": 547.63,
- "cours_vs_mm200_pct": 17.5,
+ "cours_vs_mm200_pct": 17.3,
  "zones_critiques": [
   {
    "bas": 491.98,
@@ -679,10 +679,10 @@
   "etalement_mois": 42.8,
   "solidite": 11.5
  },
- "distance_zone_sous_cours_pct": 16.2,
+ "distance_zone_sous_cours_pct": 16.1,
  "zone_resistance_au_dessus": null,
  "distance_resistance_pct": null,
- "distance_plus_haut_avant_baisse_pct": 11.2,
+ "distance_plus_haut_avant_baisse_pct": 11.3,
  "signal": {
   "creux_plus_haut": true,
   "cassure_resistance_locale": false,
@@ -719,6 +719,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4878,8 +4879,8 @@
    626.1,
    645.0,
    623.0,
-   643.21,
-   259723
+   642.405,
+   264831
   ]
  ]
 }

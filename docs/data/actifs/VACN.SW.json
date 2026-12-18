@@ -18,7 +18,7 @@
  "zones_critiques": [
   {
    "bas": 314.7371,
-   "haut": 324.8703,
+   "haut": 324.8704,
    "touches": 11,
    "dates": [
     "2022-01-28",
@@ -425,7 +425,7 @@
   },
   {
    "bas": 251.693,
-   "haut": 255.7139,
+   "haut": 255.7138,
    "touches": 4,
    "dates": [
     "2022-03-07",
@@ -617,6 +617,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

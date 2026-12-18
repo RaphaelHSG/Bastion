@@ -3,7 +3,7 @@
  "devise": "USD",
  "bourse": "NYSE",
  "date_cours": "2026-12-18",
- "cours": 591.08,
+ "cours": 591.35,
  "plus_haut_52s": 657.49,
  "date_plus_haut": "2026-12-09",
  "creux_depuis": 578.04,
@@ -401,7 +401,7 @@
   "etalement_mois": 12.0,
   "solidite": 7.5
  },
- "distance_zone_sous_cours_pct": 2.55,
+ "distance_zone_sous_cours_pct": 2.6,
  "zone_resistance_au_dessus": {
   "bas": 601.7594,
   "haut": 609.2,
@@ -445,7 +445,7 @@
   "etalement_mois": 7.8,
   "solidite": 4.2
  },
- "distance_resistance_pct": 1.81,
+ "distance_resistance_pct": 1.76,
  "distance_plus_haut_avant_baisse_pct": 11.2,
  "signal": {
   "creux_plus_haut": false,
@@ -474,7 +474,7 @@
   "zone": 15.0,
   "retracement": 12,
   "baisse_relative": 15.0,
-  "proximite": 11.2,
+  "proximite": 11.1,
   "price_action": 0,
   "multi_timeframe": 5,
   "mm200": 0
@@ -483,6 +483,7 @@
  "configuration": "Correction · support et résistance",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4642,8 +4643,8 @@
    579.59,
    594.1,
    578.04,
-   591.08,
-   526462
+   591.3544,
+   538031
   ]
  ]
 }

@@ -3,18 +3,18 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 184.3,
+ "cours": 184.36,
  "plus_haut_52s": 197.87,
  "date_plus_haut": "2026-11-09",
  "creux_depuis": 166.0,
  "date_creux": "2026-11-25",
  "baisse_au_creux_pct": -16.1,
- "baisse_actuelle_pct": -6.9,
+ "baisse_actuelle_pct": -6.8,
  "sp500_meme_periode_pct": -8.5,
  "secteur_etf": "XLY",
  "secteur_meme_periode_pct": -7.1,
  "mm200": 155.63,
- "cours_vs_mm200_pct": 18.4,
+ "cours_vs_mm200_pct": 18.5,
  "zones_critiques": [
   {
    "bas": 127.04,
@@ -655,7 +655,7 @@
   "etalement_mois": 55.0,
   "solidite": 10.5
  },
- "distance_zone_sous_cours_pct": 9.81,
+ "distance_zone_sous_cours_pct": 9.84,
  "zone_resistance_au_dessus": {
   "bas": 191.2864,
   "haut": 193.453,
@@ -693,8 +693,8 @@
   "etalement_mois": 57.8,
   "solidite": 7.5
  },
- "distance_resistance_pct": 3.79,
- "distance_plus_haut_avant_baisse_pct": 7.4,
+ "distance_resistance_pct": 3.76,
+ "distance_plus_haut_avant_baisse_pct": 7.3,
  "signal": {
   "creux_plus_haut": false,
   "cassure_resistance_locale": false,
@@ -722,7 +722,7 @@
   "zone": 21.0,
   "retracement": 20,
   "baisse_relative": 15.0,
-  "proximite": 0.3,
+  "proximite": 0.2,
   "price_action": 0,
   "multi_timeframe": 5,
   "mm200": 0
@@ -731,6 +731,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4890,8 +4891,8 @@
    182.48,
    186.26,
    181.1427,
-   184.3,
-   1772234
+   184.36,
+   1808555
   ]
  ]
 }

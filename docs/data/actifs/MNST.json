@@ -3,18 +3,18 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 44.8,
+ "cours": 44.84,
  "plus_haut_52s": 50.17,
  "date_plus_haut": "2026-07-17",
  "creux_depuis": 41.05,
  "date_creux": "2026-09-29",
  "baisse_au_creux_pct": -18.2,
- "baisse_actuelle_pct": -10.7,
+ "baisse_actuelle_pct": -10.6,
  "sp500_meme_periode_pct": -1.9,
  "secteur_etf": "XLP",
  "secteur_meme_periode_pct": -3.5,
  "mm200": 43.71,
- "cours_vs_mm200_pct": 2.5,
+ "cours_vs_mm200_pct": 2.6,
  "zones_critiques": [
   {
    "bas": 26.655,
@@ -639,7 +639,7 @@
   "etalement_mois": 10.1,
   "solidite": 5.3
  },
- "distance_zone_sous_cours_pct": 6.79,
+ "distance_zone_sous_cours_pct": 6.87,
  "zone_resistance_au_dessus": {
   "bas": 47.1912,
   "haut": 47.6655,
@@ -683,8 +683,8 @@
   "etalement_mois": 4.3,
   "solidite": 3.4
  },
- "distance_resistance_pct": 5.34,
- "distance_plus_haut_avant_baisse_pct": 12.0,
+ "distance_resistance_pct": 5.24,
+ "distance_plus_haut_avant_baisse_pct": 11.9,
  "signal": {
   "creux_plus_haut": true,
   "cassure_resistance_locale": false,
@@ -712,7 +712,7 @@
   "zone": 10.6,
   "retracement": 20,
   "baisse_relative": 15.0,
-  "proximite": 4.8,
+  "proximite": 4.7,
   "price_action": 5,
   "multi_timeframe": 5,
   "mm200": 0
@@ -721,6 +721,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4880,8 +4881,8 @@
    43.985,
    45.135,
    43.87,
-   44.8,
-   5571776
+   44.84,
+   5621779
   ]
  ]
 }

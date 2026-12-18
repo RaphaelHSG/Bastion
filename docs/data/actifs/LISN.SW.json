@@ -60,7 +60,7 @@
     "bas",
     "bas"
    ],
-   "touches_hebdo": 10,
+   "touches_hebdo": 9,
    "role": "ancienne résistance devenue support",
    "position": "au-dessus du cours",
    "mm200": false,
@@ -177,7 +177,7 @@
     }
    ],
    "etalement_mois": 49.7,
-   "solidite": 21.0
+   "solidite": 20.5
   },
   {
    "bas": 99188.1093,
@@ -475,7 +475,7 @@
     "haut",
     "haut"
    ],
-   "touches_hebdo": 4,
+   "touches_hebdo": 3,
    "role": "ancien support devenu résistance",
    "position": "au-dessus du cours",
    "mm200": false,
@@ -538,7 +538,7 @@
     }
    ],
    "etalement_mois": 50.0,
-   "solidite": 14.0
+   "solidite": 13.5
   },
   {
    "bas": 86000.0,
@@ -807,6 +807,7 @@
  "configuration": "Pas de zone valable",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

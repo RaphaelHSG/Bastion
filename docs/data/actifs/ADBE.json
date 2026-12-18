@@ -3,18 +3,18 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 202.68,
+ "cours": 202.42,
  "plus_haut_52s": 359.67,
  "date_plus_haut": "2025-12-23",
  "creux_depuis": 190.12,
  "date_creux": "2026-06-18",
  "baisse_au_creux_pct": -47.1,
- "baisse_actuelle_pct": -43.6,
+ "baisse_actuelle_pct": -43.7,
  "sp500_meme_periode_pct": -8.2,
  "secteur_etf": "XLK",
  "secteur_meme_periode_pct": -12.5,
  "mm200": 241.89,
- "cours_vs_mm200_pct": -16.2,
+ "cours_vs_mm200_pct": -16.3,
  "zones_critiques": [
   {
    "bas": 570.24,
@@ -465,8 +465,8 @@
   "etalement_mois": 7.5,
   "solidite": 0.1
  },
- "distance_resistance_pct": 14.17,
- "distance_plus_haut_avant_baisse_pct": 77.5,
+ "distance_resistance_pct": 14.32,
+ "distance_plus_haut_avant_baisse_pct": 77.7,
  "signal": {
   "creux_plus_haut": false,
   "cassure_resistance_locale": false,
@@ -503,6 +503,7 @@
  "configuration": "Pas de zone valable",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4662,8 +4663,8 @@
    202.29,
    205.005,
    201.1205,
-   202.6775,
-   1816123
+   202.4172,
+   1846672
   ]
  ]
 }

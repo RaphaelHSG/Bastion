@@ -528,7 +528,7 @@
     {
      "date": "2024-03-15",
      "type": "haut",
-     "hausse_21j": -0.0,
+     "hausse_21j": 0.0,
      "baisse_21j": -4.6
     },
     {
@@ -828,7 +828,7 @@
    {
     "date": "2024-03-15",
     "type": "haut",
-    "hausse_21j": -0.0,
+    "hausse_21j": 0.0,
     "baisse_21j": -4.6
    },
    {
@@ -897,6 +897,7 @@
  "configuration": "Tendance · support et résistance",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

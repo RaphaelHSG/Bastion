@@ -635,8 +635,8 @@
  },
  "distance_zone_sous_cours_pct": 1.59,
  "zone_resistance_au_dessus": {
-  "bas": 4372.32,
-  "haut": 4416.2629,
+  "bas": 4372.3198,
+  "haut": 4416.2628,
   "touches": 3,
   "dates": [
    "2022-01-03",
@@ -653,7 +653,7 @@
   "position": "au-dessus du cours",
   "mm200": false,
   "cassee": false,
-  "invalidation": 4284.8736,
+  "invalidation": 4284.8734,
   "reactions": [
    {
     "date": "2022-01-03",
@@ -715,6 +715,7 @@
  "configuration": "Tendance · ancienne résistance devenue support",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

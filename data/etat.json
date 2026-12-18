@@ -183,7 +183,7 @@
   },
   "NVDA": {
    "statut": "Emerging",
-   "score": 45
+   "score": 46
   },
   "NFLX": {
    "statut": "In Zone",
@@ -195,7 +195,7 @@
   },
   "CRM": {
    "statut": "In Zone",
-   "score": 70
+   "score": 71
   },
   "INTU": {
    "statut": "Emerging",
@@ -342,7 +342,7 @@
    "score": 55
   },
   "ZTS": {
-   "statut": "Near Zone",
+   "statut": "In Zone",
    "score": 56
   },
   "IDXX": {

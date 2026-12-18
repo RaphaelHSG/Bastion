@@ -3,18 +3,18 @@
  "devise": "USD",
  "bourse": "NYSE",
  "date_cours": "2026-12-18",
- "cours": 36.14,
+ "cours": 36.03,
  "plus_haut_52s": 41.42,
  "date_plus_haut": "2026-01-21",
  "creux_depuis": 27.31,
  "date_creux": "2026-10-23",
  "baisse_au_creux_pct": -34.1,
- "baisse_actuelle_pct": -12.7,
+ "baisse_actuelle_pct": -13.0,
  "sp500_meme_periode_pct": -7.7,
  "secteur_etf": "XLY",
  "secteur_meme_periode_pct": -12.8,
  "mm200": 33.76,
- "cours_vs_mm200_pct": 7.0,
+ "cours_vs_mm200_pct": 6.7,
  "zones_critiques": [
   {
    "bas": 40.2832,
@@ -489,7 +489,7 @@
   "etalement_mois": 56.0,
   "solidite": 9.5
  },
- "distance_zone_sous_cours_pct": 24.02,
+ "distance_zone_sous_cours_pct": 23.8,
  "zone_resistance_au_dessus": {
   "bas": 36.72,
   "haut": 37.5364,
@@ -565,8 +565,8 @@
   "etalement_mois": 35.6,
   "solidite": 11.0
  },
- "distance_resistance_pct": 1.6,
- "distance_plus_haut_avant_baisse_pct": 14.6,
+ "distance_resistance_pct": 1.9,
+ "distance_plus_haut_avant_baisse_pct": 14.9,
  "signal": {
   "creux_plus_haut": true,
   "cassure_resistance_locale": false,
@@ -603,6 +603,7 @@
  "configuration": "Quality Dip · support et résistance",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4762,8 +4763,8 @@
    34.69,
    36.285,
    34.6613,
-   36.14,
-   8269511
+   36.035,
+   8493033
   ]
  ]
 }

@@ -611,7 +611,7 @@
   "etalement_mois": 35.2,
   "solidite": 6.4
  },
- "distance_resistance_pct": 5.34,
+ "distance_resistance_pct": 5.35,
  "distance_plus_haut_avant_baisse_pct": 47.8,
  "signal": {
   "creux_plus_haut": false,
@@ -649,6 +649,7 @@
  "configuration": "Quality Dip · ancienne résistance devenue support",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4808,8 +4809,8 @@
    58.83,
    60.24,
    58.7185,
-   59.7201,
-   8470397
+   59.7178,
+   8955686
   ]
  ]
 }

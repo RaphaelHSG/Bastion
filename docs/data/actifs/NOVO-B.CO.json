@@ -176,7 +176,7 @@
   },
   {
    "bas": 502.8593,
-   "haut": 510.7151,
+   "haut": 510.715,
    "touches": 6,
    "dates": [
     "2023-04-26",
@@ -243,7 +243,7 @@
   },
   {
    "bas": 370.9208,
-   "haut": 376.1076,
+   "haut": 376.1075,
    "touches": 5,
    "dates": [
     "2022-04-11",
@@ -353,7 +353,7 @@
   },
   {
    "bas": 353.2168,
-   "haut": 359.4699,
+   "haut": 359.47,
    "touches": 4,
    "dates": [
     "2022-08-12",
@@ -545,6 +545,7 @@
  "configuration": "Quality Dip · support et résistance",
  "region": "Europe",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

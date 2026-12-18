@@ -575,6 +575,7 @@
  "configuration": "Tendance · ancienne résistance devenue support",
  "region": "Europe",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -1324,9 +1325,9 @@
   [
    "2025-04-22",
    43.9017,
-   44.4534,
-   43.8269,
-   44.4347,
+   44.4533,
+   43.8268,
+   44.4346,
    5375463
   ],
   [
@@ -4735,7 +4736,7 @@
    59.16,
    57.94,
    59.16,
-   3042018
+   3049996
   ]
  ]
 }

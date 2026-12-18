@@ -3,7 +3,7 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 61.67,
+ "cours": 61.65,
  "plus_haut_52s": 108.95,
  "date_plus_haut": "2026-04-16",
  "creux_depuis": 56.56,
@@ -459,7 +459,7 @@
   "etalement_mois": 28.3,
   "solidite": 1.9
  },
- "distance_resistance_pct": 7.01,
+ "distance_resistance_pct": 7.04,
  "distance_plus_haut_avant_baisse_pct": 76.7,
  "signal": {
   "creux_plus_haut": true,
@@ -481,7 +481,7 @@
   ]
  },
  "nom": "Netflix",
- "volume_relatif": 1.08,
+ "volume_relatif": 1.09,
  "statut": "In Zone",
  "score": 63,
  "score_detail": {
@@ -497,6 +497,7 @@
  "configuration": "Quality Dip · ancien support devenu résistance",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4656,8 +4657,8 @@
    60.89,
    62.265,
    60.4,
-   61.665,
-   19117606
+   61.645,
+   19422600
   ]
  ]
 }

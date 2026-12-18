@@ -3,7 +3,7 @@
  "devise": "USD",
  "bourse": "NasdaqGS",
  "date_cours": "2026-12-18",
- "cours": 91.79,
+ "cours": 91.65,
  "plus_haut_52s": 225.98,
  "date_plus_haut": "2025-12-18",
  "creux_depuis": 87.81,
@@ -14,7 +14,7 @@
  "secteur_etf": "XLY",
  "secteur_meme_periode_pct": -13.3,
  "mm200": 120.46,
- "cours_vs_mm200_pct": -23.8,
+ "cours_vs_mm200_pct": -23.9,
  "zones_critiques": [
   {
    "bas": 323.5,
@@ -489,8 +489,8 @@
   "etalement_mois": 1.6,
   "solidite": -0.9
  },
- "distance_resistance_pct": 18.97,
- "distance_plus_haut_avant_baisse_pct": 146.2,
+ "distance_resistance_pct": 19.15,
+ "distance_plus_haut_avant_baisse_pct": 146.6,
  "signal": {
   "creux_plus_haut": false,
   "cassure_resistance_locale": false,
@@ -527,6 +527,7 @@
  "configuration": "Pas de zone valable",
  "region": "US",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
@@ -4686,8 +4687,8 @@
    91.71,
    92.39,
    90.44,
-   91.785,
-   2073123
+   91.65,
+   2100554
   ]
  ]
 }

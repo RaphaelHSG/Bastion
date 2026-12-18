@@ -17,7 +17,7 @@
  "cours_vs_mm200_pct": 25.4,
  "zones_critiques": [
   {
-   "bas": 552.3489,
+   "bas": 552.349,
    "haut": 559.5765,
    "touches": 17,
    "dates": [
@@ -63,7 +63,7 @@
    "position": "sous le cours",
    "mm200": true,
    "cassee": false,
-   "invalidation": 541.3019,
+   "invalidation": 541.302,
    "reactions": [
     {
      "date": "2022-01-26",
@@ -173,7 +173,7 @@
   },
   {
    "bas": 484.0,
-   "haut": 499.927,
+   "haut": 499.9269,
    "touches": 16,
    "dates": [
     "2022-05-12",
@@ -704,7 +704,7 @@
    "solidite": 16.0
   },
   {
-   "bas": 461.3247,
+   "bas": 461.3248,
    "haut": 470.343,
    "touches": 9,
    "dates": [
@@ -734,7 +734,7 @@
    "position": "sous le cours",
    "mm200": false,
    "cassee": false,
-   "invalidation": 452.0982,
+   "invalidation": 452.0983,
    "reactions": [
     {
      "date": "2022-06-22",
@@ -903,6 +903,7 @@
  "configuration": "Tendance · résistance",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

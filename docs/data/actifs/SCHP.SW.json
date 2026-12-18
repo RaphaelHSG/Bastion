@@ -394,21 +394,23 @@
    "solidite": 10.5
   },
   {
-   "bas": 245.4795,
-   "haut": 249.6,
-   "touches": 5,
+   "bas": 222.0583,
+   "haut": 226.2553,
+   "touches": 6,
    "dates": [
-    "2024-11-06",
-    "2025-01-03",
-    "2025-04-07",
-    "2026-07-22",
-    "2026-09-14"
+    "2021-12-30",
+    "2024-03-22",
+    "2024-06-06",
+    "2024-07-15",
+    "2024-07-31",
+    "2024-09-06"
    ],
    "types": [
     "haut",
     "haut",
-    "bas",
-    "bas",
+    "haut",
+    "haut",
+    "haut",
     "bas"
    ],
    "touches_hebdo": 3,
@@ -416,41 +418,47 @@
    "position": "sous le cours",
    "mm200": false,
    "cassee": false,
-   "invalidation": 240.5699,
+   "invalidation": 217.6171,
    "reactions": [
     {
-     "date": "2024-11-06",
+     "date": "2021-12-30",
      "type": "haut",
-     "hausse_21j": 2.0,
-     "baisse_21j": -4.2
+     "hausse_21j": -0.2,
+     "baisse_21j": -14.6
     },
     {
-     "date": "2025-01-03",
+     "date": "2024-03-22",
      "type": "haut",
-     "hausse_21j": 4.2,
-     "baisse_21j": -4.7
+     "hausse_21j": -0.9,
+     "baisse_21j": -7.0
     },
     {
-     "date": "2025-04-07",
-     "type": "bas",
-     "hausse_21j": 19.4,
-     "baisse_21j": 0.4
+     "date": "2024-06-06",
+     "type": "haut",
+     "hausse_21j": 0.8,
+     "baisse_21j": -6.7
     },
     {
-     "date": "2026-07-22",
+     "date": "2024-07-15",
+     "type": "haut",
+     "hausse_21j": 1.4,
+     "baisse_21j": -5.0
+    },
+    {
+     "date": "2024-07-31",
+     "type": "haut",
+     "hausse_21j": -0.3,
+     "baisse_21j": -6.3
+    },
+    {
+     "date": "2024-09-06",
      "type": "bas",
-     "hausse_21j": 8.5,
+     "hausse_21j": 9.0,
      "baisse_21j": 0.6
-    },
-    {
-     "date": "2026-09-14",
-     "type": "bas",
-     "hausse_21j": 6.8,
-     "baisse_21j": 0.4
     }
    ],
-   "etalement_mois": 22.3,
-   "solidite": 8.4
+   "etalement_mois": 32.3,
+   "solidite": 10.2
   }
  ],
  "nb_zones": 21,
@@ -563,6 +571,7 @@
  "configuration": "Correction · résistance",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

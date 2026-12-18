@@ -539,7 +539,7 @@
   },
   {
    "bas": 157.7888,
-   "haut": 161.2354,
+   "haut": 161.2355,
    "touches": 10,
    "dates": [
     "2022-03-07",
@@ -883,6 +883,7 @@
  "configuration": "Quality Dip · support et résistance",
  "region": "Europe",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

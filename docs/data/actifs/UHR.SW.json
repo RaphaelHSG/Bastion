@@ -521,7 +521,7 @@
   },
   {
    "bas": 224.3274,
-   "haut": 229.2325,
+   "haut": 229.2326,
    "touches": 6,
    "dates": [
     "2022-02-07",
@@ -747,6 +747,7 @@
  "configuration": "Tendance · support et résistance",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [

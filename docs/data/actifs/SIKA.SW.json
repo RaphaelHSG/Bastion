@@ -421,7 +421,7 @@
    "solidite": 13.3
   },
   {
-   "bas": 255.5928,
+   "bas": 255.5929,
    "haut": 261.4897,
    "touches": 7,
    "dates": [
@@ -595,7 +595,7 @@
   "position": "sous le cours",
   "mm200": false,
   "cassee": false,
-  "invalidation": 181.162,
+  "invalidation": 181.1621,
   "reactions": [
    {
     "date": "2022-10-13",
@@ -747,6 +747,7 @@
  "configuration": "Tendance · support et résistance",
  "region": "Suisse",
  "liste": null,
+ "rang_top10": null,
  "prochains_resultats": null,
  "bougies": [
   [
