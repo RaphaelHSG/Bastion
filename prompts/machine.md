@@ -23,10 +23,11 @@ Règles :
 - Rappel : jamais de titre coté à Milan (suffixe .MI).
 
 Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très proche ») — le filtre de la stratégie est strict :
-- **Notoriété d'abord.** Raphael doit reconnaître chaque nom du Top 10 sans chercher : une marque ou un produit qu'il
-  utilise ou voit autour de lui (téléphone, vêtements, voiture, boisson, appli, montre…). L'univers scanné a été
-  réduit à ce genre de marques ; si malgré tout un nom reste B2B ou peu connu en Suisse, écarte-le.
-  Dans « pourquoi », commence par le produit qu'il connaît (ex. « Zara : … », « Ozempic : … »).
+- **Notoriété d'abord.** Chaque nom du Top 10 doit être connu et apprécié : soit une marque grand public que
+  Raphael utilise ou voit (téléphone, vêtements, voiture, boisson, appli, montre…), soit un leader B2B reconnu et
+  apprécié des entreprises de son secteur (n°1 ou n°2 mondial, réputation forte : ASML, SAP, Givaudan…).
+  Pas de petit nom obscur ni de société sans réputation particulière.
+  Dans « pourquoi », commence par ce qu'elle fait ou le produit connu (ex. « Zara : … », « ASML, machines à puces : … »).
 - Un titre n'entre dans le Top 10 que s'il **passe toute la Sélection (point 1)** : marque ou produit reconnu,
   avantage durable, marges stables ou en hausse sur 5 ans, dette nette/EBITDA < 3x, a battu le S&P 500 sur 10 ans.
   Si un critère de sélection est « non trouvé », dis-le dans « pourquoi ».
