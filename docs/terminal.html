@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bastion</title>
+<meta name="theme-color" content="#101310">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Bastion">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" href="favicon.png?v=4">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div id="shell">
+  <aside id="side">
+    <a class="logo" href="#overview"><img src="icon-192.png?v=4" alt=""><span>BASTION</span></a>
+    <div class="sub">Institutional Market Intelligence</div>
+    <nav id="nav">
+      <a href="#overview" data-r="overview">Overview</a>
+      <a href="#scanner" data-r="scanner">Market Scanner</a>
+      <a href="#chart" data-r="chart">Chart Intelligence</a>
+      <a href="#matrix" data-r="matrix">Level Matrix</a>
+      <a href="#memory" data-r="memory">Zone Memory</a>
+      <a href="#watchlist" data-r="watchlist">Watchlist</a>
+    </nav>
+    <div class="sidefoot">
+      <a href="#settings" data-r="settings">Settings</a>
+      <div class="profile"><span class="av">R</span><div>Raphael<small>CHF · Quality Dip</small></div></div>
+    </div>
+  </aside>
+  <header id="bar"></header>
+  <main id="center"></main>
+  <aside id="panel"></aside>
+</div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+"use strict";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fx = (x, d = 2) => x == null || isNaN(x) ? "–" : Number(x).toLocaleString("fr-CH", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : "") + fx(x, d) + " %";
+const ST = {"In Zone": "in", "Near Zone": "near", "Emerging": "em", "Invalidated": "inv"};
+async function get(p) { try { const r = await fetch(p + "?t=" + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+
+function technique(scan) {
+  // en attendant l'IA : les 10 meilleurs scores techniques parmi les vraies baisses proches de leur zone
+  const ok = scan.lignes.filter(r => r.baisse_au_creux_pct <= -15 && ["In Zone", "Near Zone"].includes(r.statut));
+  const rest = scan.lignes.filter(r => !ok.includes(r) && r.baisse_au_creux_pct <= -15);
+  return [...ok.sort((a, b) => b.score - a.score), ...rest.sort((a, b) => b.score - a.score)].slice(0, 10)
+    .map((r, i) => ({rang: i + 1, ticker: r.ticker, nom: r.nom, pourquoi: `${r.configuration} · baisse au creux ${pc(r.baisse_au_creux_pct)} · zone touchée ${r.touches} fois.`}));
+}
+
+function card(x, r) {
+  return `<section class="card">
+    <div class="top"><span class="rk">${x.rang}</span><span class="nm">${esc(x.nom || r?.nom || x.ticker)}</span><span class="tk">${esc(x.ticker)}</span>
+      ${x.mouvement && x.mouvement !== "=" ? `<span class="mv">${esc(x.mouvement)}</span>` : ""}
+      <span class="px">${fx(r?.cours)} <span class="tk">${esc(r?.devise || "")}</span></span><span class="ch ${r?.variation_1j_pct >= 0 ? "up" : "dn"}">${pc(r?.variation_1j_pct, 2)}</span></div>
+    <div class="meta">${r?.statut ? `<span class="st ${ST[r.statut] || ""}">${esc(r.statut)}</span>` : ""}
+      <span class="score">QD <b>${r?.score ?? "–"}</b><i><b style="width:${r?.score || 0}%"></b></i></span>
+      <span>Zone <b>${r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–"}</b></span>
+      <span>Distance <b>${r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %"}</b></span>
+      <span>Baisse <b>${pc(r?.baisse_au_creux_pct)}</b></span>${r?.prochains_resultats ? `<span>Résultats <b>${esc(r.prochains_resultats)}</b></span>` : ""}</div>
+    <div class="chart" data-t="${esc(x.ticker)}"></div>
+    ${x.pourquoi ? `<div class="why">${esc(x.pourquoi)}</div>` : ""}
+  </section>`;
+}
+
+async function drawChart(el, row) {
+  const a = await get(`data/actifs/${encodeURIComponent(el.dataset.t)}.json`);
+  const bars = (a?.bougies?.["1D"] || []).slice(-130);
+  if (!bars.length || !window.LightweightCharts) { el.innerHTML = '<div class="empty" style="padding:20px">Pas de cours.</div>'; return; }
+  const C = LightweightCharts;
+  const ch = C.createChart(el, {width: el.clientWidth, height: el.clientHeight, handleScroll: false, handleScale: false,
+    layout: {background: {color: "#101310"}, textColor: "#929A90", fontSize: 10, attributionLogo: false},
+    grid: {vertLines: {visible: false}, horzLines: {color: "#181d18"}}, rightPriceScale: {borderVisible: false, scaleMargins: {top: .08, bottom: .12}},
+    timeScale: {borderVisible: false}, crosshair: {mode: C.CrosshairMode.Magnet}});
+  const s = ch.addCandlestickSeries({upColor: "#83B58D", downColor: "#C77D78", borderVisible: false, wickUpColor: "#83B58D", wickDownColor: "#C77D78", priceLineColor: "#E5E9E1"});
+  s.setData(bars.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
+  const z = a.zone_sous_cours;
+  if (z) {
+    s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: false, title: ""});
+    // garder la zone visible même si elle est sous les cours affichés
+    s.applyOptions({autoscaleInfoProvider: orig => { const r = orig(); if (!r) return r;
+      r.priceRange.minValue = Math.min(r.priceRange.minValue, z.invalidation * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, z.haut); return r; }});
+    const band = document.createElement("div"); band.className = "zone"; el.appendChild(band);
+    const place = () => { const y1 = s.priceToCoordinate(z.haut), y2 = s.priceToCoordinate(z.bas);
+      if (y1 == null || y2 == null) return; Object.assign(band.style, {top: y1 + "px", height: Math.max(2, y2 - y1) + "px", width: (el.clientWidth - ch.priceScale("right").width()) + "px"}); };
+    ch.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(place));
+    setTimeout(place, 30);
+    new ResizeObserver(() => { ch.applyOptions({width: el.clientWidth}); requestAnimationFrame(place); }).observe(el);
+  } else new ResizeObserver(() => ch.applyOptions({width: el.clientWidth})).observe(el);
+  ch.timeScale().fitContent();
+}
+
+(async () => {
+  const [scan, top] = await Promise.all([get("data/scan.json"), get("data/top.json")]);
+  if (!scan) { document.getElementById("list").innerHTML = '<div class="empty">Pas encore de données.</div>'; return; }
+  const byT = Object.fromEntries(scan.lignes.map(r => [r.ticker, r]));
+  const ia = top?.listes?.top10 || [];
+  const list = ia.length ? ia : technique(scan);
+  const when = new Date(scan.genere_le).toLocaleString("fr-CH", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} marchés · ${scan.nb_dips} dips</span>`;
+  document.getElementById("note").innerHTML = ia.length
+    ? `Classement de Claude du ${esc(top.date)}, à partir des zones critiques et d'une vérification des fondamentaux sur le web.`
+    : `<b>Classement technique provisoire</b> : le Top 10 de Claude apparaîtra dès que la clé API sera ajoutée aux secrets du repo. En attendant, ce sont les 10 meilleurs scores parmi les baisses de 15 % ou plus proches de leur zone.`;
+  document.getElementById("list").innerHTML = list.map(x => card(x, byT[x.ticker])).join("");
+  for (const el of document.querySelectorAll(".chart")) drawChart(el, byT[el.dataset.t]);
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
