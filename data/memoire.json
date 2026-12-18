@@ -83,11 +83,17 @@
    "ticker": "GIVN.SW",
    "nom": "Givaudan",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
+     33,
+     4220.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      33,
      4220.0
     ]
@@ -101,7 +107,8 @@
    "invalidation": 4029.4071,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 33
+   "score": 33,
+   "fin": "2026-12-18"
   },
   {
    "id": "CFR.SW-261218-1",
@@ -186,11 +193,17 @@
    "ticker": "SCHP.SW",
    "nom": "Schindler",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
+     40,
+     300.4
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      40,
      300.4
     ]
@@ -207,7 +220,8 @@
    "invalidation": 292.8842,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 40
+   "score": 40,
+   "fin": "2026-12-18"
   },
   {
    "id": "STMN.SW-261218-1",
@@ -239,11 +253,17 @@
    "ticker": "SOON.SW",
    "nom": "Sonova",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
+     40,
+     312.8
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      40,
      312.8
     ]
@@ -260,18 +280,25 @@
    "invalidation": 303.408,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 40
+   "score": 40,
+   "fin": "2026-12-18"
   },
   {
    "id": "ALC.SW-261218-1",
    "ticker": "ALC.SW",
    "nom": "Alcon",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
+     90,
+     65.52
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      90,
      65.52
     ]
@@ -288,7 +315,8 @@
    "invalidation": 63.5185,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 90
+   "score": 90,
+   "fin": "2026-12-18"
   },
   {
    "id": "GEBN.SW-261218-1",
@@ -351,11 +379,17 @@
    "ticker": "LONN.SW",
    "nom": "Lonza",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
+     35,
+     705.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      35,
      705.0
     ]
@@ -369,7 +403,8 @@
    "invalidation": 572.8894,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 35
+   "score": 35,
+   "fin": "2026-12-18"
   },
   {
    "id": "VACN.SW-261218-1",
@@ -462,11 +497,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 1099.4359,
-   "haut": 1116.7684,
+   "bas": 1099.4361,
+   "haut": 1116.7686,
    "touches": 3,
    "role": "support et résistance",
-   "invalidation": 1077.4472,
+   "invalidation": 1077.4473,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
    "score": 50
@@ -476,11 +511,17 @@
    "ticker": "OR.PA",
    "nom": "L'Oréal",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
+     36,
+     451.65
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      36,
      451.65
     ]
@@ -494,18 +535,25 @@
    "invalidation": 431.9064,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 36
+   "score": 36,
+   "fin": "2026-12-18"
   },
   {
    "id": "AI.PA-261218-1",
    "ticker": "AI.PA",
    "nom": "Air Liquide",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
+     21,
+     182.18
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      21,
      182.18
     ]
@@ -519,7 +567,8 @@
    "invalidation": 172.8917,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 21
+   "score": 21,
+   "fin": "2026-12-18"
   },
   {
    "id": "EL.PA-261218-1",
@@ -601,11 +650,17 @@
    "ticker": "ASML.AS",
    "nom": "ASML",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
+     66,
+     1322.6
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      66,
      1322.6
     ]
@@ -619,7 +674,8 @@
    "invalidation": 880.059,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 66
+   "score": 66,
+   "fin": "2026-12-18"
   },
   {
    "id": "ADYEN.AS-261218-1",
@@ -821,11 +877,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 1842.2122,
+   "bas": 1842.2123,
    "haut": 1874.4999,
    "touches": 5,
    "role": "support et résistance",
-   "invalidation": 1805.368,
+   "invalidation": 1805.3681,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
    "score": 36
@@ -835,11 +891,17 @@
    "ticker": "ULVR.L",
    "nom": "Unilever",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
+     90,
+     5011.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      90,
      5011.0
     ]
@@ -856,7 +918,8 @@
    "invalidation": 4871.6285,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 90
+   "score": 90,
+   "fin": "2026-12-18"
   },
   {
    "id": "REL.L-261218-1",
@@ -984,7 +1047,7 @@
    "haut": 340.56,
    "touches": 3,
    "role": "ancienne résistance devenue support",
-   "invalidation": 327.7582,
+   "invalidation": 327.7583,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
    "score": 41
@@ -1006,10 +1069,10 @@
    "entree": null,
    "perf": {},
    "bas": 369.0335,
-   "haut": 378.1702,
+   "haut": 378.1703,
    "touches": 6,
    "role": "ancienne résistance devenue support",
-   "invalidation": 361.6528,
+   "invalidation": 361.6529,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
    "score": 62
@@ -1031,10 +1094,10 @@
    "entree": null,
    "perf": {},
    "bas": 183.9973,
-   "haut": 187.0212,
+   "haut": 187.0211,
    "touches": 3,
    "role": "support",
-   "invalidation": 180.3174,
+   "invalidation": 180.3173,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
    "score": 45
@@ -1044,13 +1107,19 @@
    "ticker": "AMZN",
    "nom": "Amazon",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      65,
      264.85
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     65,
+     266.13
     ]
    ],
    "entree": null,
@@ -1062,7 +1131,8 @@
    "invalidation": 228.34,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 65
+   "score": 65,
+   "fin": "2026-12-18"
   },
   {
    "id": "META-261218-1",
@@ -1080,11 +1150,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 571.4542,
-   "haut": 584.7464,
+   "bas": 571.4541,
+   "haut": 584.7465,
    "touches": 6,
    "role": "support",
-   "invalidation": 560.0251,
+   "invalidation": 560.025,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
    "score": 59
@@ -1112,20 +1182,26 @@
    "invalidation": 123.8008,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 46
+   "score": 45
   },
   {
    "id": "NFLX-261218-1",
    "ticker": "NFLX",
    "nom": "Netflix",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
      63,
      61.67
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     63,
+     61.83
     ]
    ],
    "entree": {
@@ -1140,7 +1216,8 @@
    "invalidation": 60.1622,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 63
+   "score": 63,
+   "fin": "2026-12-18"
   },
   {
    "id": "CRM-261218-1",
@@ -1162,7 +1239,7 @@
    },
    "perf": {},
    "bas": 154.2626,
-   "haut": 156.8068,
+   "haut": 156.8067,
    "touches": 7,
    "role": "support et résistance",
    "invalidation": 151.1774,
@@ -1182,6 +1259,12 @@
      "Emerging",
      36,
      277.55
+    ],
+    [
+     "2026-12-18",
+     "Near Zone",
+     37,
+     276.06
     ]
    ],
    "entree": null,
@@ -1192,8 +1275,8 @@
    "role": "support",
    "invalidation": 253.0025,
    "derniere_vue": "2026-12-18",
-   "statut": "Emerging",
-   "score": 36
+   "statut": "Near Zone",
+   "score": 37
   },
   {
    "id": "AVGO-261218-1",
@@ -1250,13 +1333,19 @@
    "ticker": "TXN",
    "nom": "Texas Instruments",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      67,
      296.46
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     67,
+     298.41
     ]
    ],
    "entree": null,
@@ -1268,7 +1357,8 @@
    "invalidation": 191.9217,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 67
+   "score": 67,
+   "fin": "2026-12-18"
   },
   {
    "id": "V-261218-1",
@@ -1332,9 +1422,18 @@
      "Near Zone",
      80,
      304.73
+    ],
+    [
+     "2026-12-18",
+     "In Zone",
+     81,
+     303.39
     ]
    ],
-   "entree": null,
+   "entree": {
+    "date": "2026-12-18",
+    "cours": 303.39
+   },
    "perf": {},
    "bas": 296.2836,
    "haut": 301.2809,
@@ -1342,8 +1441,8 @@
    "role": "ancienne résistance devenue support",
    "invalidation": 290.358,
    "derniere_vue": "2026-12-18",
-   "statut": "Near Zone",
-   "score": 80
+   "statut": "In Zone",
+   "score": 81
   },
   {
    "id": "SPGI-261218-1",
@@ -1365,7 +1464,7 @@
    "haut": 445.4302,
    "touches": 7,
    "role": "ancienne résistance devenue support",
-   "invalidation": 427.6693,
+   "invalidation": 427.6694,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
    "score": 81
@@ -1389,7 +1488,7 @@
     "cours": 474.17
    },
    "perf": {},
-   "bas": 469.2936,
+   "bas": 469.2937,
    "haut": 481.332,
    "touches": 10,
    "role": "ancienne résistance devenue support",
@@ -1403,13 +1502,19 @@
    "ticker": "MSCI",
    "nom": "MSCI",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      59,
      639.7
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     59,
+     638.49
     ]
    ],
    "entree": null,
@@ -1421,7 +1526,8 @@
    "invalidation": 585.1043,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 59
+   "score": 59,
+   "fin": "2026-12-18"
   },
   {
    "id": "COST-261218-1",
@@ -1440,10 +1546,10 @@
    "entree": null,
    "perf": {},
    "bas": 946.8067,
-   "haut": 969.9016,
+   "haut": 969.9015,
    "touches": 15,
    "role": "ancienne résistance devenue support",
-   "invalidation": 927.8706,
+   "invalidation": 927.8705,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
    "score": 72
@@ -1478,13 +1584,19 @@
    "ticker": "KO",
    "nom": "Coca-Cola",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
      23,
      93.61
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     23,
+     93.35
     ]
    ],
    "entree": null,
@@ -1496,7 +1608,8 @@
    "invalidation": 87.5278,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 23
+   "score": 23,
+   "fin": "2026-12-18"
   },
   {
    "id": "PEP-261218-1",
@@ -1515,7 +1628,7 @@
    "entree": null,
    "perf": {},
    "bas": 132.9463,
-   "haut": 137.088,
+   "haut": 137.0881,
    "touches": 10,
    "role": "support et résistance",
    "invalidation": 130.2874,
@@ -1528,13 +1641,19 @@
    "ticker": "PG",
    "nom": "Procter & Gamble",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
      35,
      174.31
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     35,
+     174.09
     ]
    ],
    "entree": null,
@@ -1546,7 +1665,8 @@
    "invalidation": 166.6762,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 35
+   "score": 35,
+   "fin": "2026-12-18"
   },
   {
    "id": "CL-261218-1",
@@ -1674,7 +1794,7 @@
    },
    "perf": {},
    "bas": 324.1245,
-   "haut": 332.4857,
+   "haut": 332.4856,
    "touches": 12,
    "role": "ancienne résistance devenue support",
    "invalidation": 317.642,
@@ -1705,20 +1825,26 @@
    "invalidation": 99.9192,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 52
+   "score": 51
   },
   {
    "id": "MCD-261218-1",
    "ticker": "MCD",
    "nom": "McDonald's",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
      90,
      283.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     90,
+     283.26
     ]
    ],
    "entree": {
@@ -1733,7 +1859,8 @@
    "invalidation": 275.378,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 90
+   "score": 90,
+   "fin": "2026-12-18"
   },
   {
    "id": "DECK-261218-1",
@@ -1833,20 +1960,26 @@
    "invalidation": 159.9752,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 61
+   "score": 62
   },
   {
    "id": "UBER-261218-1",
    "ticker": "UBER",
    "nom": "Uber",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      51,
      59.72
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     51,
+     59.74
     ]
    ],
    "entree": null,
@@ -1858,20 +1991,27 @@
    "invalidation": 36.5305,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 51
+   "score": 51,
+   "fin": "2026-12-18"
   },
   {
    "id": "DIS-261218-1",
    "ticker": "DIS",
    "nom": "Disney",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      36,
      129.03
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     36,
+     128.98
     ]
    ],
    "entree": null,
@@ -1883,7 +2023,8 @@
    "invalidation": 117.0481,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 36
+   "score": 36,
+   "fin": "2026-12-18"
   },
   {
    "id": "TSCO-261218-1",
@@ -1915,13 +2056,19 @@
    "ticker": "ULTA",
    "nom": "Ulta Beauty",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
      68,
      643.21
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     68,
+     637.72
     ]
    ],
    "entree": null,
@@ -1933,7 +2080,8 @@
    "invalidation": 513.2064,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 68
+   "score": 68,
+   "fin": "2026-12-18"
   },
   {
    "id": "ISRG-261218-1",
@@ -1947,6 +2095,12 @@
      "Emerging",
      65,
      420.76
+    ],
+    [
+     "2026-12-18",
+     "Near Zone",
+     65,
+     418.96
     ]
    ],
    "entree": null,
@@ -1957,7 +2111,7 @@
    "role": "ancienne résistance devenue support",
    "invalidation": 381.3278,
    "derniere_vue": "2026-12-18",
-   "statut": "Emerging",
+   "statut": "Near Zone",
    "score": 65
   },
   {
@@ -2001,7 +2155,7 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 239.2214,
+   "bas": 239.2213,
    "haut": 243.9535,
    "touches": 5,
    "role": "ancienne résistance devenue support",
@@ -2042,7 +2196,7 @@
    "invalidation": 76.6559,
    "derniere_vue": "2026-12-18",
    "statut": "In Zone",
-   "score": 56
+   "score": 57
   },
   {
    "id": "IDXX-261218-1",
@@ -2092,7 +2246,7 @@
    "invalidation": 647.212,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 49
+   "score": 50
   },
   {
    "id": "ACN-261218-1",
@@ -2124,13 +2278,19 @@
    "ticker": "ADP",
    "nom": "ADP",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Near Zone",
      31,
      312.64
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
+     31,
+     312.11
     ]
    ],
    "entree": null,
@@ -2142,7 +2302,8 @@
    "invalidation": 300.0475,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
-   "score": 31
+   "score": 31,
+   "fin": "2026-12-18"
   },
   {
    "id": "CPRT-261218-1",
@@ -2210,11 +2371,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 8227.334,
+   "bas": 8227.335,
    "haut": 8324.8611,
    "touches": 3,
    "role": "ancienne résistance devenue support",
-   "invalidation": 8062.7873,
+   "invalidation": 8062.7883,
    "derniere_vue": "2026-12-18",
    "statut": "Near Zone",
    "score": 49
@@ -2224,11 +2385,17 @@
    "ticker": "7203.T",
    "nom": "Toyota",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
+     57,
+     3273.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      57,
      3273.0
     ]
@@ -2242,7 +2409,8 @@
    "invalidation": 2919.5761,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 57
+   "score": 57,
+   "fin": "2026-12-18"
   },
   {
    "id": "6861.T-261218-1",
@@ -2260,25 +2428,31 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 13930.0956,
-   "haut": 14259.5415,
-   "touches": 7,
+   "bas": 13510.1752,
+   "haut": 13810.0,
+   "touches": 8,
    "role": "ancienne résistance devenue support",
-   "invalidation": 13651.4937,
+   "invalidation": 13239.9717,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 76
+   "score": 73
   },
   {
    "id": "9983.T-261218-1",
    "ticker": "9983.T",
    "nom": "Fast Retailing (Uniqlo)",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "Emerging",
+     49,
+     75810.0
+    ],
+    [
+     "2026-12-18",
+     "Inactive",
      49,
      75810.0
     ]
@@ -2292,7 +2466,8 @@
    "invalidation": 63709.8,
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
-   "score": 49
+   "score": 49,
+   "fin": "2026-12-18"
   },
   {
    "id": "7309.T-261218-1",
@@ -2396,6 +2571,556 @@
    "derniere_vue": "2026-12-18",
    "statut": "Emerging",
    "score": 44
+  },
+  {
+   "id": "GIVN.SW-261218-2",
+   "ticker": "GIVN.SW",
+   "nom": "Givaudan",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     38,
+     4220.0
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 3920.3066,
+   "haut": 3967.1362,
+   "touches": 6,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 3841.9005,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 38
+  },
+  {
+   "id": "SCHP.SW-261218-2",
+   "ticker": "SCHP.SW",
+   "nom": "Schindler",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Near Zone",
+     33,
+     300.4
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 283.86,
+   "haut": 287.3668,
+   "touches": 5,
+   "role": "support",
+   "invalidation": 278.1828,
+   "derniere_vue": "2026-12-18",
+   "statut": "Near Zone",
+   "score": 33
+  },
+  {
+   "id": "SOON.SW-261218-2",
+   "ticker": "SOON.SW",
+   "nom": "Sonova",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     40,
+     312.8
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 292.431,
+   "haut": 296.6,
+   "touches": 6,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 286.5824,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 40
+  },
+  {
+   "id": "ALC.SW-261218-2",
+   "ticker": "ALC.SW",
+   "nom": "Alcon",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Near Zone",
+     83,
+     65.52
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 60.8537,
+   "haut": 62.5163,
+   "touches": 15,
+   "role": "support et résistance",
+   "invalidation": 59.6367,
+   "derniere_vue": "2026-12-18",
+   "statut": "Near Zone",
+   "score": 83
+  },
+  {
+   "id": "LONN.SW-261218-2",
+   "ticker": "LONN.SW",
+   "nom": "Lonza",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     40,
+     705.0
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 552.349,
+   "haut": 559.5765,
+   "touches": 17,
+   "role": "support et résistance",
+   "invalidation": 541.302,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 40
+  },
+  {
+   "id": "OR.PA-261218-2",
+   "ticker": "OR.PA",
+   "nom": "L'Oréal",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     40,
+     451.65
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 370.8152,
+   "haut": 380.9168,
+   "touches": 15,
+   "role": "support et résistance",
+   "invalidation": 363.3989,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 40
+  },
+  {
+   "id": "AI.PA-261218-2",
+   "ticker": "AI.PA",
+   "nom": "Air Liquide",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     34,
+     182.18
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 160.8062,
+   "haut": 165.7368,
+   "touches": 9,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 157.59,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 34
+  },
+  {
+   "id": "ASML.AS-261218-2",
+   "ticker": "ASML.AS",
+   "nom": "ASML",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     58,
+     1322.6
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 858.0692,
+   "haut": 866.693,
+   "touches": 3,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 840.9078,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 58
+  },
+  {
+   "id": "ULVR.L-261218-2",
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Near Zone",
+     88,
+     5011.0
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 4629.326,
+   "haut": 4788.2882,
+   "touches": 18,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 4536.7394,
+   "derniere_vue": "2026-12-18",
+   "statut": "Near Zone",
+   "score": 88
+  },
+  {
+   "id": "AMZN-261218-2",
+   "ticker": "AMZN",
+   "nom": "Amazon",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     73,
+     266.13
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 224.7,
+   "haut": 229.36,
+   "touches": 8,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 220.206,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 73
+  },
+  {
+   "id": "NFLX-261218-2",
+   "ticker": "NFLX",
+   "nom": "Netflix",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     54,
+     61.83
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 57.9083,
+   "haut": 58.704,
+   "touches": 3,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 56.7502,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 54
+  },
+  {
+   "id": "TXN-261218-2",
+   "ticker": "TXN",
+   "nom": "Texas Instruments",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     63,
+     298.41
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 185.6945,
+   "haut": 190.1876,
+   "touches": 6,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 181.9807,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 63
+  },
+  {
+   "id": "MSCI-261218-2",
+   "ticker": "MSCI",
+   "nom": "MSCI",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     67,
+     638.49
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 537.6457,
+   "haut": 549.1136,
+   "touches": 16,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 526.8928,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 67
+  },
+  {
+   "id": "KO-261218-2",
+   "ticker": "KO",
+   "nom": "Coca-Cola",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     22,
+     93.35
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 84.0935,
+   "haut": 84.9386,
+   "touches": 3,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 82.4116,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 22
+  },
+  {
+   "id": "PG-261218-2",
+   "ticker": "PG",
+   "nom": "Procter & Gamble",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     40,
+     174.09
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 140.9271,
+   "haut": 144.6699,
+   "touches": 19,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 138.1085,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 40
+  },
+  {
+   "id": "MCD-261218-2",
+   "ticker": "MCD",
+   "nom": "McDonald's",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     81,
+     283.26
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 260.6253,
+   "haut": 266.3818,
+   "touches": 11,
+   "role": "support et résistance",
+   "invalidation": 255.4128,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 81
+  },
+  {
+   "id": "UBER-261218-2",
+   "ticker": "UBER",
+   "nom": "Uber",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     47,
+     59.74
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 29.97,
+   "haut": 30.4,
+   "touches": 4,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 29.3706,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 47
+  },
+  {
+   "id": "DIS-261218-2",
+   "ticker": "DIS",
+   "nom": "Disney",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     31,
+     128.98
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 114.26,
+   "haut": 116.2798,
+   "touches": 6,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 111.9748,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 31
+  },
+  {
+   "id": "ULTA-261218-2",
+   "ticker": "ULTA",
+   "nom": "Ulta Beauty",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     75,
+     637.72
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 491.98,
+   "haut": 502.2,
+   "touches": 13,
+   "role": "support et résistance",
+   "invalidation": 482.1404,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 75
+  },
+  {
+   "id": "ADP-261218-2",
+   "ticker": "ADP",
+   "nom": "ADP",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     34,
+     312.11
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 281.0321,
+   "haut": 288.0095,
+   "touches": 7,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 275.4114,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 34
+  },
+  {
+   "id": "7203.T-261218-2",
+   "ticker": "7203.T",
+   "nom": "Toyota",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     68,
+     3273.0
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 2821.459,
+   "haut": 2902.6214,
+   "touches": 9,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 2765.0298,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 68
+  },
+  {
+   "id": "9983.T-261218-2",
+   "ticker": "9983.T",
+   "nom": "Fast Retailing (Uniqlo)",
+   "premiere_detection": "2026-12-18",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-18",
+     "Emerging",
+     56,
+     75810.0
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 45007.0553,
+   "haut": 45871.6302,
+   "touches": 6,
+   "role": "support et résistance",
+   "invalidation": 44106.9142,
+   "derniere_vue": "2026-12-18",
+   "statut": "Emerging",
+   "score": 56
   }
  ]
 }

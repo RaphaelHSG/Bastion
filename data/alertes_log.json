@@ -1,0 +1,30 @@
+[
+ {
+  "date": "2026-12-18",
+  "ticker": "ALC.SW",
+  "nom": "Alcon",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 83 · zone 60.85-62.52"
+ },
+ {
+  "date": "2026-12-18",
+  "ticker": "ULVR.L",
+  "nom": "Unilever",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 88 · zone 4629.33-4788.29"
+ },
+ {
+  "date": "2026-12-18",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 81 · zone 296.28-301.28"
+ },
+ {
+  "date": "2026-12-18",
+  "ticker": "ISRG",
+  "nom": "Intuitive Surgical",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 65 · zone 389.11-398.99"
+ }
+]
