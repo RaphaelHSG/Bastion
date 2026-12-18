@@ -11,8 +11,8 @@ App : https://raphaelhsg.github.io/Bastion/ (à ajouter à l'écran d'accueil : 
 
 | Quand | Mode | Quoi |
 |---|---|---|
-| Dimanche 18h (heure suisse) et à la demande | `top` | Balaie l'univers de marques (`data/univers.json`), calcule pour chacune la baisse, la comparaison secteur/S&P et les zones critiques, puis Claude vérifie les fondamentaux sur le web et écrit le rapport « top » (listes « passe » et « très proche »). |
-| Chaque soir de semaine après la clôture US | `suivi` | Sans IA : scanne tout l'univers (zones, score, statut), met à jour la mémoire des zones et tes positions, et t'envoie une notification si un titre entre dans sa zone avec un signal de rebond, si une zone est invalidée, si une condition de sortie tombe, ou si le cours revient vers son plus haut. |
+| Chaque soir de semaine après la clôture US (23h30 en Suisse) | `top` | Fait le scan ci-dessous, puis Claude reprend les 25 meilleurs dossiers techniques, vérifie les fondamentaux sur le web et publie le **Top 10 du jour** des Quality Dips (avec entrées, sorties et changements de rang) et le rapport complet (listes « passe » et « très proche »). Sans clé API, seul le scan tourne. |
+| À la demande, ou chaque soir si la variable `BASTION_MODE_SOIR` vaut `suivi` | `suivi` | Sans IA : scanne tout l'univers (zones, score, statut), met à jour la mémoire des zones et tes positions, et t'envoie une notification si un titre entre dans sa zone avec un signal de rebond, si une zone est invalidée, si une condition de sortie tombe, ou si le cours revient vers son plus haut. |
 
 Lancement à la main : onglet **Actions → Bastion → Run workflow**, choisir `top` ou `suivi`.
 
@@ -82,7 +82,8 @@ retour vers le plus haut d'avant la baisse ou vers une résistance majeure.
 - Secret `NTFY_TOPIC` (facultatif) : le sujet ntfy.sh où envoyer les notifications. Tu peux reprendre celui de Meridian
   ou en créer un nouveau dans l'app ntfy.
 - Variables (facultatives) : `BASTION_MODEL` (défaut `claude-opus-5-5`), `BASTION_EFFORT` (défaut `high`),
-  `BASTION_MAX_SEARCH` (défaut 40 recherches web par rapport, pour maîtriser le coût), `NOTIFY_MIN_SCORE` (défaut 60).
+  `BASTION_MAX_SEARCH` (défaut 30 recherches web par rapport, pour maîtriser le coût), `NOTIFY_MIN_SCORE` (défaut 60), `BASTION_CANDIDATS` (défaut 25 dossiers envoyés à Claude),
+  `BASTION_MODE_SOIR` (`top` par défaut ; `suivi` pour couper l'IA du soir et réduire le coût).
 
 ## Fichiers
 

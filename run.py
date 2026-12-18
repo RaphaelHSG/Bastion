@@ -47,52 +47,49 @@ def suivis():
 
 
 def cmd_top():
+    """Scan complet (comme suivi), puis Claude classe le Top 10 du jour et écrit le rapport."""
     from qdip import analyste
     today = date.today().isoformat()
-    u = univers()
-    secteur = {x["ticker"]: x.get("secteur") for x in u}
-    noms = {x["ticker"]: x["nom"] for x in u}
+    dossiers = cmd_suivi()
     prec = load(DATA / "watchlist.json", {})
-    garder = {x["ticker"] for x in suivis()}
     positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
-    garder |= {p["ticker"] for p in positions}
-    for t in garder:
-        noms.setdefault(t, t)
-    candidats, ecartes, erreurs = [], [], []
-    for t in list(noms):
-        d = technique.dossier(t, secteur.get(t))
-        if "erreur" in d:
-            erreurs.append({"ticker": t, "nom": noms[t], "erreur": d["erreur"]})
-            continue
-        d["nom"] = noms[t]
-        if d["baisse_au_creux_pct"] <= SEUIL_BAISSE or t in garder:
-            candidats.append(d)
-        else:
-            ecartes.append({"ticker": t, "nom": noms[t], "baisse_au_creux_pct": d["baisse_au_creux_pct"]})
-        print(f"{t:10} creux {d['baisse_au_creux_pct']:>6}%  zones {d['nb_zones']}")
-    candidats.sort(key=lambda d: d["baisse_au_creux_pct"])
-    payload = {"date": today, "precedents": {k: prec.get(k, []) for k in ("passe", "tres_proche")},
-               "positions": positions, "candidats": candidats,
-               "ecartes_technique": ecartes, "cours_indisponibles": erreurs}
+    garder = {x["ticker"] for x in suivis()} | {p["ticker"] for p in positions} | {x["ticker"] for x in prec.get("top10", [])}
+    n = int(os.environ.get("BASTION_CANDIDATS", "25"))
+    dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE], key=lambda d: -d["score"])
+    candidats = dips[:n] + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips[:n]]
+    pris = {d["ticker"] for d in candidats}
+    ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"], "score": d["score"]}
+               for t, d in dossiers.items() if t not in pris]
+    scan = load(DOCS / "scan.json", {})
+    payload = {"date": today, "precedents": {k: prec.get(k, []) for k in ("top10", "passe", "tres_proche")},
+               "positions": positions, "candidats": candidats, "ecartes_technique": ecartes,
+               "cours_indisponibles": scan.get("indisponibles", [])}
     rapport, listes, usage = analyste.top(payload)
     rec = {"date": today, "genere_le": now(), "rapport": rapport, "listes": listes, "usage": usage,
-           "nb_univers": len(noms), "nb_candidats": len(candidats), "cours_indisponibles": erreurs}
+           "nb_univers": len(dossiers), "nb_candidats": len(candidats), "cours_indisponibles": scan.get("indisponibles", [])}
     save(DATA / "rapports" / f"{today}.json", dict(rec, dossiers=candidats))
     (DATA / "rapports" / f"{today}.md").write_text(rapport, "utf-8")
     if listes:
-        save(DATA / "watchlist.json", {"date": today, **{k: listes.get(k, []) for k in ("passe", "tres_proche", "ecartes")}})
-    save(DOCS / "top.json", dict(rec, dossiers={d["ticker"]: d for d in candidats}))
+        save(DATA / "watchlist.json", {"date": today, **{k: listes.get(k, []) for k in ("top10", "passe", "tres_proche", "ecartes")}})
+        # met à jour les étiquettes du scan du jour avec les nouvelles listes
+        lst = {x["ticker"]: k for k in ("passe", "tres_proche") for x in listes.get(k, [])}
+        rang = {x["ticker"]: x.get("rang") for x in listes.get("top10", [])}
+        for r in scan.get("lignes", []):
+            r["liste"], r["rang_top10"] = lst.get(r["ticker"]), rang.get(r["ticker"])
+        save(DOCS / "scan.json", scan)
+    save(DOCS / "top.json", rec)
     save(DOCS / "rapports" / f"{today}.json", rec)
     hist = load(DOCS / "historique.json", [])
-    hist = [h for h in hist if h["date"] != today] + [{"date": today, "passe": [x["ticker"] for x in listes.get("passe", [])],
-                                                      "tres_proche": [x["ticker"] for x in listes.get("tres_proche", [])]}]
-    save(DOCS / "historique.json", hist[-60:])
+    hist = [h for h in hist if h["date"] != today] + [{"date": today, "top10": [x["ticker"] for x in listes.get("top10", [])]}]
+    save(DOCS / "historique.json", hist[-120:])
     topic = os.environ.get("NTFY_TOPIC")
-    if topic:
-        p = ", ".join(x.get("nom") or x["ticker"] for x in listes.get("passe", [])) or "aucune"
-        tp = ", ".join(x.get("nom") or x["ticker"] for x in listes.get("tres_proche", [])) or "aucune"
-        ntfy(topic, "Bastion · rapport top prêt", f"Passe : {p}\nTrès proche : {tp}", APP_URL, tags="mag")
-    cmd_suivi(notify=False)
+    if topic and listes.get("top10"):
+        body = "\n".join(f"{x.get('rang', i + 1)}. {x.get('nom') or x['ticker']} {x.get('mouvement') or ''}".rstrip()
+                         for i, x in enumerate(listes["top10"][:10]))
+        try:
+            ntfy(topic, "Bastion · Top 10 du jour", body, APP_URL, tags="trophy")
+        except Exception as e:
+            print("notification top", e)
 
 
 def alertes_titre(d, s, today):
@@ -215,13 +212,14 @@ def cmd_suivi(notify=True):
         technique.enrichir(d)
         d["region"] = region(t)
         d["liste"] = (watch.get(t) or {}).get("liste")
+        d["rang_top10"] = next((x.get("rang") for x in load(DATA / "watchlist.json", {}).get("top10", []) if x["ticker"] == t), None)
         d["prochains_resultats"] = (watch.get(t) or {}).get("prochains_resultats")
         dossiers[t] = d
         maj_memoire(mem, d, today)
         save(DOCS / "actifs" / f"{t}.json", dict(d, bougies=technique.bougies(t)))
         lignes.append({k: d.get(k) for k in ("ticker", "nom", "region", "secteur_etf", "cours", "devise", "date_cours", "score", "statut",
                                               "configuration", "distance_zone_sous_cours_pct", "baisse_au_creux_pct", "baisse_actuelle_pct",
-                                              "nb_zones", "liste", "prochains_resultats", "volume_relatif")})
+                                              "nb_zones", "liste", "rang_top10", "prochains_resultats", "volume_relatif")})
         z = d.get("zone_sous_cours") or {}
         lignes[-1].update(zone_bas=z.get("bas"), zone_haut=z.get("haut"), touches=z.get("touches"), touches_hebdo=z.get("touches_hebdo"),
                           mm200=z.get("mm200"), role=z.get("role"), invalidation=z.get("invalidation"))
@@ -282,8 +280,12 @@ def cmd_suivi(notify=True):
                 print("notification", t, e)
     save(DATA / "etat.json", etat)
     print(f"scan : {len(lignes)} analysés, {len(erreurs)} sans cours, {len(pos_out)} positions, {len(toutes)} alertes")
+    return dossiers
 
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "suivi"
+    if mode == "top" and not os.environ.get("ANTHROPIC_API_KEY"):
+        print("Pas de clé ANTHROPIC_API_KEY / CLAUDE_API : scan sans IA uniquement (pas de Top 10).")
+        mode = "suivi"
     {"top": cmd_top, "suivi": cmd_suivi}[mode]()

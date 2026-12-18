@@ -77,9 +77,7 @@ function vScanner() {
     <div class="stat"><b class="when">${esc(when)}</b><span>dernière analyse (clôture)</span></div>
   </div>
   <div class="funnel"><i>${s.nb_analyses}</i>&nbsp;marchés<em>→</em><i>${s.nb_dips}</i>&nbsp;corrections<em>→</em><i>${pert}</i>&nbsp;configurations ≥ ${seuil}<em>→</em><i>${s.nb_prioritaires}</i>&nbsp;prioritaires (≥ 75, près ou dans la zone)</div>
-  ${D.top ? `<p class="small" style="margin-top:22px">Rapport « top » du ${esc(D.top.date)} : <a href="#rapport">lire l'analyse IA</a>
-     · passe : ${(D.top.listes?.passe || []).map(x => `<a href="#a/${encodeURIComponent(x.ticker)}">${esc(x.nom || x.ticker)}</a>`).join(", ") || "aucune"}
-     · très proche : ${(D.top.listes?.tres_proche || []).map(x => `<a href="#a/${encodeURIComponent(x.ticker)}">${esc(x.nom || x.ticker)}</a>`).join(", ") || "aucune"}</p>` : ""}
+  ${top10Block(s)}
   ${pos.length ? `<h2>Mes positions</h2><table class="list"><tbody>${pos.map(p => {
       const perf = p.cours && p.prix_entree ? (p.cours / p.prix_entree - 1) * 100 : null;
       return `<tr class="row" data-t="${esc(p.ticker)}"><td class="name"><b>${esc(p.ticker)}</b><small>${p.investi_chf || 0} CHF · entrée ${n2(p.prix_entree)}</small></td>
@@ -99,7 +97,7 @@ function vScanner() {
   </tr></thead><tbody>
   ${rows.map(r => `<tr class="row" data-t="${esc(r.ticker)}">
     <td><button class="star ${f.has(r.ticker) ? "on" : ""}" data-f="${esc(r.ticker)}">★</button></td>
-    <td class="name"><b>${esc(r.nom)}</b>${r.liste ? `<span class="tagtop">top · ${r.liste === "passe" ? "passe" : "très proche"}</span>` : ""}<small>${esc(r.ticker)} · ${esc(r.region)}</small></td>
+    <td class="name"><b>${esc(r.nom)}</b>${r.rang_top10 ? `<span class="tagtop">n° ${r.rang_top10}</span>` : r.liste ? `<span class="tagtop">${r.liste === "passe" ? "passe" : "très proche"}</span>` : ""}<small>${esc(r.ticker)} · ${esc(r.region)}</small></td>
     <td class="r">${n2(r.cours)} <span class="muted small">${esc(r.devise || "")}</span></td>
     <td><div class="score"><b>${r.score}</b>${meter(r.score)}</div></td>
     <td class="hide-m small">${esc(r.configuration)}</td>
@@ -109,6 +107,24 @@ function vScanner() {
   </tbody></table>
   ${rows.length ? "" : '<p class="muted pad">Aucun actif ne correspond aux filtres.</p>'}
   ${s.indisponibles?.length ? `<p class="note">Cours indisponibles : ${s.indisponibles.map(x => esc(x.nom)).join(", ")}.</p>` : ""}`;
+}
+
+function top10Block(s) {
+  const t = D.top, l = t?.listes?.top10 || [];
+  if (!t) return `<h2>Top 10 du jour</h2><p class="note">Le Top 10 IA apparaîtra après le premier passage de Claude (chaque soir de semaine après la clôture US).
+    Il faut la clé API dans les secrets du repo.</p>`;
+  const byT = Object.fromEntries((s.lignes || []).map(r => [r.ticker, r]));
+  return `<h2>Top 10 du jour · ${esc(t.date)}</h2>
+  ${l.length ? `<table class="list"><tbody>${l.map((x, i) => { const r = byT[x.ticker] || {};
+    return `<tr class="row" data-t="${esc(x.ticker)}"><td style="width:34px;font-size:20px;font-weight:300">${x.rang || i + 1}</td>
+      <td class="name"><b>${esc(x.nom || r.nom || x.ticker)}</b>${x.mouvement && x.mouvement !== "=" ? ` <span class="tagtop">${esc(x.mouvement)}</span>` : ""}<small>${esc(x.pourquoi || "")}</small></td>
+      <td class="r hide-m">${n2(r.cours)}</td><td class="hide-m"><div class="score"><b>${r.score ?? "–"}</b>${meter(r.score || 0)}</div></td>
+      <td>${r.statut ? pill(r.statut) : ""}</td></tr>`; }).join("")}</tbody></table>`
+    : '<p class="note">Claude n\'a retenu aucun titre aujourd\'hui.</p>'}
+  <p class="small" style="margin-top:12px"><a href="#rapport">Lire l'analyse complète</a>
+    · passe : ${(t.listes?.passe || []).map(x => `<a href="#a/${encodeURIComponent(x.ticker)}">${esc(x.nom || x.ticker)}</a>`).join(", ") || "aucune"}
+    · très proche : ${(t.listes?.tres_proche || []).map(x => `<a href="#a/${encodeURIComponent(x.ticker)}">${esc(x.nom || x.ticker)}</a>`).join(", ") || "aucune"}</p>
+  <h2>Tous les marchés</h2>`;
 }
 
 function bindScanner() {
@@ -313,8 +329,8 @@ function vSettings() {
 
 function vRapport() {
   const t = D.top;
-  if (!t) return `<a class="back" href="#scanner">← Scanner</a><div class="empty">Pas encore de rapport « top ». Il tourne le dimanche à 18h, ou à la demande depuis Actions → Bastion → Run workflow (mode top).</div>`;
-  return `<a class="back" href="#scanner">← Scanner</a><h1>Rapport top</h1><div class="muted">${esc(t.date)} · ${t.nb_candidats} titres en baisse examinés sur ${t.nb_univers}</div>
+  if (!t) return `<a class="back" href="#scanner">← Scanner</a><div class="empty">Pas encore de rapport « top ». Il tourne chaque soir de semaine, ou à la demande depuis Actions → Bastion → Run workflow (mode top).</div>`;
+  return `<a class="back" href="#scanner">← Scanner</a><h1>Analyse IA du jour</h1><div class="muted">${esc(t.date)} · ${t.nb_candidats} titres en baisse examinés sur ${t.nb_univers}</div>
     <div class="md" style="margin-top:26px">${md(t.rapport)}</div>`;
 }
 

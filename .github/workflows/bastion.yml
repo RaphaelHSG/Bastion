@@ -2,12 +2,11 @@ name: Bastion
 
 on:
   schedule:
-    - cron: "0 17 * * 0"      # rapport « top » : dimanche 18h (heure suisse en hiver)
-    - cron: "30 22 * * 1-5"   # suivi : chaque soir après la clôture US
+    - cron: "30 22 * * 1-5"   # chaque soir après la clôture US : scan + Top 10 IA du jour
   workflow_dispatch:
     inputs:
       mode:
-        description: "top = rapport complet avec Claude, suivi = contrôle des zones et alertes"
+        description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA"
         type: choice
         options: [top, suivi]
         default: top
@@ -42,9 +41,10 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           BASTION_MODEL: ${{ vars.BASTION_MODEL || 'claude-opus-5-5' }}
           BASTION_EFFORT: ${{ vars.BASTION_EFFORT || 'high' }}
-          BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '40' }}
+          BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '30' }}
+          BASTION_CANDIDATS: ${{ vars.BASTION_CANDIDATS || '25' }}
           NOTIFY_MIN_SCORE: ${{ vars.NOTIFY_MIN_SCORE || '60' }}
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 17 * * 0' && 'top' || 'suivi') }}
+          MODE: ${{ github.event.inputs.mode || vars.BASTION_MODE_SOIR || 'top' }}
         run: python run.py "$MODE"
       - name: Enregistrer
         run: |
@@ -54,7 +54,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Bastion $MODE du $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
         env:
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 17 * * 0' && 'top' || 'suivi') }}
+          MODE: ${{ github.event.inputs.mode || vars.BASTION_MODE_SOIR || 'top' }}
 
   deploy:
     needs: [run]
