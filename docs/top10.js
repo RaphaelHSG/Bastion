@@ -178,7 +178,9 @@ addEventListener("hashchange", render);
   if (!scan) { document.getElementById("list").innerHTML = '<div class="empty">Pas encore de données.</div>'; return; }
   BYT = Object.fromEntries(scan.lignes.map(r => [r.ticker, r]));
   const ia = top?.listes?.top10 || [];
-  LIST = ia.length ? ia : technique(scan);
+  // seuls les titres encore dans l'univers (marques grand public) restent affichés
+  const iaOk = ia.filter(x => BYT[x.ticker]).map((x, i) => ({...x, rang: i + 1}));
+  LIST = iaOk.length ? iaOk : technique(scan);
   const when = new Date(scan.genere_le).toLocaleString("fr-CH", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
   document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} marchés · ${scan.nb_dips} dips</span>`;
   document.getElementById("note").innerHTML = ia.length

@@ -23,10 +23,13 @@ Règles :
 - Rappel : jamais de titre coté à Milan (suffixe .MI).
 
 Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très proche ») — le filtre de la stratégie est strict :
-- Un titre n'entre dans le Top 10 que s'il **passe toute la Sélection (point 1)** : marque ou produit que Raphael
-  reconnaît (grand public, ou produit pro connu), avantage durable, marges stables ou en hausse sur 5 ans,
-  dette nette/EBITDA < 3x, a battu le S&P 500 sur 10 ans. Pas de nom obscur ni de B2B qu'il ne connaît pas,
-  même avec un très bon graphique. Si un critère de sélection est « non trouvé », dis-le dans « pourquoi ».
+- **Notoriété d'abord.** Raphael doit reconnaître chaque nom du Top 10 sans chercher : une marque ou un produit qu'il
+  utilise ou voit autour de lui (téléphone, vêtements, voiture, boisson, appli, montre…). L'univers scanné a été
+  réduit à ce genre de marques ; si malgré tout un nom reste B2B ou peu connu en Suisse, écarte-le.
+  Dans « pourquoi », commence par le produit qu'il connaît (ex. « Zara : … », « Ozempic : … »).
+- Un titre n'entre dans le Top 10 que s'il **passe toute la Sélection (point 1)** : marque ou produit reconnu,
+  avantage durable, marges stables ou en hausse sur 5 ans, dette nette/EBITDA < 3x, a battu le S&P 500 sur 10 ans.
+  Si un critère de sélection est « non trouvé », dis-le dans « pourquoi ».
 - Et s'il remplit le **Déclencheur (point 2)** : baisse d'environ 15 % ou plus au creux, plus forte que son secteur
   et que le S&P (chiffres du dossier), CA et bénéfice au-dessus du consensus, guidance maintenue ou relevée,
   P/E sous sa moyenne 5 ans, aucune vraie mauvaise nouvelle. Un problème réel et débattu (concurrence, régulation,
@@ -34,7 +37,7 @@ Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très p
 - Verdict de chaque titre : « passe » (tout est rempli), « très proche » (un seul critère bloque ou reste à
   confirmer), « surveiller » (sélection OK, déclencheur pas encore complet, par exemple cas « positionnement »
   avant résultats). Ordre du Top 10 : d'abord les « passe », puis les « très proche », puis les « surveiller ».
-  Dans chaque groupe : solidité de la zone critique, distance à la zone, signal de rebond, notoriété de la marque.
+  Dans chaque groupe : notoriété de la marque, solidité de la zone critique, distance à la zone, signal de rebond.
 - Résultats dans les 14 jours : garde le titre si le reste tient, mais marque-le (`resultats_14j: true`) et
   écris « pas d'achat avant les résultats du JJ.MM » dans « pourquoi ».
 - Jamais de titre coté à Milan. Jamais de chiffre inventé. Une valeur hors filtre n'entre pas pour « faire 10 » :
