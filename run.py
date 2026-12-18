@@ -198,7 +198,7 @@ def cmd_suivi(notify=True):
     positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
     tickers = list(dict.fromkeys(list(u) + list(watch) + [p["ticker"] for p in positions]))
     mem = load(DATA / "memoire.json", {"zones": []})
-    lignes, dossiers, erreurs, toutes = [], {}, [], []
+    lignes, dossiers, erreurs, toutes, tfstat = [], {}, [], [], {}
     for t in tickers:
         info = u.get(t) or {}
         d = technique.dossier(t, info.get("secteur") or (watch.get(t) or {}).get("secteur"))
@@ -218,6 +218,10 @@ def cmd_suivi(notify=True):
         except Exception as e:
             print("niveaux", t, e)
             lv = {"tfs": {}, "bougies": {"1D": technique.bougies(t)}}
+        for tf_, r_ in lv["tfs"].items():
+            tfstat[tf_] = tfstat.get(tf_, 0) + 1
+            for v_ in r_["niveaux"]:
+                tfstat[v_["type"]] = tfstat.get(v_["type"], 0) + 1
         _, dl = yahoo(t, "5y", "1d")
         d["variation_1j_pct"] = round((dl[-1]["close"] / dl[-2]["close"] - 1) * 100, 2) if len(dl) > 1 else None
         d["structure"] = (lv["tfs"].get("1D") or {}).get("structure")
@@ -305,6 +309,7 @@ def cmd_suivi(notify=True):
                 print("notification", t, e)
     save(DATA / "etat.json", etat)
     print(f"scan : {len(lignes)} analysés, {len(erreurs)} sans cours, {len(pos_out)} positions, {len(toutes)} alertes")
+    print("niveaux par unité / type :", tfstat)
     publier_rapports()
     return dossiers
 
