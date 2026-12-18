@@ -119,6 +119,8 @@ def zones(daily, weekly, price=None, k=5, tol=TOL, reaction=REACTION, reaction_b
         # réactions historiques : après chaque touche, plus forte hausse et plus forte baisse sur 21 séances
         reac = []
         for i, k, p in touches:
+            if k != kinds[-1] and kinds.count(kinds[-1]) >= 2:
+                continue  # réactions du rôle actuel seulement (rebonds pour un support, rejets pour une résistance)
             nxt = daily[i + 1:i + 1 + react_n]
             if len(nxt) >= 10:
                 reac.append({"date": daily[i]["date"], "type": k,
@@ -136,11 +138,20 @@ def zones(daily, weekly, price=None, k=5, tol=TOL, reaction=REACTION, reaction_b
     return out
 
 
+def est_support(z):
+    """Zone d'achat = vrai support : au moins 2 rebonds sur des plus bas, et soit plus de rebonds que de rejets,
+    soit un dernier contact qui est un rebond (ancienne résistance devenue support)."""
+    t = z.get("types", [])
+    nb, nh = t.count("bas"), t.count("haut")
+    return nb >= 2 and (nb >= nh or t[-1] == "bas")
+
+
 def zone_sous_cours(zs, price):
-    """Zone valable (non cassée) la plus proche sous le cours, ou contenant le cours. Distance en % (positive)."""
+    """Support valable (non cassé, au moins 2 rebonds sur des plus bas) le plus proche sous le cours, ou contenant
+    le cours. Distance en % (positive)."""
     best = None
     for z in zs:
-        if z["cassee"] or z["bas"] > price:
+        if z["cassee"] or z["bas"] > price or not est_support(z):
             continue
         d = 0.0 if z["haut"] >= price else (price - z["haut"]) / price
         if best is None or d < best[1]:

@@ -44,7 +44,8 @@ class ZonesTest(unittest.TestCase):
         self.assertIsNone(z)
 
     def test_distance(self):
-        zs = [{"bas": 95.0, "haut": 97.0, "cassee": False}, {"bas": 80.0, "haut": 82.0, "cassee": False}]
+        zs = [{"bas": 95.0, "haut": 97.0, "cassee": False, "types": ["bas"] * 3}, {"bas": 80.0, "haut": 82.0, "cassee": False, "types": ["bas"] * 3},
+              {"bas": 98.0, "haut": 99.0, "cassee": False, "types": ["haut"] * 4}]
         z, dist = Z.zone_sous_cours(zs, 100.0)
         self.assertEqual(z["bas"], 95.0)
         self.assertAlmostEqual(dist, 3.0)
@@ -57,3 +58,14 @@ class ZonesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SupportTest(unittest.TestCase):
+    def test_resistance_sous_le_cours_n_est_pas_un_support(self):
+        zs = [{"bas": 98.0, "haut": 99.0, "cassee": False, "types": ["haut", "haut", "haut", "bas"]}]
+        self.assertEqual(Z.zone_sous_cours(zs, 100.0), (None, None))
+        zs[0]["types"] = ["haut", "haut", "bas", "bas"]
+        self.assertEqual(Z.zone_sous_cours(zs, 100.0)[0]["bas"], 98.0)
+        # surtout des rejets récents (cas réel Alcon) : pas un support
+        zs[0]["types"] = ["bas", "bas", "haut", "haut", "bas", "haut", "haut", "haut", "bas", "haut"]
+        self.assertEqual(Z.zone_sous_cours(zs, 100.0), (None, None))

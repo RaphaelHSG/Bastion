@@ -186,7 +186,12 @@ def tf_levels(bars, tf, weekly=None):
                  merge=p["merge"], min_bars=p["min_bars"], react_n=p["react_n"])
     lv = []
     for z in zs[:8]:
-        typ = "demand" if z["haut"] <= price * 1.005 else "supply"
+        if z["haut"] <= price * 1.005:
+            if not Z.est_support(z):
+                continue  # sous le cours mais jamais testée comme support : pas une zone d'achat
+            typ = "demand"
+        else:
+            typ = "supply"
         sc = min(95, round(25 + z["solidite"] * 4.5))
         lv.append({"type": typ, "bas": z["bas"], "haut": z["haut"], "cree": z["dates"][0] if tf == "1D" else z["times"][0],
                    "tests": z["touches"], "reactions": z["reactions"], "role": z["role"], "mm200": z["mm200"],

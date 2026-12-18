@@ -32,7 +32,7 @@ function detailHTML(x, r) {
       <span class="px">${fx(r?.cours)} <span class="tk">${esc(r?.devise || "")}</span></span><span class="ch ${r?.variation_1j_pct >= 0 ? "up" : "dn"}">${pc(r?.variation_1j_pct, 2)}</span></div>
     <div class="meta">${r?.statut ? `<span class="st ${ST[r.statut] || ""}">${esc(r.statut)}</span>` : ""}
       <span class="score">QD <b>${r?.score ?? "–"}</b><i><b style="width:${r?.score || 0}%"></b></i></span>
-      <span>Zone <b>${r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–"}</b></span>
+      <span>Support d'achat <b>${r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–"}</b></span>
       <span>Distance <b>${r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %"}</b></span>
       <span>Baisse <b>${pc(r?.baisse_au_creux_pct)}</b></span>
       <span>Invalidation <b class="dn">${r?.invalidation != null ? fx(r.invalidation) : "–"}</b></span>${r?.prochains_resultats ? `<span>Résultats <b>${esc(r.prochains_resultats)}</b></span>` : ""}</div>
@@ -40,6 +40,11 @@ function detailHTML(x, r) {
     ${x.pourquoi ? `<div class="why">${esc(x.pourquoi)}</div>` : ""}
     <div class="meta"><a href="terminal.html#a/${encodeURIComponent(x.ticker)}">Analyse détaillée dans le terminal ›</a></div>
   </section>`;
+}
+
+function estSupport(z) {
+  const t = z.types || [], nb = t.filter(k => k === "bas").length;
+  return nb >= 2 && (nb >= t.length - nb || t[t.length - 1] === "bas");
 }
 
 async function drawChart(el, row) {
@@ -53,15 +58,19 @@ async function drawChart(el, row) {
     timeScale: {borderVisible: false}, crosshair: {mode: C.CrosshairMode.Magnet}});
   const s = ch.addCandlestickSeries({upColor: "#83B58D", downColor: "#C77D78", borderVisible: false, wickUpColor: "#83B58D", wickDownColor: "#C77D78", priceLineColor: "#E5E9E1"});
   s.setData(bars.map(b => ({time: b[0], open: b[1], high: b[2], low: b[3], close: b[4]})));
-  const z = a.zone_sous_cours;
-  if (z) {
-    s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: false, title: ""});
-    // garder la zone visible même si elle est sous les cours affichés
+  // supports d'achat : zones sous le cours qui ont rebondi au moins 2 fois sur des plus bas (2 au maximum)
+  const sup = (a.zones_critiques || []).filter(z => !z.cassee && z.bas <= a.cours && estSupport(z))
+    .sort((x, y) => y.haut - x.haut).slice(0, 2);
+  const z = sup[0];
+  if (z) s.createPriceLine({price: z.invalidation, color: "#C77D78", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
+  if (sup.length) {
+    const lo = Math.min(...sup.map(x => x.invalidation)), hi = Math.max(...sup.map(x => x.haut));
     s.applyOptions({autoscaleInfoProvider: orig => { const r = orig(); if (!r) return r;
-      r.priceRange.minValue = Math.min(r.priceRange.minValue, z.invalidation * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, z.haut); return r; }});
-    const band = document.createElement("div"); band.className = "zone"; el.appendChild(band);
-    const place = () => { const y1 = s.priceToCoordinate(z.haut), y2 = s.priceToCoordinate(z.bas);
-      if (y1 == null || y2 == null) return; Object.assign(band.style, {top: y1 + "px", height: Math.max(2, y2 - y1) + "px", width: (el.clientWidth - ch.priceScale("right").width()) + "px"}); };
+      r.priceRange.minValue = Math.min(r.priceRange.minValue, lo * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, hi); return r; }});
+    const bands = sup.map((x, i) => { const d = document.createElement("div"); d.className = "zone" + (i ? " z2" : "");
+      d.innerHTML = `<span>Support ${i ? "suivant" : "d'achat"} · ${(x.types || []).filter(k => k === "bas").length} rebonds</span>`; el.appendChild(d); return [d, x]; });
+    const place = () => bands.forEach(([d, x]) => { const y1 = s.priceToCoordinate(x.haut), y2 = s.priceToCoordinate(x.bas);
+      if (y1 == null || y2 == null) return; Object.assign(d.style, {top: y1 + "px", height: Math.max(2, y2 - y1) + "px", width: (el.clientWidth - ch.priceScale("right").width()) + "px"}); });
     ch.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(place));
     setTimeout(place, 30);
     new ResizeObserver(() => { ch.applyOptions({width: el.clientWidth}); requestAnimationFrame(place); }).observe(el);
