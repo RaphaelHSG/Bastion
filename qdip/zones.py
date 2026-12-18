@@ -110,12 +110,20 @@ def zones(daily, weekly, price=None):
             cassee = any(w["date"] > last and w["close"] < lo * (1 - BREAK) for w in weekly)
             # une clôture repassée au-dessus ensuite ne compte pas comme nouvelle touche : la zone reste cassée
         span = _months_between(dates[0], dates[-1])
+        # réactions historiques : après chaque touche, plus forte hausse et plus forte baisse sur 21 séances
+        reac = []
+        for i, k, p in touches:
+            nxt = daily[i + 1:i + 22]
+            if len(nxt) >= 10:
+                reac.append({"date": daily[i]["date"], "type": k,
+                             "hausse_21j": round((max(b["high"] for b in nxt) / p - 1) * 100, 1),
+                             "baisse_21j": round((min(b["low"] for b in nxt) / p - 1) * 100, 1)})
         mm = bool(mm200 and lo * 0.99 <= mm200 <= hi * 1.01)
         solidite = round(len(touches) + min(span / 12, 3) + 0.5 * len(wt) + (1 if mm else 0) - (5 if cassee else 0), 1)
         out.append({
             "bas": round(lo, 4), "haut": round(hi, 4), "touches": len(touches), "dates": dates,
             "types": kinds, "touches_hebdo": len(wt), "role": role, "position": pos,
-            "mm200": mm, "cassee": bool(cassee), "etalement_mois": round(span, 1), "solidite": solidite,
+            "mm200": mm, "cassee": bool(cassee), "invalidation": round(lo * (1 - BREAK), 4), "reactions": reac, "etalement_mois": round(span, 1), "solidite": solidite,
         })
     out.sort(key=lambda z: -z["solidite"])
     return out

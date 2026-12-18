@@ -1,5 +1,5 @@
 // Réseau d'abord (données fraîches), cache en secours hors ligne.
-const C = "bastion-v1";
+const C = "bastion-v2";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

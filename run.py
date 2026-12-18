@@ -136,29 +136,136 @@ def alertes_position(d, p):
     return out
 
 
+def region(t):
+    t = t.upper()
+    if t.endswith(".SW"):
+        return "Suisse"
+    if t.endswith(".T"):
+        return "Japon"
+    if any(t.endswith(x) for x in (".PA", ".AS", ".DE", ".CO", ".MC", ".L", ".BR", ".ST", ".HE", ".OL", ".VI", ".LS", ".IR")):
+        return "Europe"
+    return "US"
+
+
+def maj_memoire(mem, d, today):
+    """Garde la trace de la zone clé de chaque titre : apparition, statuts successifs, entrée en zone, résultat."""
+    from qdip.net import yahoo
+    t, z = d["ticker"], d.get("zone_sous_cours")
+    zones = mem.setdefault("zones", [])
+    actives = [m for m in zones if m["ticker"] == t and m["etat"] == "active"]
+    cur = None
+    if z:
+        for m in actives:
+            if m["bas"] <= z["haut"] * 1.01 and z["bas"] <= m["haut"] * 1.01:
+                cur = m
+                break
+        if not cur:
+            cur = {"id": f"{t}-{today.strftime('%y%m%d')}-{len([m for m in zones if m['ticker'] == t]) + 1}", "ticker": t,
+                   "nom": d.get("nom"), "premiere_detection": today.isoformat(), "etat": "active", "historique": [],
+                   "entree": None, "perf": {}}
+            zones.append(cur)
+        cur.update(bas=z["bas"], haut=z["haut"], touches=z["touches"], role=z["role"], invalidation=z["invalidation"],
+                   derniere_vue=today.isoformat(), statut=d["statut"], score=d["score"])
+        h = cur["historique"]
+        if not h or h[-1][1] != d["statut"] or abs(h[-1][2] - d["score"]) >= 10:
+            h.append([today.isoformat(), d["statut"], d["score"], d["cours"]])
+        if d["statut"] == "In Zone" and not cur["entree"]:
+            cur["entree"] = {"date": d["date_cours"], "cours": d["cours"]}
+    for m in actives:
+        if m is cur:
+            continue
+        m["etat"] = "invalidée" if d["cours"] < m["invalidation"] else "inactive"
+        m["fin"] = today.isoformat()
+        m["historique"].append([today.isoformat(), "Invalidated" if m["etat"] == "invalidée" else "Inactive", m.get("score", 0), d["cours"]])
+    # résultat mesuré après l'entrée en zone (5, 21, 63 séances), sur les cours réels
+    _, daily = yahoo(t, "5y", "1d")
+    idx = {b["date"]: i for i, b in enumerate(daily)}
+    for m in [m for m in zones if m["ticker"] == t and m["entree"]]:
+        i = idx.get(m["entree"]["date"])
+        if i is None:
+            continue
+        p0, perf = m["entree"]["cours"], {}
+        for n in (5, 21, 63):
+            if i + n < len(daily):
+                perf[f"j{n}"] = round((daily[i + n]["close"] / p0 - 1) * 100, 1)
+        after = daily[i + 1:i + 64]
+        if after:
+            perf["pire_63j"] = round((min(b["low"] for b in after) / p0 - 1) * 100, 1)
+            perf["meilleur_63j"] = round((max(b["high"] for b in after) / p0 - 1) * 100, 1)
+        m["perf"] = perf
+
+
 def cmd_suivi(notify=True):
     today = date.today()
-    etat = load(DATA / "etat.json", {"envoyees": {}})
-    lignes, toutes = [], []
-    for s in suivis():
-        d = technique.dossier(s["ticker"], s.get("secteur"))
+    etat = load(DATA / "etat.json", {"envoyees": {}, "statuts": {}})
+    etat.setdefault("statuts", {})
+    u = {x["ticker"]: x for x in univers()}
+    watch = {s["ticker"]: s for s in suivis()}
+    positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
+    tickers = list(dict.fromkeys(list(u) + list(watch) + [p["ticker"] for p in positions]))
+    mem = load(DATA / "memoire.json", {"zones": []})
+    lignes, dossiers, erreurs, toutes = [], {}, [], []
+    for t in tickers:
+        info = u.get(t) or {}
+        d = technique.dossier(t, info.get("secteur") or (watch.get(t) or {}).get("secteur"))
         if "erreur" in d:
-            lignes.append({"ticker": s["ticker"], "nom": s.get("nom"), "liste": s["liste"], "erreur": d["erreur"]})
+            erreurs.append({"ticker": t, "nom": info.get("nom") or (watch.get(t) or {}).get("nom") or t, "erreur": d["erreur"]})
             continue
-        a = alertes_titre(d, s, today)
-        lignes.append({"ticker": s["ticker"], "nom": s.get("nom"), "liste": s["liste"], "prochains_resultats": s.get("prochains_resultats"),
-                       "dossier": d, "alertes": [x[2] for x in a]})
-        toutes += [(s["ticker"], s.get("nom") or s["ticker"]) + x for x in a]
+        d["nom"] = info.get("nom") or (watch.get(t) or {}).get("nom") or t
+        technique.enrichir(d)
+        d["region"] = region(t)
+        d["liste"] = (watch.get(t) or {}).get("liste")
+        d["prochains_resultats"] = (watch.get(t) or {}).get("prochains_resultats")
+        dossiers[t] = d
+        maj_memoire(mem, d, today)
+        save(DOCS / "actifs" / f"{t}.json", dict(d, bougies=technique.bougies(t)))
+        lignes.append({k: d.get(k) for k in ("ticker", "nom", "region", "secteur_etf", "cours", "devise", "date_cours", "score", "statut",
+                                              "configuration", "distance_zone_sous_cours_pct", "baisse_au_creux_pct", "baisse_actuelle_pct",
+                                              "nb_zones", "liste", "prochains_resultats", "volume_relatif")})
+        z = d.get("zone_sous_cours") or {}
+        lignes[-1].update(zone_bas=z.get("bas"), zone_haut=z.get("haut"), touches=z.get("touches"), touches_hebdo=z.get("touches_hebdo"),
+                          mm200=z.get("mm200"), role=z.get("role"), invalidation=z.get("invalidation"))
+        if t in watch:
+            toutes += [(t, d["nom"]) + x for x in alertes_titre(d, watch[t], today)]
+        # alertes de statut (titres au score suffisant)
+        prev = etat["statuts"].get(t)
+        mins = int(os.environ.get("NOTIFY_MIN_SCORE", "60"))
+        if prev and d["score"] >= mins:
+            if d["statut"] != prev["statut"] and d["statut"] in ("In Zone", "Near Zone"):
+                toutes.append((t, d["nom"], "statut_" + d["statut"], "default",
+                               f"{d['statut']} · score {d['score']} · zone {d['zone_sous_cours']['bas']:.2f}-{d['zone_sous_cours']['haut']:.2f}"))
+            elif abs(d["score"] - prev["score"]) >= 15:
+                toutes.append((t, d["nom"], "score", "low" if d["score"] < prev["score"] else "default",
+                               f"Score {prev['score']} → {d['score']} ({d['statut']})"))
+        if prev and prev["statut"] not in ("Invalidated", "No zone") and d["statut"] == "Invalidated" and prev["score"] >= mins:
+            toutes.append((t, d["nom"], "invalidee", "high", "Zone clé cassée nettement à la clôture : configuration invalidée."))
+        etat["statuts"][t] = {"statut": d["statut"], "score": d["score"]}
+        print(f"{t:10} {d['statut']:12} score {d['score']:>3}  creux {d['baisse_au_creux_pct']:>6}%")
+    lignes.sort(key=lambda x: -x["score"])
+    scan = {"date": today.isoformat(), "genere_le": now(), "score_version": technique.SCORE_VERSION,
+            "nb_marches": len(tickers), "nb_analyses": len(lignes),
+            "nb_dips": sum(1 for x in lignes if x["baisse_au_creux_pct"] <= -15),
+            "nb_zones": sum(x["nb_zones"] for x in lignes),
+            "nb_pertinents": sum(1 for x in lignes if x["score"] >= 60),
+            "nb_prioritaires": sum(1 for x in lignes if x["score"] >= 75 and x["statut"] in ("In Zone", "Near Zone")),
+            "lignes": lignes, "indisponibles": erreurs}
+    save(DOCS / "scan.json", scan)
     pos_out = []
-    for p in load(DATA / "positions.json", {"lignes": []})["lignes"]:
+    for p in positions:
         d = technique.suivi_position(p["ticker"], p)
         if "erreur" in d:
             pos_out.append({**p, "erreur": d["erreur"]})
             continue
         a = alertes_position(d, p)
-        pos_out.append({**p, "dossier": d, "alertes": [x[2] for x in a]})
+        pos_out.append({**p, "cours": d["cours"], "devise": d["devise"], "position": d["position"],
+                        "plus_haut_52s": d["plus_haut_52s"], "alertes": [x[2] for x in a]})
         toutes += [(p["ticker"], p["ticker"]) + x for x in a]
-    save(DOCS / "suivi.json", {"date": today.isoformat(), "genere_le": now(), "titres": lignes, "positions": pos_out})
+    save(DOCS / "positions.json", {"date": today.isoformat(), "lignes": pos_out})
+    mem["zones"] = mem["zones"][-3000:]
+    save(DATA / "memoire.json", mem)
+    save(DOCS / "memoire.json", mem)
+    save(DOCS / "alertes.json", ([{"date": today.isoformat(), "ticker": a[0], "nom": a[1], "type": a[2], "texte": a[4]} for a in toutes]
+                                  + load(DOCS / "alertes.json", []))[:300])
     topic = os.environ.get("NTFY_TOPIC")
     if notify and topic:
         limite = (today - timedelta(days=5)).isoformat()
@@ -169,12 +276,12 @@ def cmd_suivi(notify=True):
             if etat["envoyees"].get(key, "") >= limite:
                 continue
             try:
-                ntfy(topic, f"Bastion · {nom}", txt, APP_URL, priority=prio)
+                ntfy(topic, f"Bastion · {nom}", txt, APP_URL + f"#a/{t}", priority=prio)
                 etat["envoyees"][key] = today.isoformat()
             except Exception as e:
                 print("notification", t, e)
-        save(DATA / "etat.json", etat)
-    print(f"suivi : {len(lignes)} titres, {len(pos_out)} positions, {len(toutes)} alertes")
+    save(DATA / "etat.json", etat)
+    print(f"scan : {len(lignes)} analysés, {len(erreurs)} sans cours, {len(pos_out)} positions, {len(toutes)} alertes")
 
 
 if __name__ == "__main__":

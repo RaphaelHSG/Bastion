@@ -43,6 +43,7 @@ jobs:
           BASTION_MODEL: ${{ vars.BASTION_MODEL || 'claude-opus-5-5' }}
           BASTION_EFFORT: ${{ vars.BASTION_EFFORT || 'high' }}
           BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '40' }}
+          NOTIFY_MIN_SCORE: ${{ vars.NOTIFY_MIN_SCORE || '60' }}
           MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 17 * * 0' && 'top' || 'suivi') }}
         run: python run.py "$MODE"
       - name: Enregistrer

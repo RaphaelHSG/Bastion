@@ -12,9 +12,36 @@ App : https://raphaelhsg.github.io/Bastion/ (à ajouter à l'écran d'accueil : 
 | Quand | Mode | Quoi |
 |---|---|---|
 | Dimanche 18h (heure suisse) et à la demande | `top` | Balaie l'univers de marques (`data/univers.json`), calcule pour chacune la baisse, la comparaison secteur/S&P et les zones critiques, puis Claude vérifie les fondamentaux sur le web et écrit le rapport « top » (listes « passe » et « très proche »). |
-| Chaque soir de semaine après la clôture US | `suivi` | Sans IA : recalcule les zones des titres suivis et de tes positions, et t'envoie une notification si un titre entre dans sa zone avec un signal de rebond, si une condition de sortie tombe, ou si le cours revient vers son plus haut. |
+| Chaque soir de semaine après la clôture US | `suivi` | Sans IA : scanne tout l'univers (zones, score, statut), met à jour la mémoire des zones et tes positions, et t'envoie une notification si un titre entre dans sa zone avec un signal de rebond, si une zone est invalidée, si une condition de sortie tombe, ou si le cours revient vers son plus haut. |
 
 Lancement à la main : onglet **Actions → Bastion → Run workflow**, choisir `top` ou `suivi`.
+
+## L'app
+
+Design suisse, minimaliste (fond #F1F0EB, accent #B9D78B). Quatre pages :
+
+- **Scanner** : marchés analysés, Quality Dips, zones clés, heure de la dernière analyse ; liste classée par Quality
+  Score avec prix, configuration, distance à la zone et statut (In Zone ≤ 1 %, Near Zone ≤ 5 %, Emerging, Invalidated).
+  Recherche, filtres par marché et statut, score minimum, favoris, tri. Un clic ouvre **Zone Intelligence** :
+  graphique en chandeliers (TradingView Lightweight Charts) avec la Key Demand Zone, la Key Supply Zone, les zones de
+  réaction historiques, le niveau d'invalidation et les repères du Quality Dip (plus haut 52 s., creux), puis
+  l'interprétation (analyse IA du rapport top si le titre y figure, sinon lecture automatique par règles), le détail du
+  score et la **Zone DNA** de chaque zone.
+- **Zones** : la zone clé de chaque actif.
+- **Memory** : chaque zone clé détectée est gardée avec ses statuts successifs, son entrée en zone et la performance
+  5, 21 et 63 séances après. Sert à calibrer le score.
+- **Settings** : seuil, marché par défaut, favoris, alertes, liens vers l'univers, les positions et les règles.
+
+Aucune donnée inventée ni de démonstration : tout vient des clôtures Yahoo calculées par GitHub Actions. Pas de
+temps réel. Pas de « liquidity areas » ni d'order blocks : ces notions ne sont pas calculées tant qu'il n'y a pas de
+méthode fiable sur données journalières.
+
+### Quality Score (v1)
+
+Sur 100 : solidité de la zone (30), profondeur du retracement (20, plein entre −15 % et −40 %), baisse plus forte
+que le S&P et le secteur (15), proximité de la zone (15), price action (creux plus haut, cassure : 10),
+multi-timeframe (5), MM200 (5). Plafonné à 40 sans baisse d'au moins 10 % et à 20 sans zone valable. Pondérations
+fixées à l'avance, **pas encore calibrées** : ce n'est pas une probabilité de réussite.
 
 ## Les règles
 
@@ -55,7 +82,7 @@ retour vers le plus haut d'avant la baisse ou vers une résistance majeure.
 - Secret `NTFY_TOPIC` (facultatif) : le sujet ntfy.sh où envoyer les notifications. Tu peux reprendre celui de Meridian
   ou en créer un nouveau dans l'app ntfy.
 - Variables (facultatives) : `BASTION_MODEL` (défaut `claude-opus-5-5`), `BASTION_EFFORT` (défaut `high`),
-  `BASTION_MAX_SEARCH` (défaut 40 recherches web par rapport, pour maîtriser le coût).
+  `BASTION_MAX_SEARCH` (défaut 40 recherches web par rapport, pour maîtriser le coût), `NOTIFY_MIN_SCORE` (défaut 60).
 
 ## Fichiers
 

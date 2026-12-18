@@ -111,3 +111,82 @@ def suivi_position(t, pos):
                              and (d["zone_resistance_au_dessus"] or {}).get("touches", 0) >= 4,
     }
     return d
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Score qualité /100 et statut. Pondérations fixées à l'avance (v1), PAS encore calibrées sur l'historique :
+# la page Memory mesure ce que deviennent les zones pour pouvoir les ajuster plus tard. Ce n'est pas une probabilité.
+SCORE_VERSION = "v1-2026-12-18"
+
+
+def statut(d):
+    z, dist = d.get("zone_sous_cours"), d.get("distance_zone_sous_cours_pct")
+    cassees = [x for x in d.get("zones_critiques", []) if x["cassee"] and x["bas"] > d["cours"]]
+    if not z:
+        return "Invalidated" if cassees else "No zone"
+    if dist <= 1:
+        return "In Zone"
+    if dist <= 5:
+        return "Near Zone"
+    return "Emerging"
+
+
+def score(d):
+    """Renvoie (score, détail). Chaque composante est bornée ; total sur 100."""
+    z, dist, s = d.get("zone_sous_cours"), d.get("distance_zone_sous_cours_pct"), d["signal"]
+    dd = d["baisse_au_creux_pct"]
+    c = {}
+    c["zone"] = min(30, round(z["solidite"] * 2, 1)) if z else 0                      # solidité de la zone
+    c["retracement"] = 20 if -40 <= dd <= -15 else 12 if -15 < dd <= -10 or -55 <= dd < -40 else 0
+    rel = 0
+    if d.get("sp500_meme_periode_pct") is not None and dd < d["sp500_meme_periode_pct"]:
+        rel += 7.5
+    if d.get("secteur_meme_periode_pct") is not None and dd < d["secteur_meme_periode_pct"]:
+        rel += 7.5
+    c["baisse_relative"] = rel                                                          # baisse plus forte que S&P / secteur
+    c["proximite"] = round(max(0, 15 - 1.5 * dist), 1) if dist is not None else 0
+    c["price_action"] = (5 if s["creux_plus_haut"] else 0) + (5 if s["cassure_resistance_locale"] else 0)
+    c["multi_timeframe"] = 5 if z and z["touches_hebdo"] >= 2 else 2 if z and z["touches_hebdo"] == 1 else 0
+    c["mm200"] = 5 if z and z["mm200"] else 0
+    total = round(sum(c.values()))
+    if dd > -10:                       # pas de vraie baisse : pas un Quality Dip
+        c["baisse_relative"] = 0
+        total = min(round(sum(c.values())), 40)
+    if statut(d) in ("Invalidated", "No zone"):
+        total = min(total, 20)
+    return total, c
+
+
+def configuration(d):
+    z = d.get("zone_sous_cours")
+    if not z:
+        return "Pas de zone valable"
+    qd = "Quality Dip" if d["baisse_au_creux_pct"] <= -15 else "Correction" if d["baisse_au_creux_pct"] <= -8 else "Tendance"
+    return f"{qd} · {z['role']}"
+
+
+def volume_relatif(daily):
+    v = [b.get("volume") or 0 for b in daily]
+    if len(v) < 120 or not sum(v[-100:]):
+        return None
+    return round((sum(v[-20:]) / 20) / (sum(v[-100:]) / 100), 2)
+
+
+def enrichir(d):
+    """Ajoute statut, score, configuration et volume relatif à un dossier."""
+    if "erreur" in d:
+        return d
+    _, daily = yahoo(d["ticker"], "5y", "1d")
+    d["volume_relatif"] = volume_relatif(daily)
+    d["statut"] = statut(d)
+    d["score"], d["score_detail"] = score(d)
+    d["score_version"] = SCORE_VERSION
+    d["configuration"] = configuration(d)
+    return d
+
+
+def bougies(ticker, n=520):
+    """OHLC compact pour le graphique (2 ans environ)."""
+    _, daily = yahoo(ticker, "5y", "1d")
+    return [[b["date"], round(b["open"], 4), round(b["high"], 4), round(b["low"], 4), round(b["close"], 4), int(b.get("volume") or 0)]
+            for b in daily[-n:]]
