@@ -56,7 +56,12 @@ def cmd_top():
     positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
     garder = {x["ticker"] for x in suivis()} | {p["ticker"] for p in positions} | {x["ticker"] for x in prec.get("top10", [])}
     n = int(os.environ.get("BASTION_CANDIDATS", "25"))
-    dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE], key=lambda d: -d["score"])
+    def pire_que_marche(d):
+        # déclencheur : baisse plus forte que le secteur ET que le S&P sur la même période
+        b, sp, sec = d["baisse_au_creux_pct"], d.get("sp500_meme_periode_pct"), d.get("secteur_meme_periode_pct")
+        return (sp is None or b < sp) and (sec is None or b < sec)
+    dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE and not d["ticker"].endswith(".MI")],
+                  key=lambda d: (not pire_que_marche(d), -d["score"]))
     candidats = dips[:n] + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips[:n]]
     pris = {d["ticker"] for d in candidats}
     ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"], "score": d["score"]}

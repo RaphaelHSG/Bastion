@@ -16,7 +16,7 @@ function technique(scan) {
 function spark(r) {
   const v = r?.spark || [];
   if (v.length < 2) return "";
-  const W = 96, H = 26, zb = r.zone_bas, zh = r.zone_haut;
+  const W = 140, H = 34, zb = r.zone_bas, zh = r.zone_haut;
   let lo = Math.min(...v), hi = Math.max(...v);
   if (zb != null) { lo = Math.min(lo, zb); hi = Math.max(hi, zh); }
   const y = p => (H - 2 - (p - lo) / ((hi - lo) || 1) * (H - 4)).toFixed(1);
@@ -42,14 +42,15 @@ function rowHTML(x, r) {
     <td class="n hide-m">${fx(r?.bas_1j)}</td>
     <td class="bar hide-s"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
     <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
-    <td class="n st2 ${ST[r?.statut] || ""} hide-s">${esc(r?.statut || "")}</td>
+    <td class="vd hide-s">${x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(x.verdict)}</span>` : ""}${x.resultats_14j ? ` <span class="v rs" title="Résultats dans moins de 2 semaines : pas d'achat avant">résultats</span>` : ""}</td>
+    <td class="n st2 ${ST[r?.statut] || ""} hide-s hide-l">${esc(r?.statut || "")}</td>
   </tr>`;
 }
 
 function listHTML(list) {
   return `<div class="wl"><table>
     <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th>3 mois</th><th class="n">Dernier</th><th class="n hide-s">Var.</th>
-      <th class="n hide-m">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s"></th><th class="n">%Var</th><th class="n hide-s">Zone</th></tr></thead>
+      <th class="n hide-m">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s"></th><th class="n">%Var</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
     <tbody>${list.map(y => rowHTML(y, BYT[y.ticker])).join("")}</tbody></table></div>`;
 }
 

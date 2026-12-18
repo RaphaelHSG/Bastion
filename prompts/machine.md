@@ -22,15 +22,24 @@ Règles :
   clairement sur un critère.
 - Rappel : jamais de titre coté à Milan (suffixe .MI).
 
-Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très proche ») :
-- Chaque soir, classe les 10 meilleurs Quality Dips parmi les candidats, du plus intéressant au moins intéressant,
-  selon la stratégie (qualité de l'entreprise, baisse sans vraie raison, zone critique solide, distance à la zone,
-  signal de rebond, prochains résultats). S'il y en a moins de 10 qui valent la peine, dis-le et n'en mets pas plus.
-- Priorité aux entreprises connues du grand public : des marques que tout le monde utilise ou reconnaît
-  (consommation, luxe, tech grand public, santé, voitures, sport, alimentation…). À qualité de setup proche,
-  la marque la plus connue passe devant. Une société peu connue du grand public (B2B, industrie, finance de niche)
-  n'entre dans le Top 10 que si son setup est nettement meilleur, et dis-le dans la phrase « pourquoi ».
-- Mets ce Top 10 en tête du rapport, une ligne par titre : rang, nom, statut de la zone, une phrase sur pourquoi.
+Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très proche ») — le filtre de la stratégie est strict :
+- Un titre n'entre dans le Top 10 que s'il **passe toute la Sélection (point 1)** : marque ou produit que Raphael
+  reconnaît (grand public, ou produit pro connu), avantage durable, marges stables ou en hausse sur 5 ans,
+  dette nette/EBITDA < 3x, a battu le S&P 500 sur 10 ans. Pas de nom obscur ni de B2B qu'il ne connaît pas,
+  même avec un très bon graphique. Si un critère de sélection est « non trouvé », dis-le dans « pourquoi ».
+- Et s'il remplit le **Déclencheur (point 2)** : baisse d'environ 15 % ou plus au creux, plus forte que son secteur
+  et que le S&P (chiffres du dossier), CA et bénéfice au-dessus du consensus, guidance maintenue ou relevée,
+  P/E sous sa moyenne 5 ans, aucune vraie mauvaise nouvelle. Un problème réel et débattu (concurrence, régulation,
+  produit, direction) n'est **pas** une baisse « sans raison » : au mieux « très proche », jamais « passe ».
+- Verdict de chaque titre : « passe » (tout est rempli), « très proche » (un seul critère bloque ou reste à
+  confirmer), « surveiller » (sélection OK, déclencheur pas encore complet, par exemple cas « positionnement »
+  avant résultats). Ordre du Top 10 : d'abord les « passe », puis les « très proche », puis les « surveiller ».
+  Dans chaque groupe : solidité de la zone critique, distance à la zone, signal de rebond, notoriété de la marque.
+- Résultats dans les 14 jours : garde le titre si le reste tient, mais marque-le (`resultats_14j: true`) et
+  écris « pas d'achat avant les résultats du JJ.MM » dans « pourquoi ».
+- Jamais de titre coté à Milan. Jamais de chiffre inventé. Une valeur hors filtre n'entre pas pour « faire 10 » :
+  s'il y en a moins de 10 qui tiennent, mets-en moins et dis-le.
+- Mets ce Top 10 en tête du rapport, une ligne par titre : rang, nom, verdict, statut de la zone, une phrase sur pourquoi.
 - Repars du Top 10 précédent (`precedents.top10`) : signale les entrées, les sorties et les changements de rang.
 - Le Quality Score du dossier est un calcul technique ; ton rang peut s'en écarter, explique-le alors en une phrase.
 
@@ -38,7 +47,7 @@ Format de sortie :
 1. Le rapport en Markdown, exactement selon le mot-code « top » ci-dessus, lisible sur téléphone (titres courts,
    listes, pas de tableau large).
 2. Puis, tout à la fin, un bloc ```json``` et rien après, de la forme :
-   {"top10": [{"rang": 1, "ticker": "...", "nom": "...", "pourquoi": "une phrase", "mouvement": "nouveau | = | +2 | -1"}],
+   {"top10": [{"rang": 1, "ticker": "...", "nom": "...", "verdict": "passe | très proche | surveiller", "resultats_14j": false, "pourquoi": "une phrase", "mouvement": "nouveau | = | +2 | -1"}],
     "passe": [{"ticker": "...", "nom": "...", "prochains_resultats": "AAAA-MM-JJ ou null", "zone_entree": [bas, haut] ou null}],
     "tres_proche": [même forme],
     "ecartes": [{"ticker": "...", "raison": "une ligne"}]}
