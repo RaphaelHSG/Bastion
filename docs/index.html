@@ -26,7 +26,15 @@ header .sub{color:var(--tx2);font-size:12.5px}
 header .right{margin-left:auto;text-align:right;color:var(--tx2);font-size:12px;font-family:var(--m)}
 .note{padding:10px 24px;color:var(--tx2);font-size:12.5px;border-bottom:1px solid var(--bd);background:var(--bg2)}
 .note b{color:var(--liq);font-weight:500}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:1px;background:var(--bd)}
+main{max-width:900px;margin:0 auto}
+.row{display:grid;grid-template-columns:36px 1fr auto auto;gap:4px 14px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--bd);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row:hover,.row:active{background:var(--pan)}
+.row .l2{grid-column:2/5;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--tx2);align-items:center}
+.row .l2 b{color:var(--tx);font-weight:500;font-family:var(--m)}
+.row .go{color:var(--tx2);font-size:18px}
+.back{display:inline-block;padding:14px 24px 4px;color:var(--tx2);text-decoration:none;font-size:13px}
+.detail{padding:6px 24px 20px}
+.detail .chart{height:min(60vh,460px)}
 .card{background:var(--bg);padding:14px 18px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .rk{font-family:var(--m);font-size:22px;color:var(--tx2);width:30px}
@@ -46,16 +54,16 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:
 .empty{padding:60px 24px;color:var(--tx2);background:var(--bg)}
 footer{padding:16px 24px 28px;color:var(--tx2);font-size:11.5px;border-top:1px solid var(--bd)}
 footer a{color:var(--tx2)}
-@media (max-width:520px){header{padding:12px 16px}.note{padding:10px 16px}main{grid-template-columns:1fr}.card{padding:12px 14px}.chart{height:190px}.right .hide-s{display:none}}
+@media (max-width:520px){header{padding:12px 16px}.note{padding:10px 16px}.row{padding:12px 16px;gap:4px 10px}.detail{padding:6px 16px 20px}.back{padding:12px 16px 4px}.right .hide-s{display:none}}
 </style>
 </head>
 <body>
 <header><img src="icon-192.png?v=4" alt=""><div><h1>Bastion · Top 10 du jour</h1><div class="sub">Quality Dips · zones critiques</div></div><div class="right" id="when"></div></header>
 <div class="note" id="note"></div>
 <main id="list"><div class="empty">Chargement…</div></main>
-<footer>Cours Yahoo Finance, clôtures différées, pas de temps réel. Zone verte : zone critique sous le cours (3 touches ou plus). Tirets rouges : invalidation.
+<footer>Cours Yahoo Finance, clôtures différées, pas de temps réel. Touche un titre pour ouvrir son graphique : zone critique en vert, invalidation en tirets rouges.
   Recherche uniquement, Bastion n'achète rien, ce n'est pas un conseil financier. · Graphiques : <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>. · <a href="terminal.html">Terminal complet</a></footer>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script src="top10.js?v=4"></script>
+<script src="top10.js?v=5"></script>
 </body>
 </html>
