@@ -102,3 +102,5 @@ code{font-family:var(--m);background:var(--el);padding:0 4px;border-radius:2px}
   .t .hm{display:none}.tiles{grid-template-columns:1fr 1fr}
 }
 #shell{padding-top:env(safe-area-inset-top)}html{background:#101310}
+
+@media (display-mode: standalone){#shell{padding-top:calc(env(safe-area-inset-top) + 34px)}}
