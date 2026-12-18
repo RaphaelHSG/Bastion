@@ -236,7 +236,7 @@ def cmd_suivi(notify=True):
         lignes.append({k: d.get(k) for k in ("ticker", "nom", "region", "secteur_etf", "cours", "devise", "date_cours", "score", "statut",
                                               "configuration", "distance_zone_sous_cours_pct", "baisse_au_creux_pct", "baisse_actuelle_pct",
                                               "nb_zones", "liste", "rang_top10", "prochains_resultats", "volume_relatif",
-                                              "variation_1j_pct", "variation_1j", "haut_1j", "bas_1j", "structure")})
+                                              "variation_1j_pct", "variation_1j", "haut_1j", "bas_1j", "structure", "plus_haut_52s")})
         lignes[-1]["spark"] = [round(b["close"], 3) for b in dl[-90:]]
         zk = d.get("zone_sous_cours")
         m1 = [v for v in (lv["tfs"].get("1D") or {}).get("niveaux", []) if zk and v["type"] == "demand" and abs(v["bas"] - zk["bas"]) < 1e-6]

@@ -26,6 +26,13 @@ function spark(r) {
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${band}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
 }
 
+// distance du cours actuel jusqu'au plus haut 52 semaines (hausse nécessaire pour y revenir)
+function versHaut(r) {
+  if (r?.plus_haut_52s && r?.cours) return (r.plus_haut_52s / r.cours - 1) * 100;
+  const b = r?.baisse_actuelle_pct;
+  return b == null || b <= -100 ? null : (1 / (1 + b / 100) - 1) * 100;
+}
+
 function rowHTML(x, r) {
   const v = r?.variation_1j_pct, cls = v == null ? "" : v >= 0 ? "up" : "dn";
   const sg = n => n == null ? "–" : (n > 0 ? "+" : "") + fx(n, Math.abs(n) >= 1000 ? 0 : 2);
@@ -34,14 +41,15 @@ function rowHTML(x, r) {
   return `<tr onclick="location.hash='t/${encodeURIComponent(x.ticker)}'">
     <td class="nm"><span class="rk">${x.rang})</span> ${esc(x.nom || r?.nom || x.ticker)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv">${esc(x.mouvement)}</span>` : ""}</td>
     <td class="tk hide-s">${esc(x.ticker)}</td>
-    <td class="sp">${spark(r)}</td>
+    <td class="sp hide-s">${spark(r)}</td>
     <td class="n">${fx(r?.cours)}</td>
     <td class="n ${cls} hide-s">${sg(r?.variation_1j)}</td>
-    <td class="n dt hide-m">${d}</td>
+    <td class="n dt hide-m hide-l">${d}</td>
     <td class="n hide-m">${fx(r?.haut_1j)}</td>
     <td class="n hide-m">${fx(r?.bas_1j)}</td>
-    <td class="bar hide-s"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
+    <td class="bar hide-s hide-l"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
     <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
+    <td class="n vh">${versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + "%"}</td>
     <td class="vd hide-s">${x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(x.verdict)}</span>` : ""}${x.resultats_14j ? ` <span class="v rs" title="Résultats dans moins de 2 semaines : pas d'achat avant">résultats</span>` : ""}</td>
     <td class="n st2 ${ST[r?.statut] || ""} hide-s hide-l">${esc(r?.statut || "")}</td>
   </tr>`;
@@ -49,8 +57,8 @@ function rowHTML(x, r) {
 
 function listHTML(list) {
   return `<div class="wl"><table>
-    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th>3 mois</th><th class="n">Dernier</th><th class="n hide-s">Var.</th>
-      <th class="n hide-m">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s"></th><th class="n">%Var</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
+    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th class="hide-s">3 mois</th><th class="n">Dernier</th><th class="n hide-s">Var.</th>
+      <th class="n hide-m hide-l">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s hide-l"></th><th class="n">%Var</th><th class="n">→ Haut 52s</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
     <tbody>${list.map(y => rowHTML(y, BYT[y.ticker])).join("")}</tbody></table></div>`;
 }
 
@@ -72,6 +80,7 @@ function detailHTML(x, r) {
       ${kv("Invalidation", r?.invalidation != null ? fx(r.invalidation) : "–", "dn")}
       ${kv("Statut", esc(r?.statut || "–"), ST[r?.statut] === "in" ? "up" : "")}
       ${kv("Baisse au creux", pc(r?.baisse_au_creux_pct))}
+      ${kv("Distance au plus haut 52 sem.", versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + " %" + (r?.plus_haut_52s ? ` (${fx(r.plus_haut_52s)})` : ""), "amb")}
       ${kv("Quality Score", r?.score ?? "–", "amb")}
       ${kv("Haut / bas du jour", `${fx(r?.haut_1j)} / ${fx(r?.bas_1j)}`)}
       ${kv("Prochains résultats", esc(r?.prochains_resultats || "–"))}
