@@ -26,6 +26,10 @@ Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très p
 - Chaque soir, classe les 10 meilleurs Quality Dips parmi les candidats, du plus intéressant au moins intéressant,
   selon la stratégie (qualité de l'entreprise, baisse sans vraie raison, zone critique solide, distance à la zone,
   signal de rebond, prochains résultats). S'il y en a moins de 10 qui valent la peine, dis-le et n'en mets pas plus.
+- Priorité aux entreprises connues du grand public : des marques que tout le monde utilise ou reconnaît
+  (consommation, luxe, tech grand public, santé, voitures, sport, alimentation…). À qualité de setup proche,
+  la marque la plus connue passe devant. Une société peu connue du grand public (B2B, industrie, finance de niche)
+  n'entre dans le Top 10 que si son setup est nettement meilleur, et dis-le dans la phrase « pourquoi ».
 - Mets ce Top 10 en tête du rapport, une ligne par titre : rang, nom, statut de la zone, une phrase sur pourquoi.
 - Repars du Top 10 précédent (`precedents.top10`) : signale les entrées, les sorties et les changements de rang.
 - Le Quality Score du dossier est un calcul technique ; ton rang peut s'en écarter, explique-le alors en une phrase.

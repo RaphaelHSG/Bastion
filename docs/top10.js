@@ -69,11 +69,26 @@ async function drawChart(el, row) {
       r.priceRange.minValue = Math.min(r.priceRange.minValue, lo * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, hi); return r; }});
     const bands = sup.map((x, i) => { const d = document.createElement("div"); d.className = "zone" + (i ? " z2" : "");
       d.innerHTML = `<span>Support ${i ? "suivant" : "d'achat"} · ${(x.types || []).filter(k => k === "bas").length} rebonds</span>`; el.appendChild(d); return [d, x]; });
-    const place = () => bands.forEach(([d, x]) => { const y1 = s.priceToCoordinate(x.haut), y2 = s.priceToCoordinate(x.bas);
-      if (y1 == null || y2 == null) return; Object.assign(d.style, {top: y1 + "px", height: Math.max(2, y2 - y1) + "px", width: (el.clientWidth - ch.priceScale("right").width()) + "px"}); });
-    ch.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(place));
-    setTimeout(place, 30);
-    new ResizeObserver(() => { ch.applyOptions({width: el.clientWidth}); requestAnimationFrame(place); }).observe(el);
+    // recalé à chaque image : la bande suit le zoom, le glissement au doigt et l'échelle de prix
+    let last = "";
+    const place = () => {
+      if (!el.isConnected) return;
+      const W = el.clientWidth - ch.priceScale("right").width(), H = el.clientHeight - ch.timeScale().height();
+      const pos = bands.map(([d, x]) => [s.priceToCoordinate(x.haut), s.priceToCoordinate(x.bas)]);
+      const key = W + "," + H + "," + pos.flat().join(",");
+      if (key !== last) {
+        last = key;
+        bands.forEach(([d], i) => { const [y1, y2] = pos[i];
+          if (y1 == null || y2 == null) { d.style.display = "none"; return; }
+          const top = Math.max(0, y1), bot = Math.min(H, y2);
+          if (bot <= top) { d.style.display = "none"; return; }
+          Object.assign(d.style, {display: "", top: top + "px", height: Math.max(2, bot - top) + "px", width: W + "px"});
+          d.firstChild.style.display = y1 < 14 ? "none" : ""; });
+      }
+      requestAnimationFrame(place);
+    };
+    requestAnimationFrame(place);
+    new ResizeObserver(() => ch.applyOptions({width: el.clientWidth})).observe(el);
   } else new ResizeObserver(() => ch.applyOptions({width: el.clientWidth})).observe(el);
   ch.timeScale().fitContent();
 }
