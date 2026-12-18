@@ -10,8 +10,9 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from qdip import technique
-from qdip.net import ntfy
+from qdip import alertes as AL
+from qdip import levels, technique
+from qdip.net import ntfy, yahoo
 
 ROOT = Path(__file__).resolve().parent
 DATA, DOCS = ROOT / "data", ROOT / "docs" / "data"
@@ -77,11 +78,7 @@ def cmd_top():
         for r in scan.get("lignes", []):
             r["liste"], r["rang_top10"] = lst.get(r["ticker"]), rang.get(r["ticker"])
         save(DOCS / "scan.json", scan)
-    save(DOCS / "top.json", rec)
-    save(DOCS / "rapports" / f"{today}.json", rec)
-    hist = load(DOCS / "historique.json", [])
-    hist = [h for h in hist if h["date"] != today] + [{"date": today, "top10": [x["ticker"] for x in listes.get("top10", [])]}]
-    save(DOCS / "historique.json", hist[-120:])
+    publier_rapports()
     topic = os.environ.get("NTFY_TOPIC")
     if topic and listes.get("top10"):
         body = "\n".join(f"{x.get('rang', i + 1)}. {x.get('nom') or x['ticker']} {x.get('mouvement') or ''}".rstrip()
@@ -216,10 +213,25 @@ def cmd_suivi(notify=True):
         d["prochains_resultats"] = (watch.get(t) or {}).get("prochains_resultats")
         dossiers[t] = d
         maj_memoire(mem, d, today)
-        save(DOCS / "actifs" / f"{t}.json", dict(d, bougies=technique.bougies(t)))
+        try:
+            lv = levels.analyse(t, d)
+        except Exception as e:
+            print("niveaux", t, e)
+            lv = {"tfs": {}, "bougies": {"1D": technique.bougies(t)}}
+        _, dl = yahoo(t, "5y", "1d")
+        d["variation_1j_pct"] = round((dl[-1]["close"] / dl[-2]["close"] - 1) * 100, 2) if len(dl) > 1 else None
+        d["structure"] = (lv["tfs"].get("1D") or {}).get("structure")
+        save(DOCS / "actifs" / f"{t}.json", dict(d, niveaux=lv["tfs"], bougies=lv["bougies"]))
         lignes.append({k: d.get(k) for k in ("ticker", "nom", "region", "secteur_etf", "cours", "devise", "date_cours", "score", "statut",
                                               "configuration", "distance_zone_sous_cours_pct", "baisse_au_creux_pct", "baisse_actuelle_pct",
-                                              "nb_zones", "liste", "rang_top10", "prochains_resultats", "volume_relatif")})
+                                              "nb_zones", "liste", "rang_top10", "prochains_resultats", "volume_relatif",
+                                              "variation_1j_pct", "structure")})
+        lignes[-1]["spark"] = [round(b["close"], 3) for b in dl[-90:]]
+        zk = d.get("zone_sous_cours")
+        m1 = [v for v in (lv["tfs"].get("1D") or {}).get("niveaux", []) if zk and v["type"] == "demand" and abs(v["bas"] - zk["bas"]) < 1e-6]
+        lignes[-1]["zone_cle_confluence"] = m1[0].get("confluence", []) if m1 else []
+        sup = d.get("zone_resistance_au_dessus") or {}
+        lignes[-1].update(supply_bas=sup.get("bas"), supply_haut=sup.get("haut"), distance_supply_pct=d.get("distance_resistance_pct"))
         z = d.get("zone_sous_cours") or {}
         lignes[-1].update(zone_bas=z.get("bas"), zone_haut=z.get("haut"), touches=z.get("touches"), touches_hebdo=z.get("touches_hebdo"),
                           mm200=z.get("mm200"), role=z.get("role"), invalidation=z.get("invalidation"))
@@ -262,9 +274,22 @@ def cmd_suivi(notify=True):
     mem["zones"] = mem["zones"][-3000:]
     save(DATA / "memoire.json", mem)
     save(DOCS / "memoire.json", mem)
-    save(DOCS / "alertes.json", ([{"date": today.isoformat(), "ticker": a[0], "nom": a[1], "type": a[2], "texte": a[4]} for a in toutes]
-                                  + load(DOCS / "alertes.json", []))[:300])
+    log = ([{"date": today.isoformat(), "ticker": a[0], "nom": a[1], "type": a[2], "texte": a[4]} for a in toutes]
+           + [x for x in load(DATA / "alertes_log.json", []) if x["date"] != today.isoformat()])[:300]
+    save(DATA / "alertes_log.json", log)
+    save(DOCS / "alertes.json", log)
     topic = os.environ.get("NTFY_TOPIC")
+    perso = AL.lire()
+    if perso:
+        cours = {t: (d["cours"], d["date_cours"]) for t, d in dossiers.items()}
+        for a in perso:
+            if a["ticker"] not in cours:
+                dd = technique.dossier(a["ticker"])
+                if "erreur" not in dd:
+                    cours[a["ticker"]] = (dd["cours"], dd["date_cours"])
+        notif = (lambda ti, tx: ntfy(topic, ti, tx, APP_URL, priority="high", tags="bell")) if (notify and topic) else (lambda ti, tx: None)
+        perso = AL.verifier(perso, cours, notif) if notify else perso
+    save(DOCS / "alertes_perso.json", perso)
     if notify and topic:
         limite = (today - timedelta(days=5)).isoformat()
         for t, nom, kind, prio, txt in toutes:
@@ -280,7 +305,27 @@ def cmd_suivi(notify=True):
                 print("notification", t, e)
     save(DATA / "etat.json", etat)
     print(f"scan : {len(lignes)} analysés, {len(erreurs)} sans cours, {len(pos_out)} positions, {len(toutes)} alertes")
+    publier_rapports()
     return dossiers
+
+
+def publier_rapports():
+    """Le site (docs/data) n'est pas versionné : on y recopie à chaque passage les rapports gardés dans data/."""
+    reps = sorted((DATA / "rapports").glob("*.json"))
+    hist = []
+    for r in reps[-120:]:
+        x = load(r, {})
+        x.pop("dossiers", None)
+        save(DOCS / "rapports" / r.name, x)
+        hist.append({"date": r.stem, "top10": [y["ticker"] for y in (x.get("listes") or {}).get("top10", [])]})
+    if reps:
+        save(DOCS / "top.json", load(DOCS / "rapports" / reps[-1].name, {}))
+    save(DOCS / "historique.json", hist)
+
+
+def cmd_build():
+    """Reconstruit tout le site sans IA ni notification (après un changement de code)."""
+    cmd_suivi(notify=False)
 
 
 if __name__ == "__main__":
@@ -288,4 +333,4 @@ if __name__ == "__main__":
     if mode == "top" and not os.environ.get("ANTHROPIC_API_KEY"):
         print("Pas de clé ANTHROPIC_API_KEY / CLAUDE_API : scan sans IA uniquement (pas de Top 10).")
         mode = "suivi"
-    {"top": cmd_top, "suivi": cmd_suivi}[mode]()
+    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build}[mode]()

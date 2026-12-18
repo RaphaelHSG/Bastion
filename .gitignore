@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# site généré à chaque passage du workflow, déployé directement sur Pages
+docs/data/

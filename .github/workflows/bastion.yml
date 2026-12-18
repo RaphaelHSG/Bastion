@@ -2,22 +2,23 @@ name: Bastion
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # chaque soir après la clôture US : scan + Top 10 IA du jour
+    - cron: "30 22 * * 1-5"   # chaque soir après la clôture US : scan multi-timeframe + Top 10 IA du jour
   workflow_dispatch:
     inputs:
       mode:
-        description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA"
+        description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA, build = reconstruire le site sans alertes"
         type: choice
-        options: [top, suivi]
+        options: [top, suivi, build]
         default: top
   push:
     branches: [main]
-    paths: ["docs/**", "!docs/data/**"]
+    paths-ignore: ["data/**", "README.md"]
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: bastion
@@ -25,9 +26,10 @@ concurrency:
 
 jobs:
   run:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      MODE: ${{ github.event_name == 'push' && 'build' || github.event.inputs.mode || vars.BASTION_MODE_SOIR || 'top' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,37 +41,32 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
           BASTION_MODEL: ${{ vars.BASTION_MODEL || 'claude-opus-5-5' }}
           BASTION_EFFORT: ${{ vars.BASTION_EFFORT || 'high' }}
           BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '30' }}
           BASTION_CANDIDATS: ${{ vars.BASTION_CANDIDATS || '25' }}
           NOTIFY_MIN_SCORE: ${{ vars.NOTIFY_MIN_SCORE || '60' }}
-          MODE: ${{ github.event.inputs.mode || vars.BASTION_MODE_SOIR || 'top' }}
         run: python run.py "$MODE"
-      - name: Enregistrer
+      - name: Enregistrer l'historique (data/)
+        if: env.MODE != 'build'
         run: |
           git config user.name "bastion bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/data
+          git add data
           git diff --cached --quiet || git commit -m "Bastion $MODE du $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
-        env:
-          MODE: ${{ github.event.inputs.mode || vars.BASTION_MODE_SOIR || 'top' }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
 
   deploy:
     needs: [run]
-    if: always() && (needs.run.result == 'success' || needs.run.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: docs
       - id: deploy
         uses: actions/deploy-pages@v4

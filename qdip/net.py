@@ -34,7 +34,7 @@ def yahoo(ticker, rng="5y", interval="1d"):
                 if None in (o, c, a, hi, lo) or c <= 0:
                     continue
                 f = a / c
-                out.append({"date": time.strftime("%Y-%m-%d", time.gmtime(t + meta.get("gmtoffset", 0))),
+                out.append({"date": time.strftime("%Y-%m-%d", time.gmtime(t + meta.get("gmtoffset", 0))), "t": t,
                             "open": o * f, "high": hi * f, "low": lo * f, "close": a, "raw_close": c,
                             "volume": (q.get("volume") or [0] * len(ts))[i] or 0})
             break
@@ -42,9 +42,11 @@ def yahoo(ticker, rng="5y", interval="1d"):
             time.sleep(2 + attempt * 3)
     # dédoublonne (Yahoo renvoie parfois la séance du jour deux fois)
     seen, bars = set(), []
+    daily = interval in ("1d", "1wk", "1mo")
     for b in out:
-        if b["date"] not in seen:
-            seen.add(b["date"])
+        k = b["date"] if daily else b["t"]
+        if k not in seen:
+            seen.add(k)
             bars.append(b)
     _cache[key] = (meta, bars)
     return meta, bars

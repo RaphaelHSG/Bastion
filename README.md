@@ -16,25 +16,39 @@ App : https://raphaelhsg.github.io/Bastion/ (à ajouter à l'écran d'accueil : 
 
 Lancement à la main : onglet **Actions → Bastion → Run workflow**, choisir `top` ou `suivi`.
 
-## L'app
+## L'app : terminal Bastion
 
-Design suisse, minimaliste (fond #F1F0EB, accent #B9D78B). Quatre pages :
+Terminal sombre « institutional » (fond #101310, demand #83B58D, supply #C77D78, liquidity #D6B46E, FVG #819BC5).
+Barre latérale : Overview, Market Scanner, Chart Intelligence, Level Matrix, Zone Memory, Watchlist, Settings.
+Barre du haut : sessions (US, EU, CH, JP, hors jours fériés), source de données, recherche, unité de temps, dernier scan.
+L'actif sélectionné est partagé par toutes les vues ; le panneau de droite montre l'analyse de l'actif ou de la zone cliquée.
 
-- **Scanner** : marchés analysés, Quality Dips, zones clés, heure de la dernière analyse ; liste classée par Quality
-  Score avec prix, configuration, distance à la zone et statut (In Zone ≤ 1 %, Near Zone ≤ 5 %, Emerging, Invalidated).
-  Recherche, filtres par marché et statut, score minimum, favoris, tri. Un clic ouvre **Zone Intelligence** :
-  graphique en chandeliers (TradingView Lightweight Charts) avec la Key Demand Zone, la Key Supply Zone, les zones de
-  réaction historiques, le niveau d'invalidation et les repères du Quality Dip (plus haut 52 s., creux), puis
-  l'interprétation (analyse IA du rapport top si le titre y figure, sinon lecture automatique par règles), le détail du
-  score et la **Zone DNA** de chaque zone.
-- **Zones** : la zone clé de chaque actif.
-- **Memory** : chaque zone clé détectée est gardée avec ses statuts successifs, son entrée en zone et la performance
-  5, 21 et 63 séances après. Sert à calibrer le score.
-- **Settings** : seuil, marché par défaut, favoris, alertes, liens vers l'univers, les positions et les règles.
+- **Overview** : Top 10 IA du jour avec sparklines, entonnoir « scan thousands, reveal few », positions, alertes.
+- **Market Scanner** : tableau dense (sparkline 90 j avec la zone, prix, variation 1J, structure, QD Score, demand et
+  supply les plus proches, distance, statut), filtres marché / statut / confluence multi-TF / score / favoris, tri.
+  Un clic met à jour le graphique et le panneau.
+- **Chart Intelligence** : chandeliers + volume (TradingView Lightweight Charts) en 1D, 4H, 1H, 15M, avec demand
+  (vert), supply (rouge), liquidity pools (ambre, avec sweeps), order blocks (contour), FVG (bleu), supports,
+  résistances, MM200, invalidation (tirets). Libellés sur l'axe des prix, regroupés quand ils se chevauchent. Chaque
+  zone est cliquable : identification, score, alignement de tendance, confluences, historique des réactions,
+  interprétation, invalidation, création d'alerte.
+- **Level Matrix** : les niveaux des 4 unités de temps sur une même échelle de prix, avec un indicateur de confluence.
+- **Zone Memory** : chaque zone clé détectée, ses statuts successifs et la réaction du prix après l'entrée en zone.
+- **Watchlist** : favoris, positions et Top 10 avec sparklines et niveau le plus proche.
 
-Aucune donnée inventée ni de démonstration : tout vient des clôtures Yahoo calculées par GitHub Actions. Pas de
-temps réel. Pas de « liquidity areas » ni d'order blocks : ces notions ne sont pas calculées tant qu'il n'y a pas de
-méthode fiable sur données journalières.
+Aucune donnée inventée ni de démonstration. Pas de temps réel : clôtures Yahoo différées (1D sur 5 ans, 1H sur 2 ans,
+4H agrégé depuis 1H, 15M sur 60 jours), recalculées chaque soir. Le site (`docs/data`) n'est pas versionné : il est
+régénéré à chaque passage et déployé directement sur Pages.
+
+Les niveaux (`qdip/levels.py`) suivent des règles fixes : demand/supply = zones critiques ; liquidity = au moins deux
+plus hauts ou plus bas quasi égaux non pris ; order block = dernière bougie opposée avant un déplacement ≥ 1,5 ATR qui
+casse le dernier pivot ; FVG = écart entre les mèches des bougies 1 et 3 (0,25 à 3 ATR), non comblé ; confluence =
+chevauchement à ±0,3 % avec une autre unité de temps. Ce sont des heuristiques, pas des prédictions.
+
+### Alertes perso
+
+Dans le panneau de droite, « Créer une alerte » ouvre une issue GitHub pré-remplie (`[ALERTE] NKE sous 61.2`).
+Chaque soir, le workflow compare la clôture, t'envoie une notification ntfy et ferme l'issue.
 
 ### Quality Score (v1)
 
