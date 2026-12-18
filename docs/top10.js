@@ -13,17 +13,44 @@ function technique(scan) {
     .map((r, i) => ({rang: i + 1, ticker: r.ticker, nom: r.nom, pourquoi: `${r.configuration} · baisse au creux ${pc(r.baisse_au_creux_pct)} · zone touchée ${r.touches} fois.`}));
 }
 
+function spark(r) {
+  const v = r?.spark || [];
+  if (v.length < 2) return "";
+  const W = 96, H = 26, zb = r.zone_bas, zh = r.zone_haut;
+  let lo = Math.min(...v), hi = Math.max(...v);
+  if (zb != null) { lo = Math.min(lo, zb); hi = Math.max(hi, zh); }
+  const y = p => (H - 2 - (p - lo) / ((hi - lo) || 1) * (H - 4)).toFixed(1);
+  const pts = v.map((p, i) => `${(i / (v.length - 1) * W).toFixed(1)},${y(p)}`).join(" ");
+  const col = v[v.length - 1] >= v[0] ? "#4FD17A" : "#F0544F";
+  const band = zb != null ? `<rect x="0" y="${y(zh)}" width="${W}" height="${Math.max(1.5, y(zb) - y(zh))}" fill="rgba(79,209,122,.22)"/>` : "";
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${band}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+}
+
 function rowHTML(x, r) {
-  return `<a class="row" href="#t/${encodeURIComponent(x.ticker)}" style="text-decoration:none">
-    <span class="rk">${x.rang}</span>
-    <span><span class="nm">${esc(x.nom || r?.nom || x.ticker)}</span> <span class="tk">${esc(x.ticker)}</span>${x.mouvement && x.mouvement !== "=" ? ` <span class="mv">${esc(x.mouvement)}</span>` : ""}</span>
-    <span style="text-align:right"><span class="px">${fx(r?.cours)}</span> <span class="ch ${r?.variation_1j_pct >= 0 ? "up" : "dn"}">${pc(r?.variation_1j_pct, 2)}</span></span>
-    <span class="go">›</span>
-    <span class="l2">${r?.statut ? `<span class="st ${ST[r.statut] || ""}">${esc(r.statut)}</span>` : ""}
-      <span class="score">QD <b>${r?.score ?? "–"}</b><i><b style="width:${r?.score || 0}%"></b></i></span>
-      <span>Distance zone <b>${r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %"}</b></span>
-      <span>Baisse <b>${pc(r?.baisse_au_creux_pct)}</b></span></span>
-  </a>`;
+  const v = r?.variation_1j_pct, cls = v == null ? "" : v >= 0 ? "up" : "dn";
+  const sg = n => n == null ? "–" : (n > 0 ? "+" : "") + fx(n, Math.abs(n) >= 1000 ? 0 : 2);
+  const d = r?.date_cours ? r.date_cours.slice(8, 10) + "/" + r.date_cours.slice(5, 7) : "–";
+  const bar = Math.min(100, Math.abs(v || 0) / 3 * 100);
+  return `<tr onclick="location.hash='t/${encodeURIComponent(x.ticker)}'">
+    <td class="nm"><span class="rk">${x.rang})</span> ${esc(x.nom || r?.nom || x.ticker)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv">${esc(x.mouvement)}</span>` : ""}</td>
+    <td class="tk hide-s">${esc(x.ticker)}</td>
+    <td class="sp">${spark(r)}</td>
+    <td class="n">${fx(r?.cours)}</td>
+    <td class="n ${cls} hide-s">${sg(r?.variation_1j)}</td>
+    <td class="n dt hide-m">${d}</td>
+    <td class="n hide-m">${fx(r?.haut_1j)}</td>
+    <td class="n hide-m">${fx(r?.bas_1j)}</td>
+    <td class="bar hide-s"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
+    <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
+    <td class="n st2 ${ST[r?.statut] || ""} hide-s">${esc(r?.statut || "")}</td>
+  </tr>`;
+}
+
+function listHTML(list) {
+  return `<div class="wl"><table>
+    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th>3 mois</th><th class="n">Dernier</th><th class="n hide-s">Var.</th>
+      <th class="n hide-m">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s"></th><th class="n">%Var</th><th class="n hide-s">Zone</th></tr></thead>
+    <tbody>${list.map(y => rowHTML(y, BYT[y.ticker])).join("")}</tbody></table></div>`;
 }
 
 function detailHTML(x, r) {
@@ -105,7 +132,7 @@ function render() {
   const x = m && LIST.find(y => y.ticker === m[1]);
   document.getElementById("note").style.display = x ? "none" : "";
   if (x) { el.innerHTML = detailHTML(x, BYT[x.ticker]); drawChart(el.querySelector(".chart"), BYT[x.ticker]); }
-  else el.innerHTML = LIST.map(y => rowHTML(y, BYT[y.ticker])).join("");
+  else el.innerHTML = listHTML(LIST);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
@@ -119,7 +146,7 @@ addEventListener("hashchange", render);
   document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} marchés · ${scan.nb_dips} dips</span>`;
   document.getElementById("note").innerHTML = ia.length
     ? `Classement de Claude du ${esc(top.date)}, à partir des zones critiques et d'une vérification des fondamentaux sur le web.`
-    : `<b>Classement technique provisoire</b> : le Top 10 de Claude apparaîtra dès que la clé API sera ajoutée aux secrets du repo. En attendant, ce sont les 10 meilleurs scores parmi les baisses de 15 % ou plus proches de leur zone.`;
+    : `<b>Classement technique provisoire</b> : le Top 10 de Claude n'est pas encore disponible. En attendant, ce sont les 10 meilleurs scores parmi les baisses de 15 % ou plus proches de leur zone.`;
   render();
 })();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");

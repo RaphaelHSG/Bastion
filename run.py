@@ -224,12 +224,14 @@ def cmd_suivi(notify=True):
                 tfstat[v_["type"]] = tfstat.get(v_["type"], 0) + 1
         _, dl = yahoo(t, "5y", "1d")
         d["variation_1j_pct"] = round((dl[-1]["close"] / dl[-2]["close"] - 1) * 100, 2) if len(dl) > 1 else None
+        d["variation_1j"] = round(dl[-1]["close"] - dl[-2]["close"], 4) if len(dl) > 1 else None
+        d["haut_1j"], d["bas_1j"] = (round(dl[-1]["high"], 4), round(dl[-1]["low"], 4)) if dl else (None, None)
         d["structure"] = (lv["tfs"].get("1D") or {}).get("structure")
         save(DOCS / "actifs" / f"{t}.json", dict(d, niveaux=lv["tfs"], bougies=lv["bougies"]))
         lignes.append({k: d.get(k) for k in ("ticker", "nom", "region", "secteur_etf", "cours", "devise", "date_cours", "score", "statut",
                                               "configuration", "distance_zone_sous_cours_pct", "baisse_au_creux_pct", "baisse_actuelle_pct",
                                               "nb_zones", "liste", "rang_top10", "prochains_resultats", "volume_relatif",
-                                              "variation_1j_pct", "structure")})
+                                              "variation_1j_pct", "variation_1j", "haut_1j", "bas_1j", "structure")})
         lignes[-1]["spark"] = [round(b["close"], 3) for b in dl[-90:]]
         zk = d.get("zone_sous_cours")
         m1 = [v for v in (lv["tfs"].get("1D") or {}).get("niveaux", []) if zk and v["type"] == "demand" and abs(v["bas"] - zk["bas"]) < 1e-6]
