@@ -1,7 +1,8 @@
 "use strict";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const fx = (x, d = 2) => x == null || isNaN(x) ? "–" : Number(x).toLocaleString("fr-CH", {minimumFractionDigits: d, maximumFractionDigits: d});
+const fx = (x, d = 2) => x == null || isNaN(x) ? "–" : Number(x).toLocaleString("de-CH", {minimumFractionDigits: d, maximumFractionDigits: d});
 const pc = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : "") + fx(x, d) + " %";
+const STL = {"In Zone": "In Zone", "Near Zone": "Near Zone", "Emerging": "Emerging", "Invalidated": "Invalidated", "No zone": "No zone"};
 const ST = {"In Zone": "in", "Near Zone": "near", "Emerging": "em", "Invalidated": "inv"};
 async function get(p) { try { const r = await fetch(p + "?t=" + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 
@@ -10,7 +11,7 @@ function technique(scan) {
   const ok = scan.lignes.filter(r => r.baisse_au_creux_pct <= -15 && ["In Zone", "Near Zone"].includes(r.statut));
   const rest = scan.lignes.filter(r => !ok.includes(r) && r.baisse_au_creux_pct <= -15);
   return [...ok.sort((a, b) => b.score - a.score), ...rest.sort((a, b) => b.score - a.score)].slice(0, 10)
-    .map((r, i) => ({rang: i + 1, ticker: r.ticker, nom: r.nom, pourquoi: `${r.configuration} · baisse au creux ${pc(r.baisse_au_creux_pct)} · zone touchée ${r.touches} fois.`}));
+    .map((r, i) => ({rang: i + 1, ticker: r.ticker, nom: r.nom, pourquoi: `Drawdown at trough ${pc(r.baisse_au_creux_pct)} · support touched ${r.touches} times.`}));
 }
 
 function spark(r) {
@@ -33,6 +34,10 @@ function versHaut(r) {
   return b == null || b <= -100 ? null : (1 / (1 + b / 100) - 1) * 100;
 }
 
+const VD = {"passe": "Pass", "très proche": "Close", "surveiller": "Watch"};
+const vd = x => x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(VD[x.verdict] || x.verdict)}</span>` : "";
+const MV = m => m === "nouveau" ? "new" : m;
+
 function rowHTML(x, r) {
   const v = r?.variation_1j_pct, cls = v == null ? "" : v >= 0 ? "up" : "dn";
   const sg = n => n == null ? "–" : (n > 0 ? "+" : "") + fx(n, Math.abs(n) >= 1000 ? 0 : 2);
@@ -40,7 +45,7 @@ function rowHTML(x, r) {
   const bar = Math.min(100, Math.abs(v || 0) / 3 * 100);
   return `<tr onclick="location.hash='t/${encodeURIComponent(x.ticker)}'">
     <td class="nm">${(() => { const full = r?.nom || x.nom || x.ticker, m = full.match(/^(.*?)\s*\((.+)\)$/);
-      return `<span class="rk">${x.rang})</span> ${esc(m ? m[1] : full)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv hide-s">${esc(x.mouvement)}</span>` : ""}${m ? `<span class="ds">${esc(m[2])}</span>` : ""}`; })()}</td>
+      return `<span class="rk">${x.rang})</span> ${esc(m ? m[1] : full)}${x.mouvement && x.mouvement !== "=" ? ` <span class="mv hide-s">${esc(MV(x.mouvement))}</span>` : ""}${m ? `<span class="ds">${esc(m[2])}</span>` : ""}`; })()}</td>
     <td class="tk hide-s">${esc(x.ticker)}</td>
     <td class="sp hide-s">${spark(r)}</td>
     <td class="n">${fx(r?.cours)}</td>
@@ -51,15 +56,15 @@ function rowHTML(x, r) {
     <td class="bar hide-s hide-l"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
     <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
     <td class="n vh">${versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + "%"}</td>
-    <td class="vd hide-s">${x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(x.verdict)}</span>` : ""}${x.resultats_14j ? ` <span class="v rs" title="Résultats dans moins de 2 semaines : pas d'achat avant">résultats</span>` : ""}</td>
+    <td class="vd hide-s">${vd(x)}${x.resultats_14j ? ` <span class="v rs" title="Earnings within 2 weeks: no buying before">earnings</span>` : ""}</td>
     <td class="n st2 ${ST[r?.statut] || ""} hide-s hide-l">${esc(r?.statut || "")}</td>
   </tr>`;
 }
 
 function listHTML(list) {
   return `<div class="wl"><table>
-    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th class="hide-s">3 mois</th><th class="n">Dernier</th><th class="n hide-s">Var.</th>
-      <th class="n hide-m hide-l">Date</th><th class="n hide-m">Haut</th><th class="n hide-m">Bas</th><th class="hide-s hide-l"></th><th class="n">%Var</th><th class="n">→ Haut 52s</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
+    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th class="hide-s">3M</th><th class="n">Last</th><th class="n hide-s">Net Chg</th>
+      <th class="n hide-m hide-l">Date</th><th class="n hide-m">High</th><th class="n hide-m">Low</th><th class="hide-s hide-l"></th><th class="n">%Chg</th><th class="n">→ 52w High</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
     <tbody>${list.map(y => rowHTML(y, BYT[y.ticker])).join("")}</tbody></table></div>`;
 }
 
@@ -70,23 +75,23 @@ function detailHTML(x, r) {
   return `<section class="sec">
     <div class="secbar"><a class="back" href="#">‹ Top 10</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
       <span class="secnm">${esc(x.nom || r?.nom || x.ticker)}</span>
-      ${x.verdict ? `<span class="v ${x.verdict.startsWith("passe") ? "ok" : x.verdict.startsWith("très") ? "pr" : ""}">${esc(x.verdict)}</span>` : ""}${x.resultats_14j ? ` <span class="v rs">résultats</span>` : ""}</div>
+      ${vd(x)}${x.resultats_14j ? ` <span class="v rs">earnings</span>` : ""}</div>
     <div class="quote"><span class="last">${fx(r?.cours)}</span><span class="ch ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(r?.variation_1j, 2) + "  " + (v > 0 ? "+" : "") + fx(v, 2) + "%"}</span>
-      <span class="cur">${esc(r?.devise || "")} · clôture ${esc(r?.date_cours ? r.date_cours.slice(8, 10) + "/" + r.date_cours.slice(5, 7) : "")}</span>
-      <span class="rng">${["3M", "6M", "1A", "2A"].map(k => `<button data-r="${k}"${k === "1A" ? ' class="on"' : ""}>${k}</button>`).join("")}</span></div>
+      <span class="cur">${esc(r?.devise || "")} · close ${esc(r?.date_cours ? r.date_cours.slice(8, 10) + "/" + r.date_cours.slice(5, 7) : "")}</span>
+      <span class="rng">${["3M", "6M", "1Y", "2Y"].map(k => `<button data-r="${k}"${k === "1Y" ? ' class="on"' : ""}>${k}</button>`).join("")}</span></div>
     <div class="chart big" data-t="${esc(x.ticker)}"></div>
     <div class="grid">
-      ${kv("Support d'achat", r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–", "up")}
-      ${kv("Distance au support", r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %")}
+      ${kv("Buy support", r?.zone_bas != null ? `${fx(r.zone_bas)}–${fx(r.zone_haut)}` : "–", "up")}
+      ${kv("Distance to support", r?.distance_zone_sous_cours_pct == null ? "–" : fx(r.distance_zone_sous_cours_pct, 1) + " %")}
       ${kv("Invalidation", r?.invalidation != null ? fx(r.invalidation) : "–", "dn")}
-      ${kv("Statut", esc(r?.statut || "–"), ST[r?.statut] === "in" ? "up" : "")}
-      ${kv("Baisse au creux", pc(r?.baisse_au_creux_pct))}
-      ${kv("Distance au plus haut 52 sem.", versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + " %" + (r?.plus_haut_52s ? ` (${fx(r.plus_haut_52s)})` : ""), "amb")}
+      ${kv("Status", esc(r?.statut || "–"), ST[r?.statut] === "in" ? "up" : "")}
+      ${kv("Drawdown at trough", pc(r?.baisse_au_creux_pct))}
+      ${kv("Upside to 52w high", versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + " %" + (r?.plus_haut_52s ? ` (${fx(r.plus_haut_52s)})` : ""), "amb")}
       ${kv("Quality Score", r?.score ?? "–", "amb")}
-      ${kv("Haut / bas du jour", `${fx(r?.haut_1j)} / ${fx(r?.bas_1j)}`)}
-      ${kv("Prochains résultats", esc(r?.prochains_resultats || "–"))}
+      ${kv("Day high / low", `${fx(r?.haut_1j)} / ${fx(r?.bas_1j)}`)}
+      ${kv("Next earnings", esc(r?.prochains_resultats || "–"))}
     </div>
-    ${x.pourquoi ? `<div class="why"><span class="amb">Analyse</span> ${esc(x.pourquoi)}</div>` : ""}
+    ${x.pourquoi ? `<div class="why"><span class="amb">Analysis</span> ${esc(x.pourquoi)}</div>` : ""}
   </section>`;
 }
 
@@ -127,7 +132,7 @@ function estSupport(z) {
 async function drawChart(el, row) {
   const a = await get(`data/actifs/${encodeURIComponent(el.dataset.t)}.json`);
   const all = a?.bougies?.["1D"] || [];
-  if (!all.length || !window.LightweightCharts) { el.innerHTML = '<div class="empty" style="padding:20px">Pas de cours.</div>'; return; }
+  if (!all.length || !window.LightweightCharts) { el.innerHTML = '<div class="empty" style="padding:20px">No price data.</div>'; return; }
   const C = LightweightCharts;
   const ch = C.createChart(el, {width: el.clientWidth, height: el.clientHeight,
     layout: {background: {color: "#000000"}, textColor: "#8B9095", fontSize: 11, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", attributionLogo: false},
@@ -149,17 +154,36 @@ async function drawChart(el, row) {
     .sort((x, y) => y.haut - x.haut)[0];
   if (z) {
     s.createPriceLine({price: z.invalidation, color: "#F0544F", lineWidth: 1, lineStyle: C.LineStyle.Dashed, axisLabelVisible: true, title: "invalidation"});
-    s.applyOptions({autoscaleInfoProvider: orig => { const r = orig(); if (!r) return r;
-      r.priceRange.minValue = Math.min(r.priceRange.minValue, z.invalidation * 0.995); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, z.haut); return r; }});
-    s.attachPrimitive(new SupportBand(z, `SUPPORT D'ACHAT · ${z.types.filter(k => k === "bas").length} REBONDS`));
+    s.attachPrimitive(new SupportBand(z, `BUY SUPPORT · ${z.types.filter(k => k === "bas").length} BOUNCES`));
   }
-  new ResizeObserver(() => ch.applyOptions({width: el.clientWidth, height: el.clientHeight})).observe(el);
+  // échelle de prix : la vue englobe le support, puis zoom vertical réglable (molette, trackpad, doigt sur l'échelle)
+  let k = 1;
+  const prov = orig => { const r = orig(); if (!r) return r;
+    let lo = r.priceRange.minValue, hi = r.priceRange.maxValue;
+    if (z) { lo = Math.min(lo, z.invalidation * 0.995); hi = Math.max(hi, z.haut); }
+    if (k === 1) { r.priceRange = {minValue: lo, maxValue: hi}; return r; }
+    const c = all[all.length - 1][4];   // zoom centré sur le dernier cours, comme TradingView
+    r.priceRange = {minValue: c - (c - lo) * k, maxValue: c + (hi - c) * k}; return r; };
+  const rescale = f => { k = f == null ? 1 : Math.min(6, Math.max(0.2, k * f));
+    ch.priceScale("right").applyOptions({autoScale: true}); s.applyOptions({autoscaleInfoProvider: prov}); };
+  s.applyOptions({autoscaleInfoProvider: prov});
+  const pz = document.createElement("div"); pz.className = "pz"; el.appendChild(pz);
+  const fit = () => Object.assign(pz.style, {width: ch.priceScale("right").width() + "px", bottom: ch.timeScale().height() + "px"});
+  requestAnimationFrame(fit); setTimeout(fit, 300);
+  pz.addEventListener("wheel", e => { e.preventDefault(); rescale(Math.exp(e.deltaY * 0.0012)); }, {passive: false});
+  let y0 = null, tap = 0;
+  pz.addEventListener("pointerdown", e => { y0 = e.clientY; pz.setPointerCapture(e.pointerId);
+    const t = Date.now(); if (t - tap < 300) rescale(null); tap = t; });
+  pz.addEventListener("pointermove", e => { if (y0 == null) return; rescale(Math.exp((e.clientY - y0) * 0.006)); y0 = e.clientY; });
+  const up = () => { y0 = null; }; pz.addEventListener("pointerup", up); pz.addEventListener("pointercancel", up);
+  pz.addEventListener("dblclick", () => rescale(null));
+  new ResizeObserver(() => { ch.applyOptions({width: el.clientWidth, height: el.clientHeight}); requestAnimationFrame(fit); }).observe(el);
   // périodes façon terminal
-  const N = {"3M": 63, "6M": 126, "1A": 252, "2A": all.length};
+  const N = {"3M": 63, "6M": 126, "1Y": 252, "2Y": all.length};
   const show = k => { const n = Math.min(all.length, N[k]); ch.timeScale().setVisibleLogicalRange({from: all.length - n - .5, to: all.length + 2});
     document.querySelectorAll(".rng button").forEach(b => b.classList.toggle("on", b.dataset.r === k)); };
   document.querySelectorAll(".rng button").forEach(b => b.onclick = () => show(b.dataset.r));
-  show(innerWidth < 600 ? "6M" : "1A");
+  show(innerWidth < 600 ? "6M" : "1Y");
 }
 
 let LIST = [], BYT = {};
@@ -177,17 +201,17 @@ function render() {
 addEventListener("hashchange", render);
 (async () => {
   const [scan, top] = await Promise.all([get("data/scan.json"), get("data/top.json")]);
-  if (!scan) { document.getElementById("list").innerHTML = '<div class="empty">Pas encore de données.</div>'; return; }
+  if (!scan) { document.getElementById("list").innerHTML = '<div class="empty">No data yet.</div>'; return; }
   BYT = Object.fromEntries(scan.lignes.map(r => [r.ticker, r]));
   const ia = top?.listes?.top10 || [];
   // seuls les titres encore dans l'univers (marques grand public) restent affichés
   const iaOk = ia.filter(x => BYT[x.ticker]).map((x, i) => ({...x, rang: i + 1}));
   LIST = iaOk.length ? iaOk : technique(scan);
-  const when = new Date(scan.genere_le).toLocaleString("fr-CH", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
-  document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} marchés · ${scan.nb_dips} dips</span>`;
+  const when = new Date(scan.genere_le).toLocaleString("en-GB", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} markets · ${scan.nb_dips} dips</span>`;
   document.getElementById("note").innerHTML = ia.length
-    ? `Classement de Claude du ${esc(top.date)}, à partir des zones critiques et d'une vérification des fondamentaux sur le web.`
-    : `<b>Classement technique provisoire</b> : le Top 10 de Claude n'est pas encore disponible. En attendant, ce sont les 10 meilleurs scores parmi les baisses de 15 % ou plus proches de leur zone.`;
+    ? `Claude's ranking of ${esc(top.date)}, based on critical support zones and a web check of the fundamentals.`
+    : `<b>Provisional technical ranking</b>: Claude's Top 10 is not available yet. Meanwhile, these are the 10 best scores among drops of 15% or more near their support.`;
   tape(scan);
   render();
 })();

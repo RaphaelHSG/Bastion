@@ -27,7 +27,7 @@ Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très p
   Raphael utilise ou voit (téléphone, vêtements, voiture, boisson, appli, montre…), soit un leader B2B reconnu et
   apprécié des entreprises de son secteur (n°1 ou n°2 mondial, réputation forte : ASML, SAP, Givaudan…).
   Pas de petit nom obscur ni de société sans réputation particulière.
-  Dans « pourquoi », commence par ce qu'elle fait ou le produit connu (ex. « Zara : … », « ASML, machines à puces : … »).
+  Dans « pourquoi », commence par ce qu'elle fait ou le produit connu (ex. « Zara: … », « ASML, chip machines: … »).
 - Un titre n'entre dans le Top 10 que s'il **passe toute la Sélection (point 1)** : marque ou produit reconnu,
   avantage durable, marges stables ou en hausse sur 5 ans, dette nette/EBITDA < 3x, a battu le S&P 500 sur 10 ans.
   Si un critère de sélection est « non trouvé », dis-le dans « pourquoi ».
@@ -46,6 +46,10 @@ Top 10 du jour (demande de Raphael, en plus des listes « passe » et « très p
 - Mets ce Top 10 en tête du rapport, une ligne par titre : rang, nom, verdict, statut de la zone, une phrase sur pourquoi.
 - Repars du Top 10 précédent (`precedents.top10`) : signale les entrées, les sorties et les changements de rang.
 - Le Quality Score du dossier est un calcul technique ; ton rang peut s'en écarter, explique-le alors en une phrase.
+
+Langue de l'app : l'application Bastion est en **anglais**. Dans le bloc JSON, écris les champs « pourquoi » et
+« raison » en anglais (phrases courtes, sans jargon). Garde les valeurs de « verdict » telles quelles (passe | très proche |
+surveiller) : l'app les traduit. Le rapport Markdown reste en français.
 
 Format de sortie :
 1. Le rapport en Markdown, exactement selon le mot-code « top » ci-dessus, lisible sur téléphone (titres courts,

@@ -38,7 +38,7 @@
   },
   {
    "ticker": "ALC.SW",
-   "nom": "Alcon (lentilles de contact)",
+   "nom": "Alcon (contact lenses)",
    "secteur": "XLV"
   },
   {
@@ -263,7 +263,7 @@
   },
   {
    "ticker": "ISRG",
-   "nom": "Intuitive Surgical (robot da Vinci)",
+   "nom": "Intuitive Surgical (da Vinci robot)",
    "secteur": "XLV"
   },
   {
@@ -393,122 +393,122 @@
   },
   {
    "ticker": "ASML.AS",
-   "nom": "ASML (machines à graver les puces)",
+   "nom": "ASML (chip lithography machines)",
    "secteur": "XLK"
   },
   {
    "ticker": "SAP.DE",
-   "nom": "SAP (logiciels de gestion d'entreprise)",
+   "nom": "SAP (business software)",
    "secteur": "XLK"
   },
   {
    "ticker": "TSM",
-   "nom": "TSMC (fabrique les puces d'Apple et Nvidia)",
+   "nom": "TSMC (makes Apple's and Nvidia's chips)",
    "secteur": "XLK"
   },
   {
    "ticker": "AVGO",
-   "nom": "Broadcom (puces réseau, VMware)",
+   "nom": "Broadcom (network chips, VMware)",
    "secteur": "XLK"
   },
   {
    "ticker": "CRM",
-   "nom": "Salesforce (logiciel commercial n°1)",
+   "nom": "Salesforce (#1 CRM software)",
    "secteur": "XLK"
   },
   {
    "ticker": "NOW",
-   "nom": "ServiceNow (logiciels de workflow)",
+   "nom": "ServiceNow (workflow software)",
    "secteur": "XLK"
   },
   {
    "ticker": "ACN",
-   "nom": "Accenture (conseil et IT)",
+   "nom": "Accenture (consulting and IT)",
    "secteur": "XLK"
   },
   {
    "ticker": "SPGI",
-   "nom": "S&P Global (indice S&P 500, notations)",
+   "nom": "S&P Global (S&P 500 index, ratings)",
    "secteur": "XLF"
   },
   {
    "ticker": "MCO",
-   "nom": "Moody's (agence de notation)",
+   "nom": "Moody's (credit ratings)",
    "secteur": "XLF"
   },
   {
    "ticker": "MSCI",
-   "nom": "MSCI (indices boursiers MSCI World)",
+   "nom": "MSCI (MSCI World indices)",
    "secteur": "XLF"
   },
   {
    "ticker": "LSEG.L",
-   "nom": "London Stock Exchange Group (bourse, données)",
+   "nom": "London Stock Exchange Group (exchange, market data)",
    "secteur": "XLF"
   },
   {
    "ticker": "SU.PA",
-   "nom": "Schneider Electric (équipement électrique)",
+   "nom": "Schneider Electric (electrical equipment)",
    "secteur": "XLI"
   },
   {
    "ticker": "AI.PA",
-   "nom": "Air Liquide (gaz industriels et médicaux)",
+   "nom": "Air Liquide (industrial and medical gases)",
    "secteur": "XLB"
   },
   {
    "ticker": "SIKA.SW",
-   "nom": "Sika (chimie du bâtiment)",
+   "nom": "Sika (construction chemicals)",
    "secteur": "XLB"
   },
   {
    "ticker": "SCHP.SW",
-   "nom": "Schindler (ascenseurs)",
+   "nom": "Schindler (elevators)",
    "secteur": "XLI"
   },
   {
    "ticker": "GEBN.SW",
-   "nom": "Geberit (sanitaires, chasses d'eau)",
+   "nom": "Geberit (bathroom and plumbing)",
    "secteur": "XLI"
   },
   {
    "ticker": "GIVN.SW",
-   "nom": "Givaudan (arômes et parfums n°1)",
+   "nom": "Givaudan (#1 flavours and fragrances)",
    "secteur": "XLB"
   },
   {
    "ticker": "KNIN.SW",
-   "nom": "Kuehne+Nagel (logistique mondiale)",
+   "nom": "Kuehne+Nagel (global logistics)",
    "secteur": "XLI"
   },
   {
    "ticker": "LONN.SW",
-   "nom": "Lonza (fabrication de médicaments)",
+   "nom": "Lonza (drug manufacturing)",
    "secteur": "XLV"
   },
   {
    "ticker": "STMN.SW",
-   "nom": "Straumann (implants dentaires n°1)",
+   "nom": "Straumann (#1 dental implants)",
    "secteur": "XLV"
   },
   {
    "ticker": "SOON.SW",
-   "nom": "Sonova (appareils auditifs Phonak)",
+   "nom": "Sonova (Phonak hearing aids)",
    "secteur": "XLV"
   },
   {
    "ticker": "PGHN.SW",
-   "nom": "Partners Group (private equity suisse)",
+   "nom": "Partners Group (Swiss private equity)",
    "secteur": "XLF"
   },
   {
    "ticker": "DSY.PA",
-   "nom": "Dassault Systèmes (logiciels 3D, SolidWorks)",
+   "nom": "Dassault Systèmes (3D software, SolidWorks)",
    "secteur": "XLK"
   },
   {
    "ticker": "ADYEN.AS",
-   "nom": "Adyen (paiements en ligne)",
+   "nom": "Adyen (online payments)",
    "secteur": "XLF"
   },
   {
@@ -518,42 +518,42 @@
   },
   {
    "ticker": "6861.T",
-   "nom": "Keyence (capteurs industriels)",
+   "nom": "Keyence (industrial sensors)",
    "secteur": "XLK"
   },
   {
    "ticker": "8035.T",
-   "nom": "Tokyo Electron (machines à puces)",
+   "nom": "Tokyo Electron (chipmaking equipment)",
    "secteur": "XLK"
   },
   {
    "ticker": "TXN",
-   "nom": "Texas Instruments (puces analogiques)",
+   "nom": "Texas Instruments (analog chips)",
    "secteur": "XLK"
   },
   {
    "ticker": "TMO",
-   "nom": "Thermo Fisher (équipement de laboratoire n°1)",
+   "nom": "Thermo Fisher (#1 lab equipment)",
    "secteur": "XLV"
   },
   {
    "ticker": "ZTS",
-   "nom": "Zoetis (santé animale n°1)",
+   "nom": "Zoetis (#1 animal health)",
    "secteur": "XLV"
   },
   {
    "ticker": "ADP",
-   "nom": "ADP (logiciels de paie)",
+   "nom": "ADP (payroll software)",
    "secteur": "XLI"
   },
   {
    "ticker": "REL.L",
-   "nom": "RELX (LexisNexis, revues Elsevier)",
+   "nom": "RELX (LexisNexis, Elsevier journals)",
    "secteur": "XLI"
   },
   {
    "ticker": "GALD.SW",
-   "nom": "Galderma (Cetaphil, dermatologie)",
+   "nom": "Galderma (Cetaphil, dermatology)",
    "secteur": "XLV"
   }
  ]

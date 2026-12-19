@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,6 +80,7 @@ main{max-width:none;margin:0}
 .rng button{font:12.5px var(--m);color:var(--tx);background:var(--bar);border:0;border-radius:2px;padding:5px 12px;cursor:pointer}
 .rng button.on{background:var(--amb);color:#000}
 .chart{position:relative;overflow:hidden}
+.pz{position:absolute;right:0;top:0;z-index:4;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none}
 .chart.big{height:max(380px,calc(100dvh - 330px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));margin:0 8px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px;padding:12px 20px;border-top:1px solid var(--bd);margin-top:6px}
 .kv{display:flex;align-items:baseline;gap:8px;padding:6px 0;font:13px var(--m)}
@@ -102,14 +103,14 @@ body.is-detail footer{display:none}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png?v=4" alt=""><div><h1>BASTION</h1><div class="sub">Top 10 Quality Dips · zones critiques</div></div><div class="right" id="when"></div></header>
+<header><img src="icon-192.png?v=4" alt=""><div><h1>BASTION</h1><div class="sub">Top 10 Quality Dips · critical support zones</div></div><div class="right" id="when"></div></header>
 <nav class="fn"><a class="on" href="#"><b>1)</b>Top 10</a><span class="cmd">TOP10 &lt;GO&gt;</span></nav>
 <div class="tape" id="tape"></div>
 <div class="note" id="note"></div>
-<main id="list"><div class="empty">Chargement…</div></main>
-<footer>Cours Yahoo Finance, clôtures différées, pas de temps réel. Touche un titre pour ouvrir son graphique : support d'achat en vert (la zone où le cours a rebondi plusieurs fois), invalidation en tirets rouges.
-  Recherche uniquement, Bastion n'achète rien, ce n'est pas un conseil financier. · Graphiques : <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
+<main id="list"><div class="empty">Loading…</div></main>
+<footer>Yahoo Finance prices, delayed closes, not real time. Tap a stock to open its chart: buy support in green (the zone where the price bounced several times), invalidation as a red dashed line. Drag or scroll on the price scale to zoom prices, double-tap it to reset.
+  Research only, Bastion buys nothing, this is not financial advice. · Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script src="top10.js?v=17"></script>
+<script src="top10.js?v=18"></script>
 </body>
 </html>
