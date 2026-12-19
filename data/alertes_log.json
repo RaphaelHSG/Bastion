@@ -1,5 +1,110 @@
 [
  {
+  "date": "2026-12-19",
+  "ticker": "LOGN.SW",
+  "nom": "Logitech",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 79.45-81.01 (7 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "LOGN.SW",
+  "nom": "Logitech",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 86 · zone 79.45-81.01"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "ALC.SW",
+  "nom": "Alcon (lentilles de contact)",
+  "type": "score",
+  "texte": "Score 83 → 62 (Emerging)"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "ADS.DE",
+  "nom": "Adidas",
+  "type": "approche",
+  "texte": "À 1.25 % de la zone 151.85-155.83 (9 touches)."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 375.32-384.01 (11 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "COST",
+  "nom": "Costco",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 75 · zone 946.81-969.90"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "PEP",
+  "nom": "PepsiCo",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 85 · zone 132.95-137.09"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "MNST",
+  "nom": "Monster Beverage",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 64 · zone 41.05-41.76"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "MCD",
+  "nom": "McDonald's",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 83 · zone 260.63-266.38"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "SAP.DE",
+  "nom": "SAP (logiciels de gestion d'entreprise)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 71 · zone 175.95-178.88"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "CRM",
+  "nom": "Salesforce (logiciel commercial n°1)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 69 · zone 154.26-156.81"
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "SPGI",
+  "nom": "S&P Global (indice S&P 500, notations)",
+  "type": "approche",
+  "texte": "À 1.88 % de la zone 436.40-445.43 (7 touches)."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "SU.PA",
+  "nom": "Schneider Electric (équipement électrique)",
+  "type": "approche",
+  "texte": "À 1.51 % de la zone 219.27-226.18 (12 touches)."
+ },
+ {
+  "date": "2026-12-19",
+  "ticker": "KNIN.SW",
+  "nom": "Kuehne+Nagel (logistique mondiale)",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 207.74-210.40 (6 touches). Pas encore de signal de rebond."
+ },
+ {
   "date": "2026-12-18",
   "ticker": "ALC.SW",
   "nom": "Alcon",

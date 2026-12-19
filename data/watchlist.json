@@ -1,71 +1,115 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "top10": [
   {
    "rang": 1,
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "pourquoi": "Zone la plus solide du dossier (18 touches) à 4,4 % sous le cours, creux plus haut, ventes T3 au-dessus du consensus et guidance maintenue.",
-   "mouvement": "nouveau"
+   "ticker": "RACE",
+   "nom": "Ferrari",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Ferrari, voitures de sport : CA et BPA du T3 au-dessus du consensus et guidance relevée, mais baisse au creux de -12,7 % sous le repère de 15 % ; zone 375-384 $ (11 touches, MM200) à 0,9 %.",
+   "mouvement": "+1"
   },
   {
    "rang": 2,
-   "ticker": "RACE",
-   "nom": "Ferrari (NYSE)",
-   "pourquoi": "Dans sa zone avec creux plus hauts et stabilisation, CA et bénéfice au-dessus du consensus et guidance relevée ; seule la baisse (-12,7 %) est sous le repère.",
-   "mouvement": "nouveau"
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Logitech, souris et claviers : CA et BPA au-dessus, marge annuelle maintenue, mais T3 prudent (incident fournisseur) ; 10 ans et P/E 5 ans non trouvés ; stabilisé sur sa zone, sans creux plus haut.",
+   "mouvement": "+2"
   },
   {
    "rang": 3,
    "ticker": "ADS.DE",
    "nom": "Adidas",
-   "pourquoi": "CA et bénéfice au-dessus du consensus, prévisions de bénéfice relevées, zone à 9 touches à 4,2 % sous le cours.",
-   "mouvement": "nouveau"
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Adidas, articles de sport : CA et BPA au-dessus, prévision de bénéfice relevée ; 10 ans contre S&P et P/E 5 ans non trouvés ; zone à 9 touches à 1,3 %.",
+   "mouvement": "="
   },
   {
    "rang": 4,
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
-   "pourquoi": "CA et bénéfice au-dessus du consensus, cote en CHF, zone à 3,9 % sous le cours, mais dernier creux plus bas et T3 prudent.",
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Ralph Lauren, mode Polo : CA au-dessus des attentes et prévisions relevées, mais P/E de 22,3x au-dessus de sa médiane 5 ans de 18,4x ; zone à 9 touches à 0,5 %.",
    "mouvement": "nouveau"
   },
   {
    "rang": 5,
-   "ticker": "SPGI",
-   "nom": "S&P Global",
-   "pourquoi": "CA et bénéfice au-dessus du consensus et guidance relevée au T3, mais la chute de février venait d'une guidance sous le consensus.",
-   "mouvement": "nouveau"
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Unilever, Dove : croissance T3 de 5,2 % et volume relevé, mais pas de bénéfice publié au T3 et sous-performance du FTSE 350 sur 5 ans (10 ans non trouvé) ; zone à 18 touches à 4,2 %.",
+   "mouvement": "-4"
   },
   {
    "rang": 6,
-   "ticker": "KNIN.SW",
-   "nom": "Kuehne+Nagel",
-   "pourquoi": "Dans sa zone et stabilisé, guidance relevée trois fois, mais activité cyclique et pas de consensus publié.",
-   "mouvement": "nouveau"
+   "ticker": "AXP",
+   "nom": "American Express",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Amex, cartes de paiement : BPA au-dessus et guidance relevée, mais CA sous le consensus selon StockStory ; cours dans sa zone à 9 touches.",
+   "mouvement": "+1"
   },
   {
    "rang": 7,
-   "ticker": "AXP",
-   "nom": "American Express",
-   "pourquoi": "Zone à 0,7 % sous le cours, guidance de BPA relevée, mais CA à peine sous le consensus et tendance baissière.",
+   "ticker": "GRMN",
+   "nom": "Garmin",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Garmin, montres GPS : BPA au-dessus et guidance relevée, mais CA seulement en ligne ; zone fragile (4 touches en 2,6 mois) à 2,6 %.",
    "mouvement": "nouveau"
   },
   {
    "rang": 8,
    "ticker": "SU.PA",
    "nom": "Schneider Electric",
-   "pourquoi": "Activité record et guidance relevée, mais baisse liée au rachat de PTC financé par la dette.",
-   "mouvement": "nouveau"
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Schneider, matériel électrique : CA record et objectifs relevés, mais baisse liée au rachat de PTC pour 22,6 Md$ payés cash, un vrai sujet débattu.",
+   "mouvement": "="
+  },
+  {
+   "rang": 9,
+   "ticker": "SPGI",
+   "nom": "S&P Global",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "S&P Global, indice S&P 500 et notations : guidance relevée au T3, mais consensus non trouvé aujourd'hui et revue stratégique de Capital IQ.",
+   "mouvement": "-4"
+  },
+  {
+   "rang": 10,
+   "ticker": "KNIN.SW",
+   "nom": "Kuehne+Nagel",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Kuehne+Nagel, logistique : EBIT T3 +53 % et guidance relevée 3 fois, mais activité cyclique, consensus non trouvé et passé sous l'ancienne zone d'entrée.",
+   "mouvement": "-4"
   }
  ],
- "passe": [
+ "passe": [],
+ "tres_proche": [
   {
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
+   "ticker": "RACE",
+   "nom": "Ferrari",
    "prochains_resultats": null,
    "zone_entree": [
-    4629.33,
-    4788.29
+    375.32,
+    384.01
+   ]
+  },
+  {
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "prochains_resultats": "2027-01-26",
+   "zone_entree": [
+    79.45,
+    81.01
    ]
   },
   {
@@ -78,23 +122,48 @@
    ]
   },
   {
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
    "prochains_resultats": null,
    "zone_entree": [
-    79.45,
-    81.01
+    364.13,
+    374.06
    ]
-  }
- ],
- "tres_proche": [
+  },
   {
-   "ticker": "RACE",
-   "nom": "Ferrari (NYSE)",
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
    "prochains_resultats": null,
    "zone_entree": [
-    389.01,
-    400.82
+    4629.33,
+    4788.29
+   ]
+  },
+  {
+   "ticker": "AXP",
+   "nom": "American Express",
+   "prochains_resultats": null,
+   "zone_entree": [
+    296.28,
+    301.28
+   ]
+  },
+  {
+   "ticker": "GRMN",
+   "nom": "Garmin",
+   "prochains_resultats": null,
+   "zone_entree": [
+    261.48,
+    265.97
+   ]
+  },
+  {
+   "ticker": "SU.PA",
+   "nom": "Schneider Electric",
+   "prochains_resultats": null,
+   "zone_entree": [
+    219.27,
+    226.18
    ]
   },
   {
@@ -111,401 +180,75 @@
    "nom": "Kuehne+Nagel",
    "prochains_resultats": null,
    "zone_entree": [
-    213.4,
-    216.95
-   ]
-  },
-  {
-   "ticker": "AXP",
-   "nom": "American Express",
-   "prochains_resultats": null,
-   "zone_entree": [
-    296.28,
-    301.28
-   ]
-  },
-  {
-   "ticker": "SU.PA",
-   "nom": "Schneider Electric",
-   "prochains_resultats": null,
-   "zone_entree": [
-    219.27,
-    225.62
+    207.74,
+    210.4
    ]
   }
  ],
  "ecartes": [
   {
    "ticker": "MCO",
-   "raison": "T3 sous le consensus (BPA et CA)"
+   "raison": "T3 raté : BPA 4,14 $ contre 4,25 $ et CA 2,02 Md$ contre 2,08 Md$ attendus."
   },
   {
    "ticker": "HD",
-   "raison": "Guidance de marge opérationnelle abaissée"
-  },
-  {
-   "ticker": "PEP",
-   "raison": "Guidance de bénéfice abaissée"
-  },
-  {
-   "ticker": "MCD",
-   "raison": "CA T3 sous le consensus, fréquentation US en baisse"
-  },
-  {
-   "ticker": "BKNG",
-   "raison": "CA T3 sous le consensus, prévisions des analystes réduites"
-  },
-  {
-   "ticker": "ALC.SW",
-   "raison": "CA décevant, cours déjà à -3,7 % du plus haut"
-  },
-  {
-   "ticker": "ULTA",
-   "raison": "Zone 21 % sous le cours"
+   "raison": "BPA du T3 seulement en ligne avec le consensus (3,86 $) ; à surveiller, cours dans sa zone à 12 touches."
   },
   {
    "ticker": "AMZN",
-   "raison": "Zone 13,8 % sous le cours"
+   "raison": "CA et BPA du T3 sous le consensus, guidance du T4 sous le consensus."
   },
   {
-   "ticker": "7203.T",
-   "raison": "Zone 11,3 % sous le cours"
-  },
-  {
-   "ticker": "6861.T",
-   "raison": "Zone 8,6 % sous le cours"
-  },
-  {
-   "ticker": "7741.T",
-   "raison": "Zone à 6,4 % sous le cours, 6 touches seulement"
-  },
-  {
-   "ticker": "CFR.SW",
-   "raison": "Zone sous le cours à 3 touches seulement"
+   "ticker": "MCD",
+   "raison": "CA du T3 inférieur de 1,8 % au consensus."
   },
   {
    "ticker": "SAP.DE",
-   "raison": "Zone actuelle à 3 touches seulement"
+   "raison": "Doutes réels et débattus sur le cloud et l'IA ; zone de seulement 6 touches."
+  },
+  {
+   "ticker": "PEP",
+   "raison": "Guidance « mise à jour » (sens non vérifié), tendance baissière."
   },
   {
    "ticker": "GEBN.SW",
-   "raison": "Zone faible (6 touches), fondamentaux non vérifiés"
+   "raison": "T3 solide mais consensus non trouvé ; 10 ans non vérifié."
   },
   {
-   "ticker": "DSY.PA",
-   "raison": "Zone faible (7 touches, solidité 9,6), fondamentaux non vérifiés"
-  },
-  {
-   "ticker": "CRM",
-   "raison": "Chute de 43 % en tendance baissière, aucun signal de rebond"
-  },
-  {
-   "ticker": "VACN.SW",
-   "raison": "Chute de 38 %, creux décroissants, structure baissière"
-  },
-  {
-   "ticker": "ROG.SW",
-   "raison": "Cours indisponibles"
-  },
-  {
-   "ticker": "NESN.SW",
-   "raison": "Baisse au creux de 5,3 %, sous 15 %"
-  },
-  {
-   "ticker": "NOVN.SW",
-   "raison": "Baisse au creux de 8,9 %, sous 15 %"
-  },
-  {
-   "ticker": "GIVN.SW",
-   "raison": "Baisse au creux de 4,4 %, sous 15 %"
-  },
-  {
-   "ticker": "UHR.SW",
-   "raison": "Baisse au creux de 6,2 %, sous 15 %"
-  },
-  {
-   "ticker": "SIKA.SW",
-   "raison": "Baisse au creux de 5,6 %, sous 15 %"
-  },
-  {
-   "ticker": "SCHP.SW",
-   "raison": "Baisse au creux de 8,5 %, sous 15 %"
-  },
-  {
-   "ticker": "STMN.SW",
-   "raison": "Baisse au creux de 2,7 %, sous 15 %"
-  },
-  {
-   "ticker": "SOON.SW",
-   "raison": "Baisse au creux de 1,9 %, sous 15 %"
-  },
-  {
-   "ticker": "LONN.SW",
-   "raison": "Baisse au creux de 4,4 %, sous 15 %"
-  },
-  {
-   "ticker": "GALD.SW",
-   "raison": "Baisse au creux de 9,5 %, sous 15 %"
-  },
-  {
-   "ticker": "OR.PA",
-   "raison": "Baisse au creux de 5,3 %, sous 15 %"
-  },
-  {
-   "ticker": "AI.PA",
-   "raison": "Baisse au creux de 8,2 %, sous 15 %"
-  },
-  {
-   "ticker": "HEIA.AS",
-   "raison": "Baisse au creux de 8,3 %, sous 15 %"
-  },
-  {
-   "ticker": "WKL.AS",
-   "raison": "Baisse au creux de 3,8 %, sous 15 %"
-  },
-  {
-   "ticker": "ITX.MC",
-   "raison": "Baisse au creux de 6,1 %, sous 15 %"
-  },
-  {
-   "ticker": "DGE.L",
-   "raison": "Baisse au creux de 7,7 %, sous 15 %"
-  },
-  {
-   "ticker": "REL.L",
-   "raison": "Baisse au creux de 5,4 %, sous 15 %"
-  },
-  {
-   "ticker": "LSEG.L",
-   "raison": "Baisse au creux de 4,4 %, sous 15 %"
-  },
-  {
-   "ticker": "SPOT",
-   "raison": "Baisse au creux de 12,1 %, sous 15 %"
-  },
-  {
-   "ticker": "AAPL",
-   "raison": "Baisse au creux de 10,4 %, sous 15 %"
-  },
-  {
-   "ticker": "V",
-   "raison": "Baisse au creux de 6,6 %, sous 15 %"
-  },
-  {
-   "ticker": "MA",
-   "raison": "Baisse au creux de 7,5 %, sous 15 %"
-  },
-  {
-   "ticker": "MSCI",
-   "raison": "Baisse au creux de 10,6 %, sous 15 %"
-  },
-  {
-   "ticker": "COST",
-   "raison": "Baisse au creux de 10,9 %, sous 15 %"
-  },
-  {
-   "ticker": "KO",
-   "raison": "Baisse au creux de 8,3 %, sous 15 %"
-  },
-  {
-   "ticker": "PG",
-   "raison": "Baisse au creux de 4,8 %, sous 15 %"
-  },
-  {
-   "ticker": "CL",
-   "raison": "Baisse au creux de 8,7 %, sous 15 %"
-  },
-  {
-   "ticker": "MDLZ",
-   "raison": "Baisse au creux de 10,5 %, sous 15 %"
-  },
-  {
-   "ticker": "SBUX",
-   "raison": "Baisse au creux de 10,7 %, sous 15 %"
-  },
-  {
-   "ticker": "DIS",
-   "raison": "Baisse au creux de 7,3 %, sous 15 %"
-  },
-  {
-   "ticker": "IDXX",
-   "raison": "Baisse au creux de 6,8 %, sous 15 %"
-  },
-  {
-   "ticker": "LLY",
-   "raison": "Baisse au creux de 12,9 %, sous 15 %"
-  },
-  {
-   "ticker": "JNJ",
-   "raison": "Baisse au creux de 13,5 %, sous 15 %"
-  },
-  {
-   "ticker": "TMO",
-   "raison": "Baisse au creux de 10,3 %, sous 15 %"
-  },
-  {
-   "ticker": "ADP",
-   "raison": "Baisse au creux de 9,5 %, sous 15 %"
-  },
-  {
-   "ticker": "6758.T",
-   "raison": "Baisse au creux de 12,6 %, sous 15 %"
-  },
-  {
-   "ticker": "7309.T",
-   "raison": "Baisse au creux de 8,7 %, sous 15 %"
-  },
-  {
-   "ticker": "4911.T",
-   "raison": "Baisse au creux de 12,6 %, sous 15 %"
-  },
-  {
-   "ticker": "LISN.SW",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "PGHN.SW",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "ONON",
-   "raison": "Filtre technique : aucune configuration exploitable (score 57)"
-  },
-  {
-   "ticker": "MC.PA",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "RMS.PA",
-   "raison": "Filtre technique : aucune configuration exploitable (score 50)"
-  },
-  {
-   "ticker": "EL.PA",
-   "raison": "Filtre technique : aucune configuration exploitable (score 62)"
-  },
-  {
-   "ticker": "ASML.AS",
-   "raison": "Filtre technique : aucune configuration exploitable (score 58)"
-  },
-  {
-   "ticker": "ADYEN.AS",
-   "raison": "Filtre technique : aucune configuration exploitable (score 58)"
-  },
-  {
-   "ticker": "NOVO-B.CO",
-   "raison": "Filtre technique : aucune configuration exploitable (score 57)"
-  },
-  {
-   "ticker": "MSFT",
-   "raison": "Filtre technique : aucune configuration exploitable (score 62)"
-  },
-  {
-   "ticker": "GOOGL",
-   "raison": "Filtre technique : aucune configuration exploitable (score 45)"
-  },
-  {
-   "ticker": "META",
-   "raison": "Filtre technique : aucune configuration exploitable (score 59)"
-  },
-  {
-   "ticker": "NVDA",
-   "raison": "Filtre technique : aucune configuration exploitable (score 45)"
-  },
-  {
-   "ticker": "NFLX",
-   "raison": "Filtre technique : aucune configuration exploitable (score 54)"
-  },
-  {
-   "ticker": "ADBE",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "INTU",
-   "raison": "Filtre technique : aucune configuration exploitable (score 37)"
-  },
-  {
-   "ticker": "NOW",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "AVGO",
-   "raison": "Filtre technique : aucune configuration exploitable (score 47)"
-  },
-  {
-   "ticker": "TSM",
-   "raison": "Filtre technique : aucune configuration exploitable (score 52)"
-  },
-  {
-   "ticker": "TXN",
-   "raison": "Filtre technique : aucune configuration exploitable (score 63)"
-  },
-  {
-   "ticker": "WMT",
-   "raison": "Filtre technique : aucune configuration exploitable (score 53)"
-  },
-  {
-   "ticker": "MNST",
-   "raison": "Filtre technique : aucune configuration exploitable (score 60)"
-  },
-  {
-   "ticker": "HSY",
-   "raison": "Filtre technique : aucune configuration exploitable (score 61)"
-  },
-  {
-   "ticker": "NKE",
-   "raison": "Filtre technique : aucune configuration exploitable (score 20)"
-  },
-  {
-   "ticker": "LULU",
-   "raison": "Filtre technique : aucune configuration exploitable (score 15)"
-  },
-  {
-   "ticker": "DECK",
-   "raison": "Filtre technique : aucune configuration exploitable (score 36)"
-  },
-  {
-   "ticker": "CMG",
-   "raison": "Filtre technique : aucune configuration exploitable (score 64)"
-  },
-  {
-   "ticker": "ABNB",
-   "raison": "Filtre technique : aucune configuration exploitable (score 62)"
-  },
-  {
-   "ticker": "UBER",
-   "raison": "Filtre technique : aucune configuration exploitable (score 47)"
-  },
-  {
-   "ticker": "TSCO",
-   "raison": "Filtre technique : aucune configuration exploitable (score 42)"
+   "ticker": "BKNG",
+   "raison": "Guidance du T4 prudente, zone de 6 touches."
   },
   {
    "ticker": "ISRG",
-   "raison": "Filtre technique : aucune configuration exploitable (score 65)"
+   "raison": "Pas revérifié aujourd'hui ; concurrence réelle connue."
   },
   {
-   "ticker": "ZTS",
-   "raison": "Filtre technique : aucune configuration exploitable (score 57)"
+   "ticker": "CRM",
+   "raison": "Chute de -42,7 % pas vérifiée en détail ; tendance baissière."
   },
   {
-   "ticker": "ACN",
-   "raison": "Filtre technique : aucune configuration exploitable (score 25)"
+   "ticker": "PYPL",
+   "raison": "Pas vérifié en détail ; tendance en range, zone à 7 touches."
   },
   {
-   "ticker": "CPRT",
-   "raison": "Filtre technique : aucune configuration exploitable (score 50)"
+   "ticker": "ZAL.DE",
+   "raison": "Pas vérifié en détail ; tendance baissière."
   },
   {
-   "ticker": "7974.T",
-   "raison": "Filtre technique : aucune configuration exploitable (score 49)"
+   "ticker": "BEI.DE",
+   "raison": "Zone faible (4 touches), tendance baissière ; pas vérifié."
   },
   {
-   "ticker": "9983.T",
-   "raison": "Filtre technique : aucune configuration exploitable (score 56)"
+   "ticker": "6861.T",
+   "raison": "Zone la plus proche à 10,2 % sous le cours."
   },
   {
-   "ticker": "8035.T",
-   "raison": "Filtre technique : aucune configuration exploitable (score 49)"
+   "ticker": "7203.T",
+   "raison": "Zone la plus proche à 12,4 % sous le cours."
+  },
+  {
+   "ticker": "ROG.SW",
+   "raison": "Cours Yahoo indisponibles."
   }
  ]
 }
