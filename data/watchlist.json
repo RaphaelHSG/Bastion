@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-22",
  "top10": [
   {
    "rang": 1,
@@ -7,26 +7,26 @@
    "nom": "Ferrari",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Ferrari, voitures de sport : CA et BPA du T3 au-dessus du consensus et guidance relevée, mais baisse au creux de -12,7 % sous le repère de 15 % ; zone 375-384 $ (11 touches, MM200) à 0,9 %.",
-   "mouvement": "+1"
+   "pourquoi": "Ferrari, sports cars: up 648% since 2015 vs S&P +264% over 10 years, strong 15-touch zone 0.9% away with a higher low, but the dip at the low was only -12.7%, under the 15% mark (buy on NYSE only, never Milan).",
+   "mouvement": "="
   },
   {
    "rang": 2,
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
+   "ticker": "AXP",
+   "nom": "American Express",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Logitech, souris et claviers : CA et BPA au-dessus, marge annuelle maintenue, mais T3 prudent (incident fournisseur) ; 10 ans et P/E 5 ans non trouvés ; stabilisé sur sa zone, sans creux plus haut.",
-   "mouvement": "+2"
+   "pourquoi": "Amex, payment cards: Q3 EPS beat, EPS guidance raised, P/E 16.8x below its 18.6x 5-year median, but revenue slightly missed and 10-year vs S&P not found; price in its 9-touch zone, lows still falling.",
+   "mouvement": "+4"
   },
   {
    "rang": 3,
-   "ticker": "ADS.DE",
-   "nom": "Adidas",
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Adidas, articles de sport : CA et BPA au-dessus, prévision de bénéfice relevée ; 10 ans contre S&P et P/E 5 ans non trouvés ; zone à 9 touches à 1,3 %.",
-   "mouvement": "="
+   "pourquoi": "Unilever, Dove and Magnum: very strong 18-touch zone 4.4% away with a higher low, but no Q3 profit figure and 10-year vs S&P not found (not rechecked today).",
+   "mouvement": "+2"
   },
   {
    "rang": 4,
@@ -34,62 +34,62 @@
    "nom": "Ralph Lauren",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Ralph Lauren, mode Polo : CA au-dessus des attentes et prévisions relevées, mais P/E de 22,3x au-dessus de sa médiane 5 ans de 18,4x ; zone à 9 touches à 0,5 %.",
-   "mouvement": "nouveau"
+   "pourquoi": "Ralph Lauren, Polo fashion: sales beat and outlook raised, but P/E above its 5-year median (not rechecked today); 9-touch zone 1.7% away with a higher low.",
+   "mouvement": "="
   },
   {
    "rang": 5,
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Unilever, Dove : croissance T3 de 5,2 % et volume relevé, mais pas de bénéfice publié au T3 et sous-performance du FTSE 350 sur 5 ans (10 ans non trouvé) ; zone à 18 touches à 4,2 %.",
-   "mouvement": "-4"
-  },
-  {
-   "rang": 6,
-   "ticker": "AXP",
-   "nom": "American Express",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Amex, cartes de paiement : BPA au-dessus et guidance relevée, mais CA sous le consensus selon StockStory ; cours dans sa zone à 9 touches.",
-   "mouvement": "+1"
-  },
-  {
-   "rang": 7,
-   "ticker": "GRMN",
-   "nom": "Garmin",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Garmin, montres GPS : BPA au-dessus et guidance relevée, mais CA seulement en ligne ; zone fragile (4 touches en 2,6 mois) à 2,6 %.",
-   "mouvement": "nouveau"
-  },
-  {
-   "rang": 8,
    "ticker": "SU.PA",
    "nom": "Schneider Electric",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Schneider, matériel électrique : CA record et objectifs relevés, mais baisse liée au rachat de PTC pour 22,6 Md$ payés cash, un vrai sujet débattu.",
-   "mouvement": "="
+   "pourquoi": "Schneider, electrical equipment: strong results, but the big cash PTC deal is a real debated issue; 11-touch zone 2.2% away, no higher low yet.",
+   "mouvement": "+3"
   },
   {
-   "rang": 9,
+   "rang": 6,
    "ticker": "SPGI",
    "nom": "S&P Global",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "S&P Global, indice S&P 500 et notations : guidance relevée au T3, mais consensus non trouvé aujourd'hui et revue stratégique de Capital IQ.",
-   "mouvement": "-4"
+   "pourquoi": "S&P Global, S&P 500 index and ratings: Q3 beat on sales and EPS, guidance raised, P/E 27.4x vs 34.9x 5-year average, but AI-disruption fears are debated and 10-year vs S&P not found.",
+   "mouvement": "+3"
+  },
+  {
+   "rang": 7,
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "verdict": "surveiller",
+   "resultats_14j": false,
+   "pourquoi": "Logitech, mice and keyboards: cautious quarter outlook, 10-year and 5-year P/E not found, and the 15 Dec low dipped under the zone; results on 26 Jan.",
+   "mouvement": "-5"
+  },
+  {
+   "rang": 8,
+   "ticker": "GRMN",
+   "nom": "Garmin",
+   "verdict": "surveiller",
+   "resultats_14j": false,
+   "pourquoi": "Garmin, GPS watches: beat the S&P over 10 years, EPS beat and guidance raised, but sales only in line and P/E 26.4x above its 23.7x 5-year average; weak 4-touch zone.",
+   "mouvement": "-1"
+  },
+  {
+   "rang": 9,
+   "ticker": "CFR.SW",
+   "nom": "Richemont",
+   "verdict": "surveiller",
+   "resultats_14j": false,
+   "pourquoi": "Richemont, Cartier jewellery: half-year profit well above consensus but sales only in line, gold costs weigh, 10-year and P/E not found; weak 3-touch zone.",
+   "mouvement": "nouveau"
   },
   {
    "rang": 10,
    "ticker": "KNIN.SW",
    "nom": "Kuehne+Nagel",
-   "verdict": "très proche",
+   "verdict": "surveiller",
    "resultats_14j": false,
-   "pourquoi": "Kuehne+Nagel, logistique : EBIT T3 +53 % et guidance relevée 3 fois, mais activité cyclique, consensus non trouvé et passé sous l'ancienne zone d'entrée.",
-   "mouvement": "-4"
+   "pourquoi": "Kuehne+Nagel, global logistics: cyclical business, consensus and 10-year not found; price in a 7-touch zone but lows keep falling.",
+   "mouvement": "="
   }
  ],
  "passe": [],
@@ -99,44 +99,8 @@
    "nom": "Ferrari",
    "prochains_resultats": null,
    "zone_entree": [
-    375.32,
-    384.01
-   ]
-  },
-  {
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
-   "prochains_resultats": "2027-01-26",
-   "zone_entree": [
-    79.45,
-    81.01
-   ]
-  },
-  {
-   "ticker": "ADS.DE",
-   "nom": "Adidas",
-   "prochains_resultats": null,
-   "zone_entree": [
-    151.85,
-    155.83
-   ]
-  },
-  {
-   "ticker": "RL",
-   "nom": "Ralph Lauren",
-   "prochains_resultats": null,
-   "zone_entree": [
-    364.13,
-    374.06
-   ]
-  },
-  {
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "prochains_resultats": null,
-   "zone_entree": [
-    4629.33,
-    4788.29
+    389.01,
+    400.82
    ]
   },
   {
@@ -149,12 +113,21 @@
    ]
   },
   {
-   "ticker": "GRMN",
-   "nom": "Garmin",
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
    "prochains_resultats": null,
    "zone_entree": [
-    261.48,
-    265.97
+    4629.33,
+    4788.29
+   ]
+  },
+  {
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "prochains_resultats": null,
+   "zone_entree": [
+    364.13,
+    374.06
    ]
   },
   {
@@ -163,7 +136,7 @@
    "prochains_resultats": null,
    "zone_entree": [
     219.27,
-    226.18
+    225.62
    ]
   },
   {
@@ -171,84 +144,79 @@
    "nom": "S&P Global",
    "prochains_resultats": null,
    "zone_entree": [
-    436.4,
+    437.41,
     445.43
-   ]
-  },
-  {
-   "ticker": "KNIN.SW",
-   "nom": "Kuehne+Nagel",
-   "prochains_resultats": null,
-   "zone_entree": [
-    207.74,
-    210.4
    ]
   }
  ],
  "ecartes": [
   {
-   "ticker": "MCO",
-   "raison": "T3 raté : BPA 4,14 $ contre 4,25 $ et CA 2,02 Md$ contre 2,08 Md$ attendus."
+   "ticker": "ADS.DE",
+   "raison": "Left the top 10: 5.19% a year over 10 years vs about 14.5% for the S&P 500."
   },
   {
    "ticker": "HD",
-   "raison": "BPA du T3 seulement en ligne avec le consensus (3,86 $) ; à surveiller, cours dans sa zone à 12 touches."
+   "raison": "Lagged the S&P 500 over 10 years."
   },
   {
-   "ticker": "AMZN",
-   "raison": "CA et BPA du T3 sous le consensus, guidance du T4 sous le consensus."
+   "ticker": "MCO",
+   "raison": "Q3 missed (EPS $4.14 vs $4.25 expected)."
   },
   {
    "ticker": "MCD",
-   "raison": "CA du T3 inférieur de 1,8 % au consensus."
-  },
-  {
-   "ticker": "SAP.DE",
-   "raison": "Doutes réels et débattus sur le cloud et l'IA ; zone de seulement 6 touches."
-  },
-  {
-   "ticker": "PEP",
-   "raison": "Guidance « mise à jour » (sens non vérifié), tendance baissière."
-  },
-  {
-   "ticker": "GEBN.SW",
-   "raison": "T3 solide mais consensus non trouvé ; 10 ans non vérifié."
+   "raison": "Q3 sales missed and US customer visits are falling."
   },
   {
    "ticker": "BKNG",
-   "raison": "Guidance du T4 prudente, zone de 6 touches."
+   "raison": "Q3 sales missed and the threat from AI travel agents is a real debated issue."
   },
   {
-   "ticker": "ISRG",
-   "raison": "Pas revérifié aujourd'hui ; concurrence réelle connue."
+   "ticker": "PEP",
+   "raison": "Q3 beat, but guidance only updated (mixed); 10-year vs S&P not checked."
   },
   {
-   "ticker": "CRM",
-   "raison": "Chute de -42,7 % pas vérifiée en détail ; tendance baissière."
+   "ticker": "ALC.SW",
+   "raison": "Listed since 2019: no 10-year history."
   },
   {
-   "ticker": "PYPL",
-   "raison": "Pas vérifié en détail ; tendance en range, zone à 7 touches."
-  },
-  {
-   "ticker": "ZAL.DE",
-   "raison": "Pas vérifié en détail ; tendance baissière."
-  },
-  {
-   "ticker": "BEI.DE",
-   "raison": "Zone faible (4 touches), tendance baissière ; pas vérifié."
+   "ticker": "P911.DE",
+   "raison": "Listed since 2022: no 10-year history."
   },
   {
    "ticker": "6861.T",
-   "raison": "Zone la plus proche à 10,2 % sous le cours."
+   "raison": "Price 12% above its zone; reason for the fall, 10-year and P/E not found."
   },
   {
    "ticker": "7203.T",
-   "raison": "Zone la plus proche à 12,4 % sous le cours."
+   "raison": "Price 19% above its zone."
+  },
+  {
+   "ticker": "DSY.PA",
+   "raison": "Price far below its 2022-2025 zones: a long slide, not a dip."
+  },
+  {
+   "ticker": "ZAL.DE",
+   "raison": "Quality filter not shown; not researched in depth."
+  },
+  {
+   "ticker": "PYPL",
+   "raison": "Long multi-year slide; quality filter not shown."
+  },
+  {
+   "ticker": "GEBN.SW",
+   "raison": "Not checked in depth today; falling trend."
+  },
+  {
+   "ticker": "BMW.DE",
+   "raison": "Cyclical carmaker with a very deep fall; not researched."
+  },
+  {
+   "ticker": "CRM",
+   "raison": "Fears that AI will disrupt software are a real debated issue."
   },
   {
    "ticker": "ROG.SW",
-   "raison": "Cours Yahoo indisponibles."
+   "raison": "Yahoo price data unavailable."
   }
  ]
 }

@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-22",
+  "ticker": "LOGN.SW",
+  "nom": "Logitech",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 80 · zone 79.45-81.01"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "ALC.SW",
+  "nom": "Alcon (contact lenses)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 83 · zone 60.85-62.52"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "ADS.DE",
+  "nom": "Adidas",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 162.20-164.78 (10 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "ADS.DE",
+  "nom": "Adidas",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 83 · zone 162.20-164.78"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "entree",
+  "texte": "Dans la zone 389.01-400.82 (15 touches), stabilisé, creux plus haut. Conditions techniques d'entrée (200 CHF) réunies : vérifie le reste."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "HSY",
+  "nom": "Hershey",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 63 · zone 156.56-159.95"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "6758.T",
+  "nom": "Sony",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 66 · zone 4150.86-4248.31"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "BMW.DE",
+  "nom": "BMW",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 71 · zone 58.32-59.30"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "P911.DE",
+  "nom": "Porsche",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 72 · zone 43.50-44.41"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "BEI.DE",
+  "nom": "Beiersdorf (Nivea)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 68 · zone 74.62-75.70"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "RL",
+  "nom": "Ralph Lauren",
+  "type": "approche",
+  "texte": "À 1.67 % de la zone 364.13-374.06 (9 touches)."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "RL",
+  "nom": "Ralph Lauren",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 88 · zone 364.13-374.06"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "SAP.DE",
+  "nom": "SAP (business software)",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 69 · zone 184.78-187.94"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "CRM",
+  "nom": "Salesforce (#1 CRM software)",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 71 · zone 154.26-156.81"
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "SU.PA",
+  "nom": "Schneider Electric (electrical equipment)",
+  "type": "approche",
+  "texte": "À 2.24 % de la zone 219.27-225.62 (11 touches)."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "KNIN.SW",
+  "nom": "Kuehne+Nagel (global logistics)",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 213.40-216.95 (7 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-22",
+  "ticker": "DSY.PA",
+  "nom": "Dassault Systèmes (3D software, SolidWorks)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 75 · zone 22.25-22.83"
+ },
+ {
   "date": "2026-12-19",
   "ticker": "LOGN.SW",
   "nom": "Logitech",
