@@ -1,5 +1,75 @@
 [
  {
+  "date": "2026-12-23",
+  "ticker": "ADS.DE",
+  "nom": "Adidas",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 78 · zone 151.85-155.83"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "entree",
+  "texte": "Dans la zone 389.01-400.82 (15 touches), stabilisé, creux plus haut. Conditions techniques d'entrée (200 CHF) réunies : vérifie le reste."
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "NFLX",
+  "nom": "Netflix",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 64 · zone 61.39-62.64"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "9983.T",
+  "nom": "Fast Retailing (Uniqlo)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 72 · zone 74280.00-75259.11"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "BMW.DE",
+  "nom": "BMW",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 69 · zone 58.32-59.30"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "MBG.DE",
+  "nom": "Mercedes-Benz",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 76 · zone 37.09-37.66"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "RL",
+  "nom": "Ralph Lauren",
+  "type": "approche",
+  "texte": "À 1.67 % de la zone 364.13-374.06 (9 touches)."
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "SAP.DE",
+  "nom": "SAP (business software)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 62 · zone 184.78-187.94"
+ },
+ {
+  "date": "2026-12-23",
+  "ticker": "SU.PA",
+  "nom": "Schneider Electric (electrical equipment)",
+  "type": "approche",
+  "texte": "À 2.54 % de la zone 219.27-225.62 (11 touches)."
+ },
+ {
   "date": "2026-12-22",
   "ticker": "LOGN.SW",
   "nom": "Logitech",
