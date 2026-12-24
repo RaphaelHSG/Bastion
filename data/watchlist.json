@@ -1,23 +1,23 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "top10": [
   {
    "rang": 1,
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "verdict": "très proche",
+   "resultats_14j": false,
+   "pourquoi": "Ralph Lauren, Polo fashion: sales and EPS beat, outlook raised, low debt, beat the S&P over 10 years, but P/E is above its 5-year average; strong 10-touch zone 1.6% below with a higher low.",
+   "mouvement": "+3"
+  },
+  {
+   "rang": 2,
    "ticker": "RACE",
    "nom": "Ferrari",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Ferrari, sports cars: strong 15-touch zone 0.9% away with a higher low, but the dip at the low was only -12.7%, under the 15% mark; fundamentals not rechecked today (buy on NYSE only, never Milan).",
-   "mouvement": "="
-  },
-  {
-   "rang": 2,
-   "ticker": "SPGI",
-   "nom": "S&P Global",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "S&P Global, S&P 500 index and ratings: Q3 beat on sales and EPS, guidance raised, forward P/E about 23x vs 28x 5-year average, but AI fears are a real debate and 10-year vs S&P not found.",
-   "mouvement": "+4"
+   "pourquoi": "Ferrari, sports cars: Q3 beat on sales and EPS, guidance raised, but the dip at the low was only -12.7%, under the 15% mark; strong 15-touch zone 2.2% below, no higher low now (buy on NYSE only, never Milan).",
+   "mouvement": "-1"
   },
   {
    "rang": 3,
@@ -25,62 +25,62 @@
    "nom": "American Express",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Amex, payment cards: EPS beat and EPS guidance raised, but Q3 sales were just under consensus; price in its 9-touch zone, lows still falling.",
-   "mouvement": "-1"
-  },
-  {
-   "rang": 4,
-   "ticker": "RL",
-   "nom": "Ralph Lauren",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Ralph Lauren, Polo fashion: sales and EPS beat, outlook raised, but P/E well above its 5-year median; 9-touch zone 1.7% away with a higher low.",
+   "pourquoi": "Amex, payment cards: EPS beat and guidance raised, but Q3 sales were only in line; price sits in its 9-touch zone while lows keep falling.",
    "mouvement": "="
   },
   {
-   "rang": 5,
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
+   "rang": 4,
+   "ticker": "SPGI",
+   "nom": "S&P Global",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Unilever, Dove: very strong 18-touch zone 4.5% away with a higher low, but fundamentals not rechecked today.",
+   "pourquoi": "S&P Global, S&P 500 index and ratings: not rechecked today; AI fears are a real debate; 6-touch zone 5% below, no rebound signal.",
    "mouvement": "-2"
   },
   {
-   "rang": 6,
+   "rang": 5,
    "ticker": "SU.PA",
    "nom": "Schneider Electric",
    "verdict": "très proche",
    "resultats_14j": false,
-   "pourquoi": "Schneider, electrical equipment: the big all-cash PTC deal is a real debated issue; 11-touch zone 2.5% away, no higher low yet.",
-   "mouvement": "-1"
+   "pourquoi": "Schneider, electrical equipment: not rechecked today; the big PTC deal is a debated issue; 11-touch zone 2.6% below, no higher low.",
+   "mouvement": "+1"
   },
   {
-   "rang": 7,
+   "rang": 6,
    "ticker": "HD",
    "nom": "Home Depot",
    "verdict": "surveiller",
    "resultats_14j": false,
-   "pourquoi": "Home Depot, DIY stores: Q3 beat on sales and EPS, sales outlook raised but margin outlook cut; P/E, debt and 10-year vs S&P not found; price holds a 12-touch zone on the 200-day average.",
-   "mouvement": "nouveau"
+   "pourquoi": "Home Depot, DIY stores: Q3 beat on sales and EPS, but margin outlook cut and CEO change; debt, P/E and 10-year vs S&P not found; price in a 12-touch zone on the 200-day average.",
+   "mouvement": "+1"
+  },
+  {
+   "rang": 7,
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "verdict": "surveiller",
+   "resultats_14j": false,
+   "pourquoi": "Unilever, Dove: strong Q3 and volume outlook raised, but consensus and 10-year vs S&P not found; very strong 18-touch zone 5.5% below.",
+   "mouvement": "-2"
   },
   {
    "rang": 8,
+   "ticker": "PEP",
+   "nom": "PepsiCo",
+   "verdict": "surveiller",
+   "resultats_14j": false,
+   "pourquoi": "PepsiCo, Pepsi and Lay's: Q3 beat on sales and EPS, outlook raised; P/E and 10-year vs S&P not found; 10-touch zone 1.9% below, no rebound signal.",
+   "mouvement": "nouveau"
+  },
+  {
+   "rang": 9,
    "ticker": "GRMN",
    "nom": "Garmin",
    "verdict": "surveiller",
    "resultats_14j": false,
-   "pourquoi": "Garmin, GPS watches: EPS beat and guidance raised, but sales only in line; weak 4-touch zone 4.4% away.",
-   "mouvement": "="
-  },
-  {
-   "rang": 9,
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "Logitech, mice and keyboards: Q2 beat its own outlook, but J.P. Morgan cut it to Underweight on margins and competition; the 15 Dec low went under the zone.",
-   "mouvement": "-2"
+   "pourquoi": "Garmin, GPS watches: EPS beat and guidance raised, but sales vs consensus not found and memory costs rising; weak 5-touch zone 5.1% below.",
+   "mouvement": "-1"
   },
   {
    "rang": 10,
@@ -88,12 +88,21 @@
    "nom": "Richemont",
    "verdict": "surveiller",
    "resultats_14j": false,
-   "pourquoi": "Richemont, Cartier jewellery: not rechecked today; weak 3-touch zone with price inside it.",
-   "mouvement": "-1"
+   "pourquoi": "Richemont, Cartier jewellery: half-year net profit up 39%, but consensus not found; weak 3-touch zone just below the price.",
+   "mouvement": "="
   }
  ],
  "passe": [],
  "tres_proche": [
+  {
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "prochains_resultats": "2027-02-04",
+   "zone_entree": [
+    363.17,
+    373.06
+   ]
+  },
   {
    "ticker": "RACE",
    "nom": "Ferrari",
@@ -101,15 +110,6 @@
    "zone_entree": [
     389.01,
     400.82
-   ]
-  },
-  {
-   "ticker": "SPGI",
-   "nom": "S&P Global",
-   "prochains_resultats": null,
-   "zone_entree": [
-    437.41,
-    445.43
    ]
   },
   {
@@ -122,21 +122,12 @@
    ]
   },
   {
-   "ticker": "RL",
-   "nom": "Ralph Lauren",
+   "ticker": "SPGI",
+   "nom": "S&P Global",
    "prochains_resultats": null,
    "zone_entree": [
-    364.13,
-    374.06
-   ]
-  },
-  {
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "prochains_resultats": null,
-   "zone_entree": [
-    4629.33,
-    4788.29
+    437.41,
+    445.43
    ]
   },
   {
@@ -152,67 +143,75 @@
  "ecartes": [
   {
    "ticker": "MCO",
-   "raison": "Q3 missed on sales and EPS, guidance disappointed."
+   "raison": "Q3 sales and EPS missed consensus."
   },
   {
-   "ticker": "PEP",
-   "raison": "Q3 beat but full-year outlook trimmed."
+   "ticker": "LISN.SW",
+   "raison": "2026 sales growth outlook cut from 4-6% to 0-2%."
   },
   {
-   "ticker": "MCD",
-   "raison": "Q3 sales missed consensus."
-  },
-  {
-   "ticker": "BKNG",
-   "raison": "Q3 sales missed and real fears of AI travel agents taking customers."
-  },
-  {
-   "ticker": "KNIN.SW",
-   "raison": "Cyclical business, 10-year record not found, lows keep falling."
-  },
-  {
-   "ticker": "ALC.SW",
-   "raison": "Price back near its high and listed only since 2019, so no 10-year record."
-  },
-  {
-   "ticker": "PYPL",
-   "raison": "No proven lasting edge, lows keep falling."
-  },
-  {
-   "ticker": "ZAL.DE",
-   "raison": "Quality filter not confirmed, no rebound signal."
+   "ticker": "HSY",
+   "raison": "Beat and raise, but margins swing a lot with cocoa costs: not stable over 5 years."
   },
   {
    "ticker": "ADS.DE",
-   "raison": "Lows keep falling, fundamentals not checked."
+   "raison": "Beat and raise, but it was break-even in 2023: margins not stable over 5 years."
   },
   {
-   "ticker": "6861.T",
-   "raison": "Nearest zone 6.8% below, fundamentals not checked."
+   "ticker": "MCD",
+   "raison": "Q3 revenue missed estimates."
   },
   {
-   "ticker": "MBG.DE",
-   "raison": "Cyclical carmaker, low broke under its zone."
+   "ticker": "BEI.DE",
+   "raison": "Nivea sales falling and retailer disputes: real bad news."
   },
   {
-   "ticker": "DSY.PA",
-   "raison": "Long-term downtrend, old zones far above the price."
-  },
-  {
-   "ticker": "7203.T",
-   "raison": "Nearest zone 19% below the price."
+   "ticker": "BKNG",
+   "raison": "Cautious Q4 outlook; zone 3.5% below with no rebound signal."
   },
   {
    "ticker": "GEBN.SW",
-   "raison": "Only a medium 6-touch zone and a bearish structure."
+   "raison": "Outlook kept, but consensus and 10-year vs S&P not found; weak zone."
+  },
+  {
+   "ticker": "KNIN.SW",
+   "raison": "Outlook raised, but 10-year vs S&P not found and lows keep falling."
+  },
+  {
+   "ticker": "DSY.PA",
+   "raison": "Beat and raise, but 10-year vs S&P not found; zone has only 7 touches."
+  },
+  {
+   "ticker": "6861.T",
+   "raison": "Only Q1 results verified; zone 7.9% below."
   },
   {
    "ticker": "9983.T",
-   "raison": "Weak 4-touch zone, lows keep falling."
+   "raison": "Weak 4-touch zone, falling lows, recent results not found."
   },
   {
-   "ticker": "CRM",
-   "raison": "Down 42.7% at the low with falling lows, fundamentals not checked."
+   "ticker": "LOGN.SW",
+   "raison": "Not rechecked; Dec 15 low went lower; zone 4.2% below."
+  },
+  {
+   "ticker": "PYPL",
+   "raison": "Not checked today; no rebound signal."
+  },
+  {
+   "ticker": "ZAL.DE",
+   "raison": "Not checked today; zone 5% below, no signal."
+  },
+  {
+   "ticker": "MBG.DE",
+   "raison": "Cyclical carmaker; selection checks not verified."
+  },
+  {
+   "ticker": "BMW.DE",
+   "raison": "Cyclical carmaker; selection checks not verified."
+  },
+  {
+   "ticker": "ROG.SW",
+   "raison": "No price data available."
   }
  ]
 }

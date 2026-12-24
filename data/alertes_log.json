@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-24",
+  "ticker": "LISN.SW",
+  "nom": "Lindt & Sprüngli",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 90 · zone 86000.00-88204.09"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "approche",
+  "texte": "À 2.16 % de la zone 389.01-400.82 (15 touches)."
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 74 · zone 389.01-400.82"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "NFLX",
+  "nom": "Netflix",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 64 · zone 61.39-62.64"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "PEP",
+  "nom": "PepsiCo",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 82 · zone 132.95-137.09"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "HSY",
+  "nom": "Hershey",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 85 · zone 170.09-173.80"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "MBG.DE",
+  "nom": "Mercedes-Benz",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 77 · zone 37.09-37.66"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "BEI.DE",
+  "nom": "Beiersdorf (Nivea)",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 70 · zone 74.62-75.70"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "RL",
+  "nom": "Ralph Lauren",
+  "type": "approche",
+  "texte": "À 1.58 % de la zone 363.17-373.06 (10 touches)."
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "SAP.DE",
+  "nom": "SAP (business software)",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 64 · zone 184.78-187.94"
+ },
+ {
+  "date": "2026-12-24",
+  "ticker": "SU.PA",
+  "nom": "Schneider Electric (electrical equipment)",
+  "type": "approche",
+  "texte": "À 2.6 % de la zone 219.27-225.62 (11 touches)."
+ },
+ {
   "date": "2026-12-23",
   "ticker": "ADS.DE",
   "nom": "Adidas",
