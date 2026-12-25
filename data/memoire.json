@@ -228,7 +228,7 @@
    "perf": {},
    "bas": 208.9363,
    "haut": 214.0581,
-   "touches": 11,
+   "touches": 10,
    "role": "support et résistance",
    "invalidation": 204.7576,
    "derniere_vue": "2026-12-25",
@@ -616,7 +616,7 @@
    "entree": null,
    "perf": {},
    "bas": 1099.4361,
-   "haut": 1116.7683,
+   "haut": 1116.7684,
    "touches": 3,
    "role": "support et résistance",
    "invalidation": 1077.4473,
@@ -1308,7 +1308,7 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 369.0336,
+   "bas": 369.0335,
    "haut": 378.1702,
    "touches": 6,
    "role": "ancienne résistance devenue support",
@@ -1390,11 +1390,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 571.454,
+   "bas": 571.4541,
    "haut": 584.7464,
    "touches": 6,
    "role": "support",
-   "invalidation": 560.0249,
+   "invalidation": 560.0251,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 59
@@ -1419,7 +1419,7 @@
    "haut": 128.9662,
    "touches": 5,
    "role": "ancienne résistance devenue support",
-   "invalidation": 123.8008,
+   "invalidation": 123.8007,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 43
@@ -1753,7 +1753,7 @@
    "entree": null,
    "perf": {},
    "bas": 437.4059,
-   "haut": 445.4302,
+   "haut": 445.4303,
    "touches": 6,
    "role": "support",
    "invalidation": 428.6578,
@@ -1783,7 +1783,7 @@
     "pire_63j": -0.5,
     "meilleur_63j": 2.5
    },
-   "bas": 469.2936,
+   "bas": 469.2937,
    "haut": 481.332,
    "touches": 10,
    "role": "ancienne résistance devenue support",
@@ -1853,7 +1853,7 @@
    "entree": null,
    "perf": {},
    "bas": 946.8067,
-   "haut": 969.9016,
+   "haut": 969.9015,
    "touches": 15,
    "role": "ancienne résistance devenue support",
    "invalidation": 927.8706,
@@ -2827,11 +2827,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 8227.335,
-   "haut": 8324.8614,
+   "bas": 8227.333,
+   "haut": 8324.8607,
    "touches": 3,
    "role": "ancienne résistance devenue support",
-   "invalidation": 8062.7883,
+   "invalidation": 8062.7863,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 43
@@ -2885,13 +2885,13 @@
    "entree": null,
    "perf": {},
    "bas": 13930.0956,
-   "haut": 14259.5415,
+   "haut": 14259.5425,
    "touches": 8,
    "role": "ancienne résistance devenue support",
    "invalidation": 13651.4937,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
-   "score": 74
+   "score": 75
   },
   {
    "id": "9983.T-261218-1",
@@ -3023,7 +3023,7 @@
    "entree": null,
    "perf": {},
    "bas": 7502.0,
-   "haut": 7605.5067,
+   "haut": 7605.5062,
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 7351.96,
@@ -3047,11 +3047,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 2958.9994,
+   "bas": 2958.9992,
    "haut": 3015.4336,
    "touches": 3,
    "role": "support",
-   "invalidation": 2899.8194,
+   "invalidation": 2899.8192,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 44
@@ -3192,11 +3192,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 552.3489,
+   "bas": 552.349,
    "haut": 559.5765,
    "touches": 17,
    "role": "support et résistance",
-   "invalidation": 541.3019,
+   "invalidation": 541.302,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 40
@@ -3267,11 +3267,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 858.0692,
-   "haut": 866.693,
+   "bas": 858.0693,
+   "haut": 866.6931,
    "touches": 3,
    "role": "ancienne résistance devenue support",
-   "invalidation": 840.9078,
+   "invalidation": 840.9079,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 53
@@ -3298,11 +3298,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 4629.3265,
-   "haut": 4788.2887,
+   "bas": 4629.3255,
+   "haut": 4788.2882,
    "touches": 18,
    "role": "ancienne résistance devenue support",
-   "invalidation": 4536.7399,
+   "invalidation": 4536.739,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 85
@@ -3415,7 +3415,7 @@
    "haut": 190.1876,
    "touches": 6,
    "role": "ancienne résistance devenue support",
-   "invalidation": 181.9806,
+   "invalidation": 181.9807,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 58
@@ -3487,7 +3487,7 @@
    "entree": null,
    "perf": {},
    "bas": 140.9271,
-   "haut": 144.6699,
+   "haut": 144.6698,
    "touches": 19,
    "role": "ancienne résistance devenue support",
    "invalidation": 138.1085,
@@ -3889,13 +3889,19 @@
    "ticker": "BN.PA",
    "nom": "Danone (Evian, Activia)",
    "premiere_detection": "2026-12-19",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-19",
      "Emerging",
      66,
      65.76
+    ],
+    [
+     "2026-12-25",
+     "Inactive",
+     64,
+     66.84
     ]
    ],
    "entree": null,
@@ -3907,7 +3913,8 @@
    "invalidation": 58.4701,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
-   "score": 64
+   "score": 64,
+   "fin": "2026-12-25"
   },
   {
    "id": "RI.PA-261219-1",
@@ -3928,6 +3935,7 @@
     "cours": 68.46
    },
    "perf": {
+    "j5": -0.6,
     "pire_63j": -2.3,
     "meilleur_63j": 0.5
    },
@@ -3959,6 +3967,7 @@
     "cours": 999.0
    },
    "perf": {
+    "j5": -1.5,
     "pire_63j": -2.6,
     "meilleur_63j": 1.2
    },
@@ -4253,7 +4262,7 @@
    "haut": 309.4258,
    "touches": 5,
    "role": "ancienne résistance devenue support",
-   "invalidation": 296.1823,
+   "invalidation": 296.1822,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 48
@@ -4596,13 +4605,13 @@
     "meilleur_63j": 1.6
    },
    "bas": 4150.8568,
-   "haut": 4248.311,
+   "haut": 4248.3105,
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 4067.8396,
    "derniere_vue": "2026-12-25",
    "statut": "In Zone",
-   "score": 60
+   "score": 61
   },
   {
    "id": "BMW.DE-261222-2",
@@ -4993,7 +5002,7 @@
     "meilleur_63j": 0.8
    },
    "bas": 86000.0,
-   "haut": 88204.0912,
+   "haut": 88204.0937,
    "touches": 7,
    "role": "ancien support devenu résistance",
    "invalidation": 84280.0,
@@ -5192,11 +5201,11 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 590.2546,
+   "bas": 590.2547,
    "haut": 602.9043,
    "touches": 12,
    "role": "ancienne résistance devenue support",
-   "invalidation": 578.4495,
+   "invalidation": 578.4496,
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 40
@@ -5245,14 +5254,14 @@
     "cours": 3327.0
    },
    "perf": {
-    "pire_63j": -0.2,
+    "pire_63j": -1.9,
     "meilleur_63j": 1.3
    },
-   "bas": 3318.1375,
-   "haut": 3398.8811,
+   "bas": 3318.1373,
+   "haut": 3398.8809,
    "touches": 7,
    "role": "ancien support devenu résistance",
-   "invalidation": 3251.7748,
+   "invalidation": 3251.7746,
    "derniere_vue": "2026-12-25",
    "statut": "In Zone",
    "score": 40
@@ -5464,7 +5473,7 @@
    "haut": 156.8068,
    "touches": 7,
    "role": "support et résistance",
-   "invalidation": 151.1774,
+   "invalidation": 151.1773,
    "derniere_vue": "2026-12-25",
    "statut": "In Zone",
    "score": 71
@@ -5493,6 +5502,34 @@
    "derniere_vue": "2026-12-25",
    "statut": "Emerging",
    "score": 46
+  },
+  {
+   "id": "BN.PA-261225-2",
+   "ticker": "BN.PA",
+   "nom": "Danone (Evian, Activia)",
+   "premiere_detection": "2026-12-25",
+   "etat": "active",
+   "historique": [
+    [
+     "2026-12-25",
+     "In Zone",
+     78,
+     66.84
+    ]
+   ],
+   "entree": {
+    "date": "2026-12-24",
+    "cours": 66.84
+   },
+   "perf": {},
+   "bas": 66.6352,
+   "haut": 68.7223,
+   "touches": 9,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 65.3025,
+   "derniere_vue": "2026-12-25",
+   "statut": "In Zone",
+   "score": 78
   }
  ]
 }

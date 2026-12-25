@@ -1,13 +1,6 @@
 [
  {
   "date": "2026-12-25",
-  "ticker": "ADS.DE",
-  "nom": "Adidas",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 83 · zone 162.20-164.78"
- },
- {
-  "date": "2026-12-25",
   "ticker": "RACE",
   "nom": "Ferrari",
   "type": "approche",
@@ -22,52 +15,10 @@
  },
  {
   "date": "2026-12-25",
-  "ticker": "AXP",
-  "nom": "American Express",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 79 · zone 296.28-301.28"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "WMT",
-  "nom": "Walmart",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 71 · zone 118.28-120.62"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "HSY",
-  "nom": "Hershey",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 83 · zone 167.78-172.28"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "MDLZ",
-  "nom": "Mondelez (Milka, Oreo)",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 79 · zone 61.40-62.73"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "MCD",
-  "nom": "McDonald's",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 86 · zone 272.90-279.45"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "PYPL",
-  "nom": "PayPal",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 74 · zone 54.21-55.41"
- },
- {
-  "date": "2026-12-25",
-  "ticker": "ZAL.DE",
-  "nom": "Zalando",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 78 · zone 24.82-25.20"
+  "ticker": "BN.PA",
+  "nom": "Danone (Evian, Activia)",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 78 · zone 66.64-68.72"
  },
  {
   "date": "2026-12-25",
@@ -75,13 +26,6 @@
   "nom": "Ralph Lauren",
   "type": "approche",
   "texte": "À 2.04 % de la zone 363.17-373.06 (10 touches)."
- },
- {
-  "date": "2026-12-25",
-  "ticker": "CRM",
-  "nom": "Salesforce (#1 CRM software)",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 71 · zone 154.26-156.81"
  },
  {
   "date": "2026-12-24",

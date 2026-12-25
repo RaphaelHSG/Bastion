@@ -2,220 +2,959 @@
  "date": "2026-12-25",
  "top10": [
   {
-   "rang": 1,
-   "ticker": "RL",
-   "nom": "Ralph Lauren",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Ralph Lauren, Polo fashion: Q2 sales and EPS beat, outlook raised again; P/E vs 5-year average not rechecked (above last time); 10-touch zone 2% below with a higher low.",
-   "mouvement": "="
-  },
-  {
-   "rang": 2,
    "ticker": "RACE",
    "nom": "Ferrari",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Ferrari, sports cars: Q3 beat and guidance raised, but the dip at the low was only -12.7%; strong 14-touch zone 385-398 below, local resistance broken (buy on NYSE only, never Milan).",
+   "hors_univers": false,
+   "pourquoi_baisse": "Slid from $437 (Aug 21) to $382 (Oct 5) with no specific bad news found; Q3 then beat and guidance was raised.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Luxury brand, order book into 2028, Q3 operating margin 29.7% (Motley Fool); net industrial cash EUR 219M at Sep 30 (Ferrari SEC filing)"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": true,
+     "detail": "Shares +619% over the past decade (Motley Fool), far above the S&P 500"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": null,
+     "detail": "Smaller drop (-12.7% at the low), but on a bounce zone (6 touches)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q3 EPS $2.78 vs $2.32 expected, revenue $2.15B vs $1.90B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "2026 guidance raised again: revenue ~EUR 7.65B vs ~7.60B (Ferrari SEC filing)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": true,
+     "detail": "None found; guidance factors in Middle East effects"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 35.9 vs 5y average 44.7 (TGM Charts)"
+    }
+   ],
+   "bloque": null,
+   "signal": {
+    "declenche": false,
+    "detail": "Local resistance broken and price steady above the zone, but no higher low yet (Dec 17 low 385.52 dipped below the zone). Needs a higher low above 400.4, then a close above 423.1."
+   },
+   "niveaux": {
+    "support": [
+     400.41,
+     406.7
+    ],
+    "invalidation": 392.4,
+    "declencheur": 423.12
+   },
+   "prochains_resultats": null,
+   "pas_achat_des": null,
+   "pourquoi": "Top-quality brand that beat and raised, P/E below its 5y average, sitting just above a 6-touch zone; small drop and entry signal not triggered yet.",
+   "rang": 1,
+   "verdict": "passe",
    "mouvement": "="
   },
   {
-   "rang": 3,
-   "ticker": "AXP",
-   "nom": "American Express",
-   "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Amex, payment cards: EPS beat well but Q3 revenue slightly missed; price 1.8% above its 9-touch zone while lows keep falling.",
-   "mouvement": "="
-  },
-  {
-   "rang": 4,
    "ticker": "SPGI",
    "nom": "S&P Global",
+   "hors_univers": false,
+   "pourquoi_baisse": "Fell 31% to a February low as the market cut the multiples of financial data companies (AI worries); exact trigger not found.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Ratings and index franchise; recurring revenue +8%, adjusted operating margin 53.5% in Q3 (Investing.com)"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found (only +5.4% over 3 years, GuruFocus); net debt/EBITDA also not found"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-30.9% at the low on Feb 12, 2026 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-30.9% vs S&P -2.1% and XLF -4.9% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q3 adj. EPS $4.58 vs $4.42, revenue $3.68B vs $3.64B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Raised 2026 organic growth, margin and adj. EPS guidance (Investing.com, SEC)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "Debated: strategic review of Capital IQ and AI pressure on data businesses"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 28.0 vs 5y median 35.2 (GuruFocus)"
+    }
+   ],
+   "bloque": "Not verified: 10y vs S&P and net debt/EBITDA; AI debate on data businesses",
+   "signal": {
+    "declenche": false,
+    "detail": "Price 5.3% above the zone, no higher low or breakout. Needs a pullback into 437-445 with a higher low, or a close above 479.4."
+   },
+   "niveaux": {
+    "support": [
+     437.41,
+     445.43
+    ],
+    "invalidation": 428.66,
+    "declencheur": 479.39
+   },
+   "prochains_resultats": null,
+   "pas_achat_des": null,
+   "pourquoi": "Beat and raised, P/E 21% below its 5y median; 10y record and debt still to verify, and the AI debate is real.",
+   "rang": 2,
    "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "S&P Global, S&P 500 index and ratings: Q3 beat and guidance raised, but AI fears remain a real debate; 6-touch zone 5.3% below, no rebound signal.",
    "mouvement": "="
   },
   {
-   "rang": 5,
-   "ticker": "SU.PA",
-   "nom": "Schneider Electric",
+   "ticker": "AXP",
+   "nom": "American Express",
+   "hors_univers": false,
+   "pourquoi_baisse": "Card lenders sold off on charge-off worries; Amex also has a regulatory fine, 5% job cuts and slowing fee growth.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Premium card brand and closed network; record Q3 revenue (Investing.com). Net debt/EBITDA not meaningful for a bank"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-25.3% at the low on Dec 16 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-25.3% vs S&P -8.7% and XLF -14.8% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": false,
+     "detail": "Q3 EPS $5.42 vs $4.58, but revenue $20.1B about 0.1% below consensus (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "2026 EPS guidance raised to $18.30-18.60, revenue growth ~10% reaffirmed (Investing.com)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "Regulatory fine and $336M restructuring: minor per Motley Fool, but to watch"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "17.1x trailing vs 5y average 18.7x (Motley Fool)"
+    }
+   ],
+   "bloque": "Q3 revenue in line (-0.1%), not a beat",
+   "signal": {
+    "declenche": false,
+    "detail": "Steady near the zone but the Dec 16 low (286) broke below it. Needs a higher low above 296.3, then a close above 309.2."
+   },
+   "niveaux": {
+    "support": [
+     296.28,
+     301.28
+    ],
+    "invalidation": 290.36,
+    "declencheur": 309.18
+   },
+   "prochains_resultats": null,
+   "pas_achat_des": null,
+   "pourquoi": "Cheap vs its own history with excellent credit, but revenue only matched and the zone was pierced on Dec 16.",
+   "rang": 3,
    "verdict": "très proche",
-   "resultats_14j": false,
-   "pourquoi": "Schneider, electrical equipment: record Q3 and outlook raised, but the PTC deal is debated and consensus not found; 11-touch zone 4.3% below, no higher low.",
    "mouvement": "="
   },
   {
-   "rang": 6,
-   "ticker": "ADS.DE",
-   "nom": "Adidas",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "adidas, sneakers and sportswear: Q3 sales and EPS beat, profit outlook raised; 10-year vs S&P, 5-year margins, P/E and reason for the drop not found; price in a 10-touch zone, still in a downtrend.",
-   "mouvement": "nouveau"
-  },
-  {
-   "rang": 7,
-   "ticker": "WMT",
-   "nom": "Walmart",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "Walmart, supermarkets: Q3 sales and EPS beat, guidance raised; reason for the drop, P/E and debt not found; 5-touch zone on the 200-day average 3.3% below, no rebound signal.",
-   "mouvement": "nouveau"
-  },
-  {
-   "rang": 8,
-   "ticker": "HD",
-   "nom": "Home Depot",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "Home Depot, DIY stores: weak 2.2% comparable sales, only about 2% EPS growth guided, CEO change; price holds a 12-touch zone on the 200-day average, no higher low yet.",
-   "mouvement": "-2"
-  },
-  {
-   "rang": 9,
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "Unilever, Dove: Q3 sales growth beat (5.2% vs 4.8%), volume outlook raised; profit vs consensus and 10-year vs S&P not found; very strong 18-touch zone but 6.6% below.",
-   "mouvement": "-2"
-  },
-  {
-   "rang": 10,
-   "ticker": "GRMN",
-   "nom": "Garmin",
-   "verdict": "surveiller",
-   "resultats_14j": false,
-   "pourquoi": "Garmin, GPS and sport watches: record quarter, guidance raised, $4.1bn cash; sales and EPS vs consensus and P/E not found, memory costs rising; weak 5-touch zone 6.6% below, higher low.",
-   "mouvement": "-1"
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "hors_univers": false,
+   "pourquoi_baisse": "Exact cause of the summer slide not found; shares then fell 7% on results day (Nov 5) despite a beat and raise.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Global luxury brand, every region growing in Q2 (SEC filing); net debt/EBITDA not found"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found (+41.6% over 3 years, GuruFocus)"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-21.3% at the low on Sep 18 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-21.3% vs S&P -3.2% and XLY -8.1% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q2 revenue $2.2B vs $2.12B, adj. EPS $4.64 vs $4.26 (GuruFocus, Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "FY27 revenue and margin outlook raised (SEC filing)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": true,
+     "detail": "None found"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": false,
+     "detail": "P/E 22.5 vs 5y median 18.4 (GuruFocus)"
+    }
+   ],
+   "bloque": "P/E above its 5y median",
+   "signal": {
+    "declenche": false,
+    "detail": "Higher low in place above a 10-touch zone that matches the 200-day average; needs a close above 384.2. Even then, P/E blocks."
+   },
+   "niveaux": {
+    "support": [
+     363.17,
+     373.06
+    ],
+    "invalidation": 355.9,
+    "declencheur": 384.2
+   },
+   "prochains_resultats": "2027-02-04",
+   "pas_achat_des": "2027-01-21",
+   "pourquoi": "Beat and raised, strong zone with a higher low, but valuation is above its 5y median.",
+   "rang": 4,
+   "verdict": "très proche",
+   "mouvement": "="
   }
  ],
- "passe": [],
- "tres_proche": [
-  {
-   "ticker": "RL",
-   "nom": "Ralph Lauren",
-   "prochains_resultats": "2027-02-04",
-   "zone_entree": [
-    363.17,
-    373.06
-   ]
-  },
+ "passe": [
   {
    "ticker": "RACE",
    "nom": "Ferrari",
+   "hors_univers": false,
+   "pourquoi_baisse": "Slid from $437 (Aug 21) to $382 (Oct 5) with no specific bad news found; Q3 then beat and guidance was raised.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Luxury brand, order book into 2028, Q3 operating margin 29.7% (Motley Fool); net industrial cash EUR 219M at Sep 30 (Ferrari SEC filing)"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": true,
+     "detail": "Shares +619% over the past decade (Motley Fool), far above the S&P 500"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": null,
+     "detail": "Smaller drop (-12.7% at the low), but on a bounce zone (6 touches)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q3 EPS $2.78 vs $2.32 expected, revenue $2.15B vs $1.90B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "2026 guidance raised again: revenue ~EUR 7.65B vs ~7.60B (Ferrari SEC filing)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": true,
+     "detail": "None found; guidance factors in Middle East effects"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 35.9 vs 5y average 44.7 (TGM Charts)"
+    }
+   ],
+   "bloque": null,
+   "signal": {
+    "declenche": false,
+    "detail": "Local resistance broken and price steady above the zone, but no higher low yet (Dec 17 low 385.52 dipped below the zone). Needs a higher low above 400.4, then a close above 423.1."
+   },
+   "niveaux": {
+    "support": [
+     400.41,
+     406.7
+    ],
+    "invalidation": 392.4,
+    "declencheur": 423.12
+   },
    "prochains_resultats": null,
-   "zone_entree": [
-    385.52,
-    398.41
-   ]
+   "pas_achat_des": null,
+   "pourquoi": "Top-quality brand that beat and raised, P/E below its 5y average, sitting just above a 6-touch zone; small drop and entry signal not triggered yet."
+  }
+ ],
+ "tres_proche": [
+  {
+   "ticker": "SPGI",
+   "nom": "S&P Global",
+   "hors_univers": false,
+   "pourquoi_baisse": "Fell 31% to a February low as the market cut the multiples of financial data companies (AI worries); exact trigger not found.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Ratings and index franchise; recurring revenue +8%, adjusted operating margin 53.5% in Q3 (Investing.com)"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found (only +5.4% over 3 years, GuruFocus); net debt/EBITDA also not found"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-30.9% at the low on Feb 12, 2026 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-30.9% vs S&P -2.1% and XLF -4.9% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q3 adj. EPS $4.58 vs $4.42, revenue $3.68B vs $3.64B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Raised 2026 organic growth, margin and adj. EPS guidance (Investing.com, SEC)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "Debated: strategic review of Capital IQ and AI pressure on data businesses"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 28.0 vs 5y median 35.2 (GuruFocus)"
+    }
+   ],
+   "bloque": "Not verified: 10y vs S&P and net debt/EBITDA; AI debate on data businesses",
+   "signal": {
+    "declenche": false,
+    "detail": "Price 5.3% above the zone, no higher low or breakout. Needs a pullback into 437-445 with a higher low, or a close above 479.4."
+   },
+   "niveaux": {
+    "support": [
+     437.41,
+     445.43
+    ],
+    "invalidation": 428.66,
+    "declencheur": 479.39
+   },
+   "prochains_resultats": null,
+   "pas_achat_des": null,
+   "pourquoi": "Beat and raised, P/E 21% below its 5y median; 10y record and debt still to verify, and the AI debate is real."
   },
   {
    "ticker": "AXP",
    "nom": "American Express",
+   "hors_univers": false,
+   "pourquoi_baisse": "Card lenders sold off on charge-off worries; Amex also has a regulatory fine, 5% job cuts and slowing fee growth.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Premium card brand and closed network; record Q3 revenue (Investing.com). Net debt/EBITDA not meaningful for a bank"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-25.3% at the low on Dec 16 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-25.3% vs S&P -8.7% and XLF -14.8% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": false,
+     "detail": "Q3 EPS $5.42 vs $4.58, but revenue $20.1B about 0.1% below consensus (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "2026 EPS guidance raised to $18.30-18.60, revenue growth ~10% reaffirmed (Investing.com)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "Regulatory fine and $336M restructuring: minor per Motley Fool, but to watch"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "17.1x trailing vs 5y average 18.7x (Motley Fool)"
+    }
+   ],
+   "bloque": "Q3 revenue in line (-0.1%), not a beat",
+   "signal": {
+    "declenche": false,
+    "detail": "Steady near the zone but the Dec 16 low (286) broke below it. Needs a higher low above 296.3, then a close above 309.2."
+   },
+   "niveaux": {
+    "support": [
+     296.28,
+     301.28
+    ],
+    "invalidation": 290.36,
+    "declencheur": 309.18
+   },
    "prochains_resultats": null,
-   "zone_entree": [
-    296.28,
-    301.28
-   ]
+   "pas_achat_des": null,
+   "pourquoi": "Cheap vs its own history with excellent credit, but revenue only matched and the zone was pierced on Dec 16."
   },
   {
-   "ticker": "SPGI",
-   "nom": "S&P Global",
-   "prochains_resultats": null,
-   "zone_entree": [
-    437.41,
-    445.43
-   ]
-  },
-  {
-   "ticker": "SU.PA",
-   "nom": "Schneider Electric",
-   "prochains_resultats": null,
-   "zone_entree": [
-    219.27,
-    225.62
-   ]
+   "ticker": "RL",
+   "nom": "Ralph Lauren",
+   "hors_univers": false,
+   "pourquoi_baisse": "Exact cause of the summer slide not found; shares then fell 7% on results day (Nov 5) despite a beat and raise.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Global luxury brand, every region growing in Q2 (SEC filing); net debt/EBITDA not found"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "Not found (+41.6% over 3 years, GuruFocus)"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-21.3% at the low on Sep 18 (Bastion data)"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-21.3% vs S&P -3.2% and XLY -8.1% (Bastion data)"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Q2 revenue $2.2B vs $2.12B, adj. EPS $4.64 vs $4.26 (GuruFocus, Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "FY27 revenue and margin outlook raised (SEC filing)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": true,
+     "detail": "None found"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": false,
+     "detail": "P/E 22.5 vs 5y median 18.4 (GuruFocus)"
+    }
+   ],
+   "bloque": "P/E above its 5y median",
+   "signal": {
+    "declenche": false,
+    "detail": "Higher low in place above a 10-touch zone that matches the 200-day average; needs a close above 384.2. Even then, P/E blocks."
+   },
+   "niveaux": {
+    "support": [
+     363.17,
+     373.06
+    ],
+    "invalidation": 355.9,
+    "declencheur": 384.2
+   },
+   "prochains_resultats": "2027-02-04",
+   "pas_achat_des": "2027-01-21",
+   "pourquoi": "Beat and raised, strong zone with a higher low, but valuation is above its 5y median."
   }
  ],
  "ecartes": [
   {
-   "ticker": "MCO",
-   "raison": "Q3 results missed forecasts."
+   "ticker": "INTU",
+   "nom": "Intuit",
+   "raison": "-63% collapse; not verified (search budget), support 7.5% away with only 3 touches"
   },
   {
-   "ticker": "MCD",
-   "raison": "Q3 revenue missed and US traffic is a problem."
+   "ticker": "LULU",
+   "nom": "Lululemon",
+   "raison": "No bounce zone in the data; not verified"
   },
   {
-   "ticker": "LISN.SW",
-   "raison": "Sales growth outlook cut to 0-2% from 4-6%."
+   "ticker": "ACN",
+   "nom": "Accenture",
+   "raison": "Support 22% below; not verified"
   },
   {
-   "ticker": "PEP",
-   "raison": "Sources conflict and one says the profit outlook was cut; left the Top 10."
+   "ticker": "NOW",
+   "nom": "ServiceNow",
+   "raison": "Not verified (search budget); -54% since October, no higher low yet"
   },
   {
-   "ticker": "HSY",
-   "raison": "Sales outlook narrowed; EPS doubled in a year, so margins are not stable."
+   "ticker": "8035.T",
+   "nom": "Tokyo Electron",
+   "raison": "Not verified; chip selloff, no rebound signal yet"
   },
   {
-   "ticker": "GEBN.SW",
-   "raison": "Nine-month profit slightly below expectations."
+   "ticker": "KER.PA",
+   "nom": "Kering",
+   "raison": "No bounce zone in the data; not verified"
   },
   {
-   "ticker": "BKNG",
-   "raison": "Revenue missed by 7% after an FTC-related hit, a real regulatory issue."
+   "ticker": "NKE",
+   "nom": "Nike",
+   "raison": "No bounce zone in the data; not verified"
   },
   {
-   "ticker": "CFR.SW",
-   "raison": "Profit beat but Q2 sales growth missed (14% vs 16%); weak 3-touch zone; left the Top 10."
+   "ticker": "NVDA",
+   "nom": "Nvidia",
+   "raison": "Real bad news: late 10-Q, material weakness in controls, CEO turmoil"
   },
   {
-   "ticker": "LOGN.SW",
-   "raison": "Chip supplier incident; Q3 sales guided at -5% to 0%."
+   "ticker": "EL.PA",
+   "nom": "EssilorLuxottica",
+   "raison": "Not verified (search budget); support ~10% below"
   },
   {
-   "ticker": "KNIN.SW",
-   "raison": "Cyclical logistics margins; lows keep falling."
+   "ticker": "RMS.PA",
+   "nom": "Hermès",
+   "raison": "Not verified (search budget); -49% drop still to explain"
   },
   {
-   "ticker": "9983.T",
-   "raison": "Uniqlo: much slower profit growth guided for next year; weak 4-touch zone."
+   "ticker": "ONON",
+   "nom": "On Holding",
+   "raison": "Less than 10 years listed: 10y test impossible"
   },
   {
-   "ticker": "DSY.PA",
-   "raison": "Watch only: beat and raise, higher low, but 10-year and P/E not found."
+   "ticker": "NFLX",
+   "nom": "Netflix",
+   "raison": "Real problem: engagement sagging, stock -33% in 2026"
   },
   {
-   "ticker": "6861.T",
-   "raison": "Watch only: Q2 beat, but zone is 8.9% below and guidance not found."
+   "ticker": "ADYEN.AS",
+   "nom": "Adyen",
+   "raison": "Listed since 2018: 10y test impossible"
   },
   {
-   "ticker": "MBG.DE",
-   "raison": "Cyclical carmaker, outside the stable-margin profile; not checked in detail."
+   "ticker": "ZTS",
+   "nom": "Zoetis",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "PGHN.SW",
+   "nom": "Partners Group",
+   "raison": "No bounce zone in the data; not verified"
+  },
+  {
+   "ticker": "ADBE",
+   "nom": "Adobe",
+   "raison": "No bounce zone in the data; not verified"
+  },
+  {
+   "ticker": "ISRG",
+   "nom": "Intuitive Surgical",
+   "raison": "Real, debated competition issue; not re-verified this scan"
+  },
+  {
+   "ticker": "EL",
+   "nom": "Estée Lauder",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "NOVO-B.CO",
+   "nom": "Novo Nordisk",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "MC.PA",
+   "nom": "LVMH",
+   "raison": "Not verified (search budget); in zone but no rebound signal"
+  },
+  {
+   "ticker": "AVGO",
+   "nom": "Broadcom",
+   "raison": "Support 13% below; not verified"
   },
   {
    "ticker": "BMW.DE",
-   "raison": "Cyclical carmaker, outside the stable-margin profile; not checked in detail."
+   "nom": "BMW",
+   "raison": "Not verified (search budget)"
   },
   {
-   "ticker": "P911.DE",
-   "raison": "Listed since 2022, so no 10-year record."
+   "ticker": "7974.T",
+   "nom": "Nintendo",
+   "raison": "Support 12% below; not verified"
+  },
+  {
+   "ticker": "CRM",
+   "nom": "Salesforce",
+   "raison": "Guidance raised (SEC), but beat vs consensus and 10y vs S&P not verified"
+  },
+  {
+   "ticker": "DECK",
+   "nom": "Deckers",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "PUM.DE",
+   "nom": "Puma",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "LISN.SW",
+   "nom": "Lindt",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "TSLA",
+   "nom": "Tesla",
+   "raison": "Support 11% below; not verified"
+  },
+  {
+   "ticker": "MBG.DE",
+   "nom": "Mercedes-Benz",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "BEI.DE",
+   "nom": "Beiersdorf",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "GOOGL",
+   "nom": "Alphabet",
+   "raison": "Support 36% below; not verified"
+  },
+  {
+   "ticker": "UBER",
+   "nom": "Uber",
+   "raison": "Support 51% below; listed since 2019"
+  },
+  {
+   "ticker": "ASML.AS",
+   "nom": "ASML",
+   "raison": "Support 32% below; not verified"
+  },
+  {
+   "ticker": "TSM",
+   "nom": "TSMC",
+   "raison": "Not verified (search budget); AI selloff, support 9% below"
+  },
+  {
+   "ticker": "BKNG",
+   "nom": "Booking",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "CMG",
+   "nom": "Chipotle",
+   "raison": "Support 26% below; not verified"
+  },
+  {
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "HSY",
+   "nom": "Hershey",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "RI.PA",
+   "nom": "Pernod Ricard",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "7203.T",
+   "nom": "Toyota",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "MCD",
+   "nom": "McDonald's",
+   "raison": "Q3 beat (Yahoo), but P/E and 10y vs S&P not verified"
+  },
+  {
+   "ticker": "SU.PA",
+   "nom": "Schneider Electric",
+   "raison": "Real, debated issue: $22.6bn PTC deal (premium, debt, dilution); Q3 not re-verified"
+  },
+  {
+   "ticker": "BRBY.L",
+   "nom": "Burberry",
+   "raison": "Not verified (search budget)"
   },
   {
    "ticker": "ZAL.DE",
-   "raison": "Not checked in detail; downtrend with falling lows."
+   "nom": "Zalando",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "HD",
+   "nom": "Home Depot",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "META",
+   "nom": "Meta",
+   "raison": "Support 21% below; not verified"
+  },
+  {
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "raison": "Q2 sales +3%, EPS +4%; consensus and P/E not verified"
+  },
+  {
+   "ticker": "ADS.DE",
+   "nom": "Adidas",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "MCO",
+   "nom": "Moody's",
+   "raison": "Q3 missed consensus (Investing.com)"
+  },
+  {
+   "ticker": "9983.T",
+   "nom": "Fast Retailing",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "TXN",
+   "nom": "Texas Instruments",
+   "raison": "Support 35% below; not verified"
+  },
+  {
+   "ticker": "PEP",
+   "nom": "PepsiCo",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "6861.T",
+   "nom": "Keyence",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "MSFT",
+   "nom": "Microsoft",
+   "raison": "Support 19% below; results due late January (pre-earnings case); not verified"
+  },
+  {
+   "ticker": "WMT",
+   "nom": "Walmart",
+   "raison": "Q3 beat and guidance raised, but P/E vs 5y average not verified"
+  },
+  {
+   "ticker": "GEBN.SW",
+   "nom": "Geberit",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "BN.PA",
+   "nom": "Danone",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "AMZN",
+   "nom": "Amazon",
+   "raison": "Support 10% below; not verified"
+  },
+  {
+   "ticker": "SAP.DE",
+   "nom": "SAP",
+   "raison": "Not verified (search budget)"
   },
   {
    "ticker": "PYPL",
-   "raison": "Not checked in detail; lows keep falling."
+   "nom": "PayPal",
+   "raison": "Not verified (search budget)"
   },
   {
-   "ticker": "ROG.SW",
-   "raison": "Price data unavailable."
+   "ticker": "CFR.SW",
+   "nom": "Richemont",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "MNST",
+   "nom": "Monster Beverage",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "P911.DE",
+   "nom": "Porsche",
+   "raison": "Listed since 2022: 10y test impossible"
+  },
+  {
+   "ticker": "DSY.PA",
+   "nom": "Dassault Systèmes",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "CROX",
+   "nom": "Crocs",
+   "raison": "Support 18% below; not verified"
+  },
+  {
+   "ticker": "GRMN",
+   "nom": "Garmin",
+   "raison": "P/E above its 5y average (~31 vs ~24, FinanceCharts)"
+  },
+  {
+   "ticker": "ABNB",
+   "nom": "Airbnb",
+   "raison": "Listed since 2020: 10y test impossible"
+  },
+  {
+   "ticker": "KNIN.SW",
+   "nom": "Kuehne+Nagel",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "JNJ",
+   "nom": "Johnson & Johnson",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "LLY",
+   "nom": "Eli Lilly",
+   "raison": "Support 15% below; not verified"
+  },
+  {
+   "ticker": "6758.T",
+   "nom": "Sony",
+   "raison": "Guidance raised (Nov), but consensus beat and P/E not verified"
+  },
+  {
+   "ticker": "4911.T",
+   "nom": "Shiseido",
+   "raison": "Support 26% below; not verified"
+  },
+  {
+   "ticker": "SPOT",
+   "nom": "Spotify",
+   "raison": "Listed since 2018: 10y test impossible"
+  },
+  {
+   "ticker": "HEIA.AS",
+   "nom": "Heineken",
+   "raison": "Drop only -8.7%; not verified"
+  },
+  {
+   "ticker": "NESN.SW",
+   "nom": "Nestlé",
+   "raison": "Drop only -5.6%; not verified"
+  },
+  {
+   "ticker": "AAPL",
+   "nom": "Apple",
+   "raison": "Fell less than S&P and sector"
+  },
+  {
+   "ticker": "7309.T",
+   "nom": "Shimano",
+   "raison": "Fell less than S&P and sector"
+  },
+  {
+   "ticker": "CL",
+   "nom": "Colgate-Palmolive",
+   "raison": "Drop only -8.7%; not verified"
+  },
+  {
+   "ticker": "MDLZ",
+   "nom": "Mondelez",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "DGE.L",
+   "nom": "Diageo",
+   "raison": "Drop only -8.3%; not verified"
+  },
+  {
+   "ticker": "ITX.MC",
+   "nom": "Inditex",
+   "raison": "Fell less than S&P and sector"
+  },
+  {
+   "ticker": "UHR.SW",
+   "nom": "Swatch",
+   "raison": "Drop only -6.2%; not verified"
+  },
+  {
+   "ticker": "SBUX",
+   "nom": "Starbucks",
+   "raison": "Not verified (search budget)"
+  },
+  {
+   "ticker": "SIKA.SW",
+   "nom": "Sika",
+   "raison": "Drop only -5.6%; not verified"
+  },
+  {
+   "ticker": "REL.L",
+   "nom": "RELX",
+   "raison": "Drop only -3.1%; not verified"
   }
  ]
 }
