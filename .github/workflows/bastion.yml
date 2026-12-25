@@ -44,7 +44,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BASTION_MODEL: ${{ vars.BASTION_MODEL || 'claude-opus-5-5' }}
           BASTION_EFFORT: ${{ vars.BASTION_EFFORT || 'high' }}
-          BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '30' }}
+          BASTION_MAX_SEARCH: ${{ vars.BASTION_MAX_SEARCH || '100' }}
           BASTION_CANDIDATS: ${{ vars.BASTION_CANDIDATS || '25' }}
           NOTIFY_MIN_SCORE: ${{ vars.NOTIFY_MIN_SCORE || '60' }}
         run: python run.py "$MODE"

@@ -11,7 +11,7 @@ EFFORT = os.environ.get("BASTION_EFFORT", "high")
 ROOT = Path(__file__).resolve().parent.parent
 SYSTEM = (ROOT / "prompts" / "strategie.md").read_text("utf-8") + "\n\n" + (ROOT / "prompts" / "machine.md").read_text("utf-8")
 TOOLS = [
-    {"type": "web_search_20260318", "name": "web_search", "max_uses": int(os.environ.get("BASTION_MAX_SEARCH", "40"))},
+    {"type": "web_search_20260318", "name": "web_search", "max_uses": int(os.environ.get("BASTION_MAX_SEARCH", "100"))},
     {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 20},
 ]
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
