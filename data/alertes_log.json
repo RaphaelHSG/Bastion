@@ -15,13 +15,6 @@
  },
  {
   "date": "2026-12-25",
-  "ticker": "BN.PA",
-  "nom": "Danone (Evian, Activia)",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 78 · zone 66.64-68.72"
- },
- {
-  "date": "2026-12-25",
   "ticker": "RL",
   "nom": "Ralph Lauren",
   "type": "approche",
