@@ -16,7 +16,17 @@ Raphael venait de l'écrire dans un chat**. Bastion ne fait que te donner des do
   (zone de prix où le cours a rebondi plusieurs fois : fourchette, touches, rôle), la distance au support, la
   résistance au-dessus, le signal de rebond (creux plus haut, cassure de résistance locale). Ils sont triés : d'abord
   ceux qui ont baissé plus que le S&P et leur secteur, puis par ampleur de baisse. Ce tri n'est pas un classement.
-- `ecartes_technique` : les titres de l'univers qui n'ont pas assez baissé.
+  Suivent les titres **posés sur une vraie zone de rebond** (support à 3 touches ou plus, cours à moins de ~5 %)
+  même si leur baisse est plus faible.
+- `ecartes_technique` : les titres de l'univers qui n'ont ni assez baissé ni de support proche.
+
+### La zone de rebond d'abord (précision de Raphael, 25.12)
+Ce qu'il cherche avant tout, c'est un cours **autour d'une zone de rebond** (un support sous le cours où il a déjà
+rebondi plusieurs fois), pour entrer à l'achat à moyen terme. La baisse d'environ 15 % reste le repère, mais un titre
+posé sur un vrai support avec une baisse plus faible peut être retenu : dans ce cas, le critère « Drop ≥15% » vaut
+`ok: null` avec le détail « smaller drop, but on a bounce zone (x touches) ». Tous les autres critères de sélection
+et du déclencheur restent obligatoires. Ne mets jamais un titre en avant pour sa seule zone : il doit d'abord être de
+qualité et sans vraie mauvaise nouvelle.
 
 ### Comment tu travailles (dans l'ordre du prompt)
 1. **Balayage.** Pars des candidats. Fais aussi quelques recherches larges (« biggest decliners », « stocks down

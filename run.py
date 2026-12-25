@@ -80,7 +80,13 @@ def cmd_top():
         return (sp is None or b < sp) and (sec is None or b < sec)
     dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE and not d["ticker"].endswith(".MI")],
                   key=lambda d: (not pire_que_marche(d), d["baisse_au_creux_pct"]))
-    candidats = dips + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips]
+    # demande du 25.12 : la zone de rebond passe en premier ; un titre posé sur un vrai support (≥ 3 touches, à moins
+    # de ~5 %) est candidat même si sa baisse est plus faible
+    def sur_support(d):
+        z = d.get("zone_sous_cours") or {}
+        return d.get("statut") in ("In Zone", "Near Zone") and (z.get("touches") or 0) >= 3 and not d["ticker"].endswith(".MI")
+    zones = sorted([d for d in dossiers.values() if d not in dips and sur_support(d)], key=lambda d: d.get("distance_zone_sous_cours_pct") or 99)
+    candidats = dips + zones + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips and d not in zones]
     pris = {d["ticker"] for d in candidats}
     ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"]}
                for t, d in dossiers.items() if t not in pris]
