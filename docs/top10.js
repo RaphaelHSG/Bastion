@@ -62,10 +62,20 @@ function rowHTML(x, r) {
 }
 
 function listHTML(list) {
-  return `<div class="wl"><table>
-    <thead><tr><th>Top 10 Quality Dips</th><th class="hide-s"></th><th class="hide-s">3M</th><th class="n">Last</th><th class="n hide-s">Net Chg</th>
-      <th class="n hide-m hide-l">Date</th><th class="n hide-m">High</th><th class="n hide-m">Low</th><th class="hide-s hide-l"></th><th class="n">%Chg</th><th class="n">→ 52w High</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>
-    <tbody>${list.map(y => rowHTML(y, BYT[y.ticker])).join("")}</tbody></table></div>`;
+  const head = `<thead><tr><th>Quality Dips</th><th class="hide-s"></th><th class="hide-s">3M</th><th class="n">Last</th><th class="n hide-s">Net Chg</th>
+      <th class="n hide-m hide-l">Date</th><th class="n hide-m">High</th><th class="n hide-m">Low</th><th class="hide-s hide-l"></th><th class="n">%Chg</th><th class="n">→ 52w High</th><th class="hide-s">Verdict</th><th class="n hide-s hide-l">Zone</th></tr></thead>`;
+  const grp = (n, title, rows, empty) => `<tr class="grp"><td colspan="13"><span>${n})</span> ${title}</td></tr>` +
+    (rows.length ? rows.map(y => rowHTML(y, BYT[y.ticker])).join("") : `<tr class="none"><td colspan="13">${empty}</td></tr>`);
+  const pass = list.filter(x => (x.verdict || "").startsWith("passe")), close = list.filter(x => (x.verdict || "").startsWith("très"));
+  const tech = list.filter(x => !x.verdict);
+  const body = tech.length ? tech.map(y => rowHTML(y, BYT[y.ticker])).join("")
+    : grp(1, "Pass", pass, "No stock passes every criterion today.") + grp(2, "Close", close, "None.");
+  const rej = (TOP?.listes?.ecartes || []);
+  return `<div class="wl"><table>${head}<tbody>${body}</tbody></table></div>
+    ${rej.length ? `<details class="rej"><summary><span class="amb">3)</span> Rejected · ${rej.length}</summary>
+      ${rej.map(e => `<div><b>${esc(e.nom || e.ticker)}</b> <span class="tk">${esc(e.ticker || "")}</span> ${esc(e.raison || "")}</div>`).join("")}</details>` : ""}
+    ${(TOP?.listes?.sources || []).length ? `<details class="rej"><summary><span class="amb">4)</span> Sources · ${TOP.listes.sources.length}</summary>
+      ${TOP.listes.sources.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titre || x.url)}</a></div>`).join("")}</details>` : ""}`;
 }
 
 function detailHTML(x, r) {
@@ -73,7 +83,7 @@ function detailHTML(x, r) {
   const kv = (k, val, c = "") => `<div class="kv"><span>${k}</span><i></i><b class="${c}">${val}</b></div>`;
   const tkb = String(x.ticker).replace(/\.[A-Z]+$/, ""), mk = (String(x.ticker).match(/\.([A-Z]+)$/) || [, "US"])[1];
   return `<section class="sec">
-    <div class="secbar"><a class="back" href="#">‹ Top 10</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
+    <div class="secbar"><a class="back" href="#">‹ List</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
       <span class="secnm">${esc(x.nom || r?.nom || x.ticker)}</span>
       ${vd(x)}${x.resultats_14j ? ` <span class="v rs">earnings</span>` : ""}</div>
     <div class="quote"><span class="last">${fx(r?.cours)}</span><span class="ch ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(r?.variation_1j, 2) + "  " + (v > 0 ? "+" : "") + fx(v, 2) + "%"}</span>
@@ -91,7 +101,15 @@ function detailHTML(x, r) {
       ${kv("Day high / low", `${fx(r?.haut_1j)} / ${fx(r?.bas_1j)}`)}
       ${kv("Next earnings", esc(r?.prochains_resultats || "–"))}
     </div>
-    ${x.pourquoi ? `<div class="why"><span class="amb">Analysis</span> ${esc(x.pourquoi)}</div>` : ""}
+    ${x.pourquoi_baisse ? `<div class="why"><span class="amb">Why it dropped</span> ${esc(x.pourquoi_baisse)}</div>` : ""}
+    ${(x.criteres || []).length ? `<div class="crit"><div class="ct amb">Criteria</div>${x.criteres.map(c =>
+      `<div class="cr"><i class="${c.ok === true ? "up" : c.ok === false ? "dn" : "amb"}">${c.ok === true ? "✓" : c.ok === false ? "✗" : "?"}</i><b>${esc(c.critere)}</b><span>${esc(c.detail || (c.ok == null ? "not found" : ""))}</span></div>`).join("")}</div>` : ""}
+    ${x.bloque ? `<div class="why"><span class="amb">Blocking</span> ${esc(x.bloque)}</div>` : ""}
+    ${x.signal ? `<div class="why"><span class="amb">Entry signal</span> <b class="${x.signal.declenche ? "up" : "dn"}">${x.signal.declenche ? "Triggered" : "Not yet"}</b> · ${esc(x.signal.detail || "")}</div>` : ""}
+    ${x.niveaux && (x.niveaux.declencheur != null || x.niveaux.support) ? `<div class="why"><span class="amb">Key levels</span>
+      ${x.niveaux.support ? `support ${fx(x.niveaux.support[0])}–${fx(x.niveaux.support[1])}` : ""}${x.niveaux.declencheur != null ? ` · trigger ${fx(x.niveaux.declencheur)}` : ""}${x.niveaux.invalidation != null ? ` · invalidation ${fx(x.niveaux.invalidation)}` : ""}</div>` : ""}
+    ${x.prochains_resultats ? `<div class="why"><span class="amb">Earnings</span> ${esc(x.prochains_resultats)}${x.pas_achat_des ? ` · <b class="dn">no buying from ${esc(x.pas_achat_des)}</b>` : ""}</div>` : ""}
+    ${x.pourquoi && !x.criteres ? `<div class="why"><span class="amb">Analysis</span> ${esc(x.pourquoi)}</div>` : ""}
   </section>`;
 }
 
@@ -186,7 +204,7 @@ async function drawChart(el, row) {
   show(innerWidth < 600 ? "6M" : "1Y");
 }
 
-let LIST = [], BYT = {};
+let LIST = [], BYT = {}, TOP = null;
 function render() {
   const h = decodeURIComponent(location.hash.slice(1));
   const m = h.match(/^t\/(.+)$/), el = document.getElementById("list");
@@ -203,15 +221,16 @@ addEventListener("hashchange", render);
   const [scan, top] = await Promise.all([get("data/scan.json"), get("data/top.json")]);
   if (!scan) { document.getElementById("list").innerHTML = '<div class="empty">No data yet.</div>'; return; }
   BYT = Object.fromEntries(scan.lignes.map(r => [r.ticker, r]));
-  const ia = top?.listes?.top10 || [];
-  // seuls les titres encore dans l'univers (marques grand public) restent affichés
-  const iaOk = ia.filter(x => BYT[x.ticker]).map((x, i) => ({...x, rang: i + 1}));
-  LIST = iaOk.length ? iaOk : technique(scan);
+  TOP = top;
+  const L = top?.listes || {};
+  // la liste de Claude = « passe » puis « très proche » (jamais de remplissage) ; les anciens « surveiller » ne s'affichent plus
+  const ia = (L.top10 || []).filter(x => /^(passe|très)/.test(x.verdict || "")).map((x, i) => ({...x, rang: i + 1}));
+  LIST = top ? ia : technique(scan);
   const when = new Date(scan.genere_le).toLocaleString("en-GB", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
   document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} markets · ${scan.nb_dips} dips</span>`;
-  document.getElementById("note").innerHTML = ia.length
-    ? `Claude's ranking of ${esc(top.date)}, based on critical support zones and a web check of the fundamentals.`
-    : `<b>Provisional technical ranking</b>: Claude's Top 10 is not available yet. Meanwhile, these are the 10 best scores among drops of 15% or more near their support.`;
+  document.getElementById("note").innerHTML = top
+    ? `<b>Scan of ${esc(top.date)}</b> · ${esc(L.synthese || "Claude applies your Quality Dip strategy: fundamentals checked on the web, entry from the support zones.")}`
+    : `<b>Provisional technical ranking</b>: Claude's scan is not available yet.`;
   tape(scan);
   render();
 })();

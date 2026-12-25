@@ -47,6 +47,23 @@ def suivis():
     return [dict(x, liste=k) for k in ("passe", "tres_proche") for x in w.get(k, [])]
 
 
+def compact(d, pire):
+    """Dossier réduit à ce qui sert à la stratégie (le dossier complet coûtait ~9 000 caractères par titre)."""
+    z, r = d.get("zone_sous_cours") or {}, d.get("zone_resistance_au_dessus") or {}
+    zone = {k: z.get(k) for k in ("bas", "haut", "touches", "touches_hebdo", "role", "mm200", "invalidation")} if z else None
+    return {"ticker": d["ticker"], "nom": d["nom"], "bourse": d.get("bourse"), "devise": d.get("devise"),
+            "cours": d["cours"], "date_cours": d.get("date_cours"), "plus_haut_52s": d.get("plus_haut_52s"),
+            "date_plus_haut": d.get("date_plus_haut"), "creux": d.get("creux_depuis"), "date_creux": d.get("date_creux"),
+            "baisse_au_creux_pct": d["baisse_au_creux_pct"], "baisse_actuelle_pct": d.get("baisse_actuelle_pct"),
+            "sp500_meme_periode_pct": d.get("sp500_meme_periode_pct"), "secteur_etf": d.get("secteur_etf"),
+            "secteur_meme_periode_pct": d.get("secteur_meme_periode_pct"), "baisse_plus_forte_que_sp_et_secteur": pire,
+            "mm200": d.get("mm200"), "cours_vs_mm200_pct": d.get("cours_vs_mm200_pct"),
+            "support_sous_le_cours": zone, "distance_support_pct": d.get("distance_zone_sous_cours_pct"),
+            "resistance_au_dessus": [r.get("bas"), r.get("haut")] if r else None,
+            "signal_rebond": d.get("signal"), "statut_zone": d.get("statut"),
+            "prochains_resultats_yahoo": d.get("prochains_resultats")}
+
+
 def cmd_top():
     """Scan complet (comme suivi), puis Claude classe le Top 10 du jour et écrit le rapport."""
     from qdip import analyste
@@ -55,22 +72,29 @@ def cmd_top():
     prec = load(DATA / "watchlist.json", {})
     positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
     garder = {x["ticker"] for x in suivis()} | {p["ticker"] for p in positions} | {x["ticker"] for x in prec.get("top10", [])}
-    n = int(os.environ.get("BASTION_CANDIDATS", "25"))
+    # Comme le prompt : on part des fondamentaux, pas du graphique. Tous les titres de l'univers qui ont vraiment
+    # baissé sont candidats (aucun tri par score technique, qui écartait par ex. Microsoft) ; les zones ne servent
+    # qu'au signal d'entrée. D'abord ceux qui ont baissé plus que le S&P et leur secteur, puis par ampleur de baisse.
     def pire_que_marche(d):
-        # déclencheur : baisse plus forte que le secteur ET que le S&P sur la même période
         b, sp, sec = d["baisse_au_creux_pct"], d.get("sp500_meme_periode_pct"), d.get("secteur_meme_periode_pct")
         return (sp is None or b < sp) and (sec is None or b < sec)
     dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE and not d["ticker"].endswith(".MI")],
-                  key=lambda d: (not pire_que_marche(d), -d["score"]))
-    candidats = dips[:n] + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips[:n]]
+                  key=lambda d: (not pire_que_marche(d), d["baisse_au_creux_pct"]))
+    candidats = dips + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips]
     pris = {d["ticker"] for d in candidats}
-    ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"], "score": d["score"]}
+    ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"]}
                for t, d in dossiers.items() if t not in pris]
     scan = load(DOCS / "scan.json", {})
-    payload = {"date": today, "precedents": {k: prec.get(k, []) for k in ("top10", "passe", "tres_proche")},
-               "positions": positions, "candidats": candidats, "ecartes_technique": ecartes,
-               "cours_indisponibles": scan.get("indisponibles", [])}
+    payload = {"date": today, "precedents": {k: [x.get("ticker") for x in prec.get(k, [])] for k in ("passe", "tres_proche")},
+               "positions": positions, "candidats": [compact(d, pire_que_marche(d)) for d in candidats],
+               "ecartes_technique": ecartes, "cours_indisponibles": scan.get("indisponibles", [])}
     rapport, listes, usage = analyste.top(payload)
+    # liste affichée dans l'app = « passe » puis « très proche », sans remplissage (comme le prompt)
+    avant = set(payload["precedents"]["passe"]) | set(payload["precedents"]["tres_proche"])
+    if listes:
+        listes["top10"] = [dict(x, rang=i + 1, verdict=v, mouvement="=" if x.get("ticker") in avant else "nouveau")
+                           for i, (v, x) in enumerate([("passe", x) for x in listes.get("passe", [])] +
+                                                      [("très proche", x) for x in listes.get("tres_proche", [])])]
     rec = {"date": today, "genere_le": now(), "rapport": rapport, "listes": listes, "usage": usage,
            "nb_univers": len(dossiers), "nb_candidats": len(candidats), "cours_indisponibles": scan.get("indisponibles", [])}
     save(DATA / "rapports" / f"{today}.json", dict(rec, dossiers=candidats))
@@ -85,11 +109,12 @@ def cmd_top():
         save(DOCS / "scan.json", scan)
     publier_rapports()
     topic = os.environ.get("NTFY_TOPIC")
-    if topic and listes.get("top10"):
-        body = "\n".join(f"{x.get('rang', i + 1)}. {x.get('nom') or x['ticker']} {x.get('mouvement') or ''}".rstrip()
-                         for i, x in enumerate(listes["top10"][:10]))
+    if topic and listes:
+        body = "\n".join([f"Passe : {x.get('nom') or x['ticker']}" for x in listes.get("passe", [])] +
+                          [f"Très proche : {x.get('nom') or x['ticker']}" for x in listes.get("tres_proche", [])]) \
+            or "Aucun Quality Dip ne passe aujourd'hui."
         try:
-            ntfy(topic, "Bastion · Top 10 du jour", body, APP_URL, tags="trophy")
+            ntfy(topic, "Bastion · top du jour", body, APP_URL, tags="trophy")
         except Exception as e:
             print("notification top", e)
 

@@ -67,6 +67,17 @@ main{max-width:none;margin:0}
 .v.ok{color:#04110a;background:var(--up);border-color:var(--up)}.v.pr{color:var(--up);border-color:var(--up)}.v.rs{color:var(--amb);border-color:var(--amb)}
 .wl .ds{display:block;color:var(--tx2);font:11.5px var(--m);margin-top:4px;overflow:hidden;text-overflow:ellipsis}
 .wl .mv{color:#C9CDD2;font:11px var(--m)}
+/* sections et écartés */
+.wl tr.grp td{background:#0d0f11;color:#C9CDD2;font:500 13px var(--f);height:34px;letter-spacing:.02em}.wl tr.grp span{color:var(--amb);font-family:var(--m)}
+.wl tr.grp{cursor:default}.wl tr.none td{color:var(--tx2);font:13px var(--m);height:44px;cursor:default}
+.rej{margin:10px 20px;border:1px solid var(--bd);border-radius:2px;font:13px/1.5 var(--m);color:var(--tx2)}
+.rej summary{padding:10px 14px;background:var(--bar);color:var(--tx);cursor:pointer;font-family:var(--f);list-style:none}
+.rej div{padding:7px 14px;border-top:1px solid #15171a}.rej b{color:var(--amb);font-weight:500;font-family:var(--f)}.rej .tk{opacity:.7;margin-right:6px}
+.rej a{color:var(--tx)}
+.crit{padding:6px 20px}.crit .ct{font:12px var(--m);text-transform:uppercase;margin-bottom:4px}
+.cr{display:grid;grid-template-columns:22px minmax(150px,230px) 1fr;gap:10px;padding:7px 0;border-top:1px solid #15171a;font-size:13.5px;align-items:baseline}
+.cr i{font-style:normal;font-weight:700;text-align:center}.cr b{font-weight:500}.cr span{color:var(--tx2)}
+@media (max-width:520px){.cr{grid-template-columns:20px 1fr}.cr span{grid-column:2}.crit{padding:6px 12px}.rej{margin:10px 6px}}
 /* fiche titre */
 .sec{padding:0 0 20px}
 .secbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 20px;background:var(--bar);font:14px var(--m)}
@@ -103,14 +114,14 @@ body.is-detail footer{display:none}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png?v=4" alt=""><div><h1>BASTION</h1><div class="sub">Top 10 Quality Dips · critical support zones</div></div><div class="right" id="when"></div></header>
-<nav class="fn"><a class="on" href="#"><b>1)</b>Top 10</a><span class="cmd">TOP10 &lt;GO&gt;</span></nav>
+<header><img src="icon-192.png?v=4" alt=""><div><h1>BASTION</h1><div class="sub">Quality Dip scan · critical support zones</div></div><div class="right" id="when"></div></header>
+<nav class="fn"><a class="on" href="#"><b>1)</b>Quality Dips</a><span class="cmd">QDIP &lt;GO&gt;</span></nav>
 <div class="tape" id="tape"></div>
 <div class="note" id="note"></div>
 <main id="list"><div class="empty">Loading…</div></main>
 <footer>Yahoo Finance prices, delayed closes, not real time. Tap a stock to open its chart: buy support in green (the zone where the price bounced several times), invalidation as a red dashed line. Drag or scroll on the price scale to zoom prices, double-tap it to reset.
   Research only, Bastion buys nothing, this is not financial advice. · Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script src="top10.js?v=18"></script>
+<script src="top10.js?v=19"></script>
 </body>
 </html>
