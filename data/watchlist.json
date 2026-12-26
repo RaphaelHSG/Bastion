@@ -1,21 +1,21 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "top10": [
   {
    "ticker": "RACE",
    "nom": "Ferrari",
    "hors_univers": false,
-   "pourquoi_baisse": "Slid 12.7% from its August high into early October on worries about delivery volumes in a weak luxury market; no company-specific bad news found.",
+   "pourquoi_baisse": "The valuation multiple shrank without any weak results; the F1 team boss quit on Dec 14 and Barclays sees no quick rebound.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Net industrial cash €219M at Sep 30, 2026; EBITDA margin 38.8% in 2025, ≥39.2% guided for 2026 (Ferrari Q3 release)"
+     "detail": "Q3 EBITDA margin 39.7%; net industrial debt only EUR131M at end of June (SEC 6-K, Investing.com)"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "+774% total return over 10 years, far ahead of the S&P 500 (FinanceCharts)"
+     "detail": "+673% since 2015 IPO vs +306% for S&P (Motley Fool, Dec 2025)"
     },
     {
      "critere": "Drop ≥15%",
@@ -25,33 +25,33 @@
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (data file)"
+     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (Bastion data)"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "EPS $2.78 vs $2.32 expected; revenue $2.15B vs $1.90B (Investing.com)"
+     "detail": "Q3 EPS $2.78 vs $2.32 expected; revenue $2.15B vs $1.90B (Investing.com)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "2026 guidance raised: revenue ~€7.65B, adj. EBITDA ≥€3.00B (Ferrari Q3 release)"
+     "detail": "2026 guidance raised for the third time (CNBC)"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Only volume worries; no regulatory, product or management issue found"
+     "detail": "F1 team boss exit is a sports matter, not the car business"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "P/E 35.9 vs 5y average 44.7 (TGM Charts)"
+     "detail": "TTM P/E 38.1 vs 5y average 45.8 (FinanceCharts)"
     }
    ],
    "bloque": null,
    "signal": {
     "declenche": true,
-    "detail": "Triggered per data (stabilised + local resistance break), but weak: no higher low yet. A close above 423.1 would confirm."
+    "detail": "Steady in the zone and broke a local resistance; no higher low yet (dipped to 385.52 on Dec 17). A close above 423.1 would confirm it."
    },
    "niveaux": {
     "support": [
@@ -63,7 +63,7 @@
    },
    "prochains_resultats": null,
    "pas_achat_des": null,
-   "pourquoi": "Beat and raise, cash-rich balance sheet, P/E well below its 5y average, sitting just above a 6-touch zone.",
+   "pourquoi": "Beat and raised guidance, P/E below its 5y average, sitting just above a 6-touch support.",
    "rang": 1,
    "verdict": "passe",
    "mouvement": "="
@@ -72,53 +72,53 @@
    "ticker": "RL",
    "nom": "Ralph Lauren",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 21% to a September low, then dipped again after Q2 despite a beat, on worries about growth in Europe.",
+   "pourquoi_baisse": "Worries about consumers; Q3 revenue guidance came in softer and European shoppers are pulling back.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Cash $1.8B vs debt $1.2B (Ralph Lauren Q2 release)"
+     "detail": "More cash ($2.3B) than debt ($1.2B) (SEC 8-K)"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "+353% over 10y, ~15.9%/yr vs ~13.4%/yr for the S&P (FinanceCharts, PortfoliosLab)"
+     "detail": "15.3%/yr vs 13.4%/yr (PortfoliosLab)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-21.3% at the low (data file)"
+     "detail": "-21.3% at the low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-21.3% vs S&P -3.2% and XLY -8.1% (data file)"
+     "detail": "-21.3% vs S&P -3.2%, XLY -8.1%"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "Revenue $2.2B vs $2.12-2.13B; EPS above estimates (GuruFocus, Investing.com)"
+     "detail": "Q2 revenue $2.2B vs $2.12B; EPS beat (GuruFocus)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "Raised: 6-7% constant-currency revenue growth vs 5-6% (FashionUnited)"
+     "detail": "Full-year FY27 outlook raised; Q3 revenue guidance softer (Benzinga)"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Only Europe growth worries"
+     "detail": "Only a softer Europe"
     },
     {
      "critere": "P/E below 5y average",
      "ok": false,
-     "detail": "Trailing P/E 22.5 vs 5y median 18.4 (GuruFocus)"
+     "detail": "P/E 22 vs 5y average 19.5 (tgmcharts)"
     }
    ],
    "bloque": "P/E above its 5-year average",
    "signal": {
     "declenche": false,
-    "detail": "Higher low at 370.8 just above the zone, but P/E blocks entry."
+    "detail": "Higher low made; needs a close above 384.2"
    },
    "niveaux": {
     "support": [
@@ -126,11 +126,11 @@
      373.06
     ],
     "invalidation": 355.9,
-    "declencheur": null
+    "declencheur": 384.2
    },
    "prochains_resultats": "2027-02-04",
    "pas_achat_des": "2027-01-21",
-   "pourquoi": "Beat and raise, net cash, strong 10-touch zone with the 200-day average, but the stock is still too expensive.",
+   "pourquoi": "Strong results on a 10-touch support, but the stock is not cheap versus its own history.",
    "rang": 2,
    "verdict": "très proche",
    "mouvement": "="
@@ -139,7 +139,7 @@
    "ticker": "AXP",
    "nom": "American Express",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 25% with financial stocks on fears of rising credit-card losses.",
+   "pourquoi_baisse": "Investors fear more card defaults; Q3 revenue was a hair below forecasts.",
    "criteres": [
     {
      "critere": "Quality",
@@ -149,43 +149,43 @@
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "~+391% over 10y, ~16.9%/yr (FinanceCharts)"
+     "detail": "17.4%/yr vs 14.8%/yr (Motley Fool)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-25.3% at the low (data file)"
+     "detail": "-25.3% at the low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-25.3% vs S&P -8.7% and XLF -14.8% (data file)"
+     "detail": "-25.3% vs S&P -8.7%, XLF -14.8%"
     },
     {
      "critere": "Last quarter beat",
      "ok": false,
-     "detail": "EPS beat by 4.7% but revenue 0.34% below the $20.13B consensus (Zacks via Yahoo)"
+     "detail": "EPS beat, but revenue $20.06-20.1B vs $20.12B (Investing.com)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "Adjusted EPS guidance raised to $17.60-17.90 (AmEx Q3 slides)"
+     "detail": "10% revenue growth confirmed, EPS guidance raised"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Sector-wide credit worry, nothing company-specific"
+     "detail": "Default worries hit the whole sector"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "18.4 vs 18.8 5y average on Oct 2; stock lower since (Public.com)"
+     "detail": "About 15x expected 2026 EPS vs 5y average about 18-19 (Fool, FinanceCharts)"
     }
    ],
    "bloque": "Q3 revenue slightly below consensus",
    "signal": {
     "declenche": false,
-    "detail": "Stabilised in the zone but no higher low; closed below the invalidation level on Dec 15. Needs a higher low above 296, then a close above 312.4."
+    "detail": "Needs a higher low above 286 and a close above 309.2"
    },
    "niveaux": {
     "support": [
@@ -193,66 +193,200 @@
      301.28
     ],
     "invalidation": 290.36,
-    "declencheur": 312.43
+    "declencheur": 309.18
    },
    "prochains_resultats": "2027-01-29",
    "pas_achat_des": "2027-01-15",
-   "pourquoi": "Strong brand on a 9-touch zone, but revenue missed slightly and the zone has been dented.",
+   "pourquoi": "Cheap and near a 9-touch support, but revenue missed by a hair.",
    "rang": 3,
    "verdict": "très proche",
    "mouvement": "="
   },
   {
-   "ticker": "SPGI",
-   "nom": "S&P Global",
+   "ticker": "MSFT",
+   "nom": "Microsoft",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 31% early in 2026 on a weak outlook and fears that AI hurts Capital IQ (under 6% of revenue); a strategic review of Capital IQ is under way.",
+   "pourquoi_baisse": "AI stocks sold off after worries about OpenAI's revenue; nothing wrong in Microsoft's own results.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Ratings and index franchise; net debt/EBITDA not found"
+     "detail": "Dominant software and cloud franchise"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "~21%/yr over 10y (FinanceCharts)"
+     "detail": "+805% vs +252% (24/7 Wall St)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-30.9% at the February low (data file)"
+     "detail": "-25.0% at the low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-30.9% vs S&P -2.1% and XLF -4.9% (data file)"
+     "detail": "-25% vs S&P -10.3%, XLK -15.6%"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "EPS $4.58 vs $4.42; revenue 1.1% above (Investing.com, Zacks)"
+     "detail": "Revenue $92.3B (+19%) and EPS beat (CNBC)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "EPS guidance raised to $17.70-17.95 (Investing.com)"
+     "detail": "Azure growth guided 49-50% vs 45.1% expected (CNBC)"
     },
     {
      "critere": "No real bad news",
-     "ok": false,
-     "detail": "Real, debated AI threat to Capital IQ plus a strategic review (Yahoo Finance)"
+     "ok": null,
+     "detail": "Exposure to OpenAI is a real, debated issue"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "27.4 vs ~35 5y average (FinanceCharts)"
+     "detail": "P/E 24 vs 5y average 31 (FullRatio)"
     }
    ],
-   "bloque": "Debated AI risk on Capital IQ; price still 5% above the zone",
+   "bloque": "No support zone nearby (19% below); OpenAI worries still open",
    "signal": {
     "declenche": false,
-    "detail": "Wait for a pullback into 437-445 and a higher low, or a close above 487.5."
+    "detail": "Price must reach the 369-378 zone and hold there"
+   },
+   "niveaux": {
+    "support": [
+     369.03,
+     378.17
+    ],
+    "invalidation": 361.65,
+    "declencheur": null
+   },
+   "prochains_resultats": "2027-01-27",
+   "pas_achat_des": "2027-01-13",
+   "pourquoi": "Strong numbers and cheap versus history, but far from a support zone.",
+   "rang": 4,
+   "verdict": "très proche",
+   "mouvement": "nouveau"
+  },
+  {
+   "ticker": "ISRG",
+   "nom": "Intuitive Surgical",
+   "hors_univers": false,
+   "pourquoi_baisse": "A rival robot was cleared, instrument prices will be cut 3-5% in 2027, and US procedure growth slowed.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "84% recurring revenue (Expanse Stocks); debt not checked"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "not verified"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-45.6% at the low"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-45.6% vs S&P -8.3%, XLV -10.2%"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "EPS $3.00 vs $2.65; revenue $3.05B vs $2.91B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Procedure growth narrowed to 14-15%, midpoint unchanged (SEC 8-K)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": false,
+     "detail": "New competitor and a 2027 price cut"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 48 vs 5y average 68.6 (tgmcharts)"
+    }
+   ],
+   "bloque": "Real competition and price-cut news",
+   "signal": {
+    "declenche": false,
+    "detail": "Price is 9% above its zone; needs to reach 389-399 and hold"
+   },
+   "niveaux": {
+    "support": [
+     389.11,
+     398.99
+    ],
+    "invalidation": 381.33,
+    "declencheur": null
+   },
+   "prochains_resultats": "2027-01-21",
+   "pas_achat_des": "2027-01-07",
+   "pourquoi": "Excellent numbers, but the competition is real.",
+   "rang": 5,
+   "verdict": "très proche",
+   "mouvement": "nouveau"
+  },
+  {
+   "ticker": "SPGI",
+   "nom": "S&P Global",
+   "hors_univers": false,
+   "pourquoi_baisse": "Fell in February on weak 2026 guidance and AI disruption fears; Q3 has since beaten forecasts.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Adjusted net debt/EBITDA 1.9x (company Q2 supplement)"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": true,
+     "detail": "+388% (FinanceCharts) vs S&P about +252% (24/7 Wall St)"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-30.9% at the February low"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-30.9% vs S&P -2.1%, XLF -4.9%"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "EPS beat by $0.16, revenue by about $40M (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Full-year guidance raised"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "AI disruption debate still open; Capital IQ under strategic review"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 26.7 vs 5y average 36.3 (tgmcharts)"
+    }
+   ],
+   "bloque": "AI debate still open and price not yet in the zone",
+   "signal": {
+    "declenche": false,
+    "detail": "Price is 5.3% above its zone; needs to reach 437-445 and bounce"
    },
    "niveaux": {
     "support": [
@@ -260,12 +394,12 @@
      445.43
     ],
     "invalidation": 428.66,
-    "declencheur": 487.54
+    "declencheur": null
    },
-   "prochains_resultats": null,
-   "pas_achat_des": null,
-   "pourquoi": "Excellent numbers and cheap vs history, but the AI debate is real, like the Intuitive Surgical case.",
-   "rang": 4,
+   "prochains_resultats": "2027-02-09",
+   "pas_achat_des": "2027-01-26",
+   "pourquoi": "Beat and raised guidance, cheap versus history, waiting for the zone.",
+   "rang": 6,
    "verdict": "très proche",
    "mouvement": "="
   }
@@ -275,17 +409,17 @@
    "ticker": "RACE",
    "nom": "Ferrari",
    "hors_univers": false,
-   "pourquoi_baisse": "Slid 12.7% from its August high into early October on worries about delivery volumes in a weak luxury market; no company-specific bad news found.",
+   "pourquoi_baisse": "The valuation multiple shrank without any weak results; the F1 team boss quit on Dec 14 and Barclays sees no quick rebound.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Net industrial cash €219M at Sep 30, 2026; EBITDA margin 38.8% in 2025, ≥39.2% guided for 2026 (Ferrari Q3 release)"
+     "detail": "Q3 EBITDA margin 39.7%; net industrial debt only EUR131M at end of June (SEC 6-K, Investing.com)"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "+774% total return over 10 years, far ahead of the S&P 500 (FinanceCharts)"
+     "detail": "+673% since 2015 IPO vs +306% for S&P (Motley Fool, Dec 2025)"
     },
     {
      "critere": "Drop ≥15%",
@@ -295,33 +429,33 @@
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (data file)"
+     "detail": "-12.7% vs S&P -1.6% and XLY -7.6% (Bastion data)"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "EPS $2.78 vs $2.32 expected; revenue $2.15B vs $1.90B (Investing.com)"
+     "detail": "Q3 EPS $2.78 vs $2.32 expected; revenue $2.15B vs $1.90B (Investing.com)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "2026 guidance raised: revenue ~€7.65B, adj. EBITDA ≥€3.00B (Ferrari Q3 release)"
+     "detail": "2026 guidance raised for the third time (CNBC)"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Only volume worries; no regulatory, product or management issue found"
+     "detail": "F1 team boss exit is a sports matter, not the car business"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "P/E 35.9 vs 5y average 44.7 (TGM Charts)"
+     "detail": "TTM P/E 38.1 vs 5y average 45.8 (FinanceCharts)"
     }
    ],
    "bloque": null,
    "signal": {
     "declenche": true,
-    "detail": "Triggered per data (stabilised + local resistance break), but weak: no higher low yet. A close above 423.1 would confirm."
+    "detail": "Steady in the zone and broke a local resistance; no higher low yet (dipped to 385.52 on Dec 17). A close above 423.1 would confirm it."
    },
    "niveaux": {
     "support": [
@@ -333,7 +467,7 @@
    },
    "prochains_resultats": null,
    "pas_achat_des": null,
-   "pourquoi": "Beat and raise, cash-rich balance sheet, P/E well below its 5y average, sitting just above a 6-touch zone."
+   "pourquoi": "Beat and raised guidance, P/E below its 5y average, sitting just above a 6-touch support."
   }
  ],
  "tres_proche": [
@@ -341,53 +475,53 @@
    "ticker": "RL",
    "nom": "Ralph Lauren",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 21% to a September low, then dipped again after Q2 despite a beat, on worries about growth in Europe.",
+   "pourquoi_baisse": "Worries about consumers; Q3 revenue guidance came in softer and European shoppers are pulling back.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Cash $1.8B vs debt $1.2B (Ralph Lauren Q2 release)"
+     "detail": "More cash ($2.3B) than debt ($1.2B) (SEC 8-K)"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "+353% over 10y, ~15.9%/yr vs ~13.4%/yr for the S&P (FinanceCharts, PortfoliosLab)"
+     "detail": "15.3%/yr vs 13.4%/yr (PortfoliosLab)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-21.3% at the low (data file)"
+     "detail": "-21.3% at the low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-21.3% vs S&P -3.2% and XLY -8.1% (data file)"
+     "detail": "-21.3% vs S&P -3.2%, XLY -8.1%"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "Revenue $2.2B vs $2.12-2.13B; EPS above estimates (GuruFocus, Investing.com)"
+     "detail": "Q2 revenue $2.2B vs $2.12B; EPS beat (GuruFocus)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "Raised: 6-7% constant-currency revenue growth vs 5-6% (FashionUnited)"
+     "detail": "Full-year FY27 outlook raised; Q3 revenue guidance softer (Benzinga)"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Only Europe growth worries"
+     "detail": "Only a softer Europe"
     },
     {
      "critere": "P/E below 5y average",
      "ok": false,
-     "detail": "Trailing P/E 22.5 vs 5y median 18.4 (GuruFocus)"
+     "detail": "P/E 22 vs 5y average 19.5 (tgmcharts)"
     }
    ],
    "bloque": "P/E above its 5-year average",
    "signal": {
     "declenche": false,
-    "detail": "Higher low at 370.8 just above the zone, but P/E blocks entry."
+    "detail": "Higher low made; needs a close above 384.2"
    },
    "niveaux": {
     "support": [
@@ -395,17 +529,17 @@
      373.06
     ],
     "invalidation": 355.9,
-    "declencheur": null
+    "declencheur": 384.2
    },
    "prochains_resultats": "2027-02-04",
    "pas_achat_des": "2027-01-21",
-   "pourquoi": "Beat and raise, net cash, strong 10-touch zone with the 200-day average, but the stock is still too expensive."
+   "pourquoi": "Strong results on a 10-touch support, but the stock is not cheap versus its own history."
   },
   {
    "ticker": "AXP",
    "nom": "American Express",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 25% with financial stocks on fears of rising credit-card losses.",
+   "pourquoi_baisse": "Investors fear more card defaults; Q3 revenue was a hair below forecasts.",
    "criteres": [
     {
      "critere": "Quality",
@@ -415,43 +549,43 @@
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "~+391% over 10y, ~16.9%/yr (FinanceCharts)"
+     "detail": "17.4%/yr vs 14.8%/yr (Motley Fool)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-25.3% at the low (data file)"
+     "detail": "-25.3% at the low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-25.3% vs S&P -8.7% and XLF -14.8% (data file)"
+     "detail": "-25.3% vs S&P -8.7%, XLF -14.8%"
     },
     {
      "critere": "Last quarter beat",
      "ok": false,
-     "detail": "EPS beat by 4.7% but revenue 0.34% below the $20.13B consensus (Zacks via Yahoo)"
+     "detail": "EPS beat, but revenue $20.06-20.1B vs $20.12B (Investing.com)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "Adjusted EPS guidance raised to $17.60-17.90 (AmEx Q3 slides)"
+     "detail": "10% revenue growth confirmed, EPS guidance raised"
     },
     {
      "critere": "No real bad news",
      "ok": true,
-     "detail": "Sector-wide credit worry, nothing company-specific"
+     "detail": "Default worries hit the whole sector"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "18.4 vs 18.8 5y average on Oct 2; stock lower since (Public.com)"
+     "detail": "About 15x expected 2026 EPS vs 5y average about 18-19 (Fool, FinanceCharts)"
     }
    ],
    "bloque": "Q3 revenue slightly below consensus",
    "signal": {
     "declenche": false,
-    "detail": "Stabilised in the zone but no higher low; closed below the invalidation level on Dec 15. Needs a higher low above 296, then a close above 312.4."
+    "detail": "Needs a higher low above 286 and a close above 309.2"
    },
    "niveaux": {
     "support": [
@@ -459,63 +593,191 @@
      301.28
     ],
     "invalidation": 290.36,
-    "declencheur": 312.43
+    "declencheur": 309.18
    },
    "prochains_resultats": "2027-01-29",
    "pas_achat_des": "2027-01-15",
-   "pourquoi": "Strong brand on a 9-touch zone, but revenue missed slightly and the zone has been dented."
+   "pourquoi": "Cheap and near a 9-touch support, but revenue missed by a hair."
+  },
+  {
+   "ticker": "MSFT",
+   "nom": "Microsoft",
+   "hors_univers": false,
+   "pourquoi_baisse": "AI stocks sold off after worries about OpenAI's revenue; nothing wrong in Microsoft's own results.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "Dominant software and cloud franchise"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": true,
+     "detail": "+805% vs +252% (24/7 Wall St)"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-25.0% at the low"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-25% vs S&P -10.3%, XLK -15.6%"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "Revenue $92.3B (+19%) and EPS beat (CNBC)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Azure growth guided 49-50% vs 45.1% expected (CNBC)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": null,
+     "detail": "Exposure to OpenAI is a real, debated issue"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 24 vs 5y average 31 (FullRatio)"
+    }
+   ],
+   "bloque": "No support zone nearby (19% below); OpenAI worries still open",
+   "signal": {
+    "declenche": false,
+    "detail": "Price must reach the 369-378 zone and hold there"
+   },
+   "niveaux": {
+    "support": [
+     369.03,
+     378.17
+    ],
+    "invalidation": 361.65,
+    "declencheur": null
+   },
+   "prochains_resultats": "2027-01-27",
+   "pas_achat_des": "2027-01-13",
+   "pourquoi": "Strong numbers and cheap versus history, but far from a support zone."
+  },
+  {
+   "ticker": "ISRG",
+   "nom": "Intuitive Surgical",
+   "hors_univers": false,
+   "pourquoi_baisse": "A rival robot was cleared, instrument prices will be cut 3-5% in 2027, and US procedure growth slowed.",
+   "criteres": [
+    {
+     "critere": "Quality",
+     "ok": true,
+     "detail": "84% recurring revenue (Expanse Stocks); debt not checked"
+    },
+    {
+     "critere": "10y vs S&P",
+     "ok": null,
+     "detail": "not verified"
+    },
+    {
+     "critere": "Drop ≥15%",
+     "ok": true,
+     "detail": "-45.6% at the low"
+    },
+    {
+     "critere": "Worse than S&P and sector",
+     "ok": true,
+     "detail": "-45.6% vs S&P -8.3%, XLV -10.2%"
+    },
+    {
+     "critere": "Last quarter beat",
+     "ok": true,
+     "detail": "EPS $3.00 vs $2.65; revenue $3.05B vs $2.91B (Investing.com)"
+    },
+    {
+     "critere": "Guidance",
+     "ok": true,
+     "detail": "Procedure growth narrowed to 14-15%, midpoint unchanged (SEC 8-K)"
+    },
+    {
+     "critere": "No real bad news",
+     "ok": false,
+     "detail": "New competitor and a 2027 price cut"
+    },
+    {
+     "critere": "P/E below 5y average",
+     "ok": true,
+     "detail": "P/E 48 vs 5y average 68.6 (tgmcharts)"
+    }
+   ],
+   "bloque": "Real competition and price-cut news",
+   "signal": {
+    "declenche": false,
+    "detail": "Price is 9% above its zone; needs to reach 389-399 and hold"
+   },
+   "niveaux": {
+    "support": [
+     389.11,
+     398.99
+    ],
+    "invalidation": 381.33,
+    "declencheur": null
+   },
+   "prochains_resultats": "2027-01-21",
+   "pas_achat_des": "2027-01-07",
+   "pourquoi": "Excellent numbers, but the competition is real."
   },
   {
    "ticker": "SPGI",
    "nom": "S&P Global",
    "hors_univers": false,
-   "pourquoi_baisse": "Fell 31% early in 2026 on a weak outlook and fears that AI hurts Capital IQ (under 6% of revenue); a strategic review of Capital IQ is under way.",
+   "pourquoi_baisse": "Fell in February on weak 2026 guidance and AI disruption fears; Q3 has since beaten forecasts.",
    "criteres": [
     {
      "critere": "Quality",
      "ok": true,
-     "detail": "Ratings and index franchise; net debt/EBITDA not found"
+     "detail": "Adjusted net debt/EBITDA 1.9x (company Q2 supplement)"
     },
     {
      "critere": "10y vs S&P",
      "ok": true,
-     "detail": "~21%/yr over 10y (FinanceCharts)"
+     "detail": "+388% (FinanceCharts) vs S&P about +252% (24/7 Wall St)"
     },
     {
      "critere": "Drop ≥15%",
      "ok": true,
-     "detail": "-30.9% at the February low (data file)"
+     "detail": "-30.9% at the February low"
     },
     {
      "critere": "Worse than S&P and sector",
      "ok": true,
-     "detail": "-30.9% vs S&P -2.1% and XLF -4.9% (data file)"
+     "detail": "-30.9% vs S&P -2.1%, XLF -4.9%"
     },
     {
      "critere": "Last quarter beat",
      "ok": true,
-     "detail": "EPS $4.58 vs $4.42; revenue 1.1% above (Investing.com, Zacks)"
+     "detail": "EPS beat by $0.16, revenue by about $40M (Investing.com)"
     },
     {
      "critere": "Guidance",
      "ok": true,
-     "detail": "EPS guidance raised to $17.70-17.95 (Investing.com)"
+     "detail": "Full-year guidance raised"
     },
     {
      "critere": "No real bad news",
-     "ok": false,
-     "detail": "Real, debated AI threat to Capital IQ plus a strategic review (Yahoo Finance)"
+     "ok": null,
+     "detail": "AI disruption debate still open; Capital IQ under strategic review"
     },
     {
      "critere": "P/E below 5y average",
      "ok": true,
-     "detail": "27.4 vs ~35 5y average (FinanceCharts)"
+     "detail": "P/E 26.7 vs 5y average 36.3 (tgmcharts)"
     }
    ],
-   "bloque": "Debated AI risk on Capital IQ; price still 5% above the zone",
+   "bloque": "AI debate still open and price not yet in the zone",
    "signal": {
     "declenche": false,
-    "detail": "Wait for a pullback into 437-445 and a higher low, or a close above 487.5."
+    "detail": "Price is 5.3% above its zone; needs to reach 437-445 and bounce"
    },
    "niveaux": {
     "support": [
@@ -523,438 +785,253 @@
      445.43
     ],
     "invalidation": 428.66,
-    "declencheur": 487.54
+    "declencheur": null
    },
-   "prochains_resultats": null,
-   "pas_achat_des": null,
-   "pourquoi": "Excellent numbers and cheap vs history, but the AI debate is real, like the Intuitive Surgical case."
+   "prochains_resultats": "2027-02-09",
+   "pas_achat_des": "2027-01-26",
+   "pourquoi": "Beat and raised guidance, cheap versus history, waiting for the zone."
   }
  ],
  "ecartes": [
   {
-   "ticker": "SU.PA",
-   "nom": "Schneider Electric",
-   "raison": "Debated $22.6B PTC deal, leverage heading to ~3x, buybacks paused"
-  },
-  {
-   "ticker": "MSFT",
-   "nom": "Microsoft",
-   "raison": "Azure outages and hacking campaign; zone 19% below price"
-  },
-  {
-   "ticker": "NVDA",
-   "nom": "Nvidia",
-   "raison": "Late 10-Q and internal control weakness"
+   "ticker": "INTU",
+   "nom": "Intuit",
+   "raison": "Cut TurboTax forecast and weak 2027 outlook"
   },
   {
    "ticker": "NOW",
    "nom": "ServiceNow",
-   "raison": "AI disruption fears and slowing backlog after Q3"
+   "raison": "Q3 EPS missed forecasts"
   },
   {
-   "ticker": "NFLX",
-   "nom": "Netflix",
-   "raison": "Falling engagement, competition, failed Warner bid"
-  },
-  {
-   "ticker": "RMS.PA",
-   "nom": "Hermès",
-   "raison": "Q3 revenue below consensus"
-  },
-  {
-   "ticker": "MC.PA",
-   "nom": "LVMH",
-   "raison": "Louis Vuitton CEO change, luxury slump"
-  },
-  {
-   "ticker": "MCO",
-   "nom": "Moody's",
-   "raison": "Q3 missed forecasts"
-  },
-  {
-   "ticker": "HD",
-   "nom": "Home Depot",
-   "raison": "Q3 EPS below consensus"
-  },
-  {
-   "ticker": "MCD",
-   "nom": "McDonald's",
-   "raison": "Q3 revenue below consensus"
-  },
-  {
-   "ticker": "LISN.SW",
-   "nom": "Lindt & Sprüngli",
-   "raison": "Sales outlook cut twice in 2026"
-  },
-  {
-   "ticker": "ZTS",
-   "nom": "Zoetis",
-   "raison": "2026 organic growth guided negative"
-  },
-  {
-   "ticker": "NOVO-B.CO",
-   "nom": "Novo Nordisk",
-   "raison": "Q3 well below expectations"
-  },
-  {
-   "ticker": "ADYEN.AS",
-   "nom": "Adyen",
-   "raison": "Weak 2026 guidance; listed under 10 years"
-  },
-  {
-   "ticker": "BKNG",
-   "nom": "Booking",
-   "raison": "Debated AI-agent threat"
-  },
-  {
-   "ticker": "GRMN",
-   "nom": "Garmin",
-   "raison": "Revenue only in line; P/E 31 vs 24 average"
-  },
-  {
-   "ticker": "WMT",
-   "nom": "Walmart",
-   "raison": "P/E ~47 vs ~36 5y average"
-  },
-  {
-   "ticker": "6758.T",
-   "nom": "Sony",
-   "raison": "P/E above average; memory cost pressure on PS5"
-  },
-  {
-   "ticker": "LOGN.SW",
-   "nom": "Logitech",
-   "raison": "GAAP EPS below consensus"
-  },
-  {
-   "ticker": "ISRG",
-   "nom": "Intuitive Surgical",
-   "raison": "Instrument price cuts, regulatory worries; zone 9% away"
-  },
-  {
-   "ticker": "LULU",
-   "nom": "Lululemon",
-   "raison": "No support zone below price"
-  },
-  {
-   "ticker": "KER.PA",
-   "nom": "Kering",
-   "raison": "No support zone below price"
-  },
-  {
-   "ticker": "NKE",
-   "nom": "Nike",
-   "raison": "No support zone below price"
-  },
-  {
-   "ticker": "PGHN.SW",
-   "nom": "Partners Group",
-   "raison": "No support zone below price"
+   "ticker": "CRM",
+   "nom": "Salesforce",
+   "raison": "Weak Q4 guidance, AI agent threat"
   },
   {
    "ticker": "ADBE",
    "nom": "Adobe",
-   "raison": "No support zone below price"
+   "raison": "Soft guidance, CEO change"
   },
   {
    "ticker": "ACN",
    "nom": "Accenture",
-   "raison": "Zone 22% below price"
+   "raison": "Growth forecast cut"
+  },
+  {
+   "ticker": "LULU",
+   "nom": "Lululemon",
+   "raison": "Sales falling, stale products"
+  },
+  {
+   "ticker": "NKE",
+   "nom": "Nike",
+   "raison": "Turnaround delayed, key brands shrinking"
+  },
+  {
+   "ticker": "KER.PA",
+   "nom": "Kering",
+   "raison": "Gucci turnaround failing"
+  },
+  {
+   "ticker": "NVDA",
+   "nom": "Nvidia",
+   "raison": "CEO scandal and China chip issues"
+  },
+  {
+   "ticker": "ADYEN.AS",
+   "nom": "Adyen",
+   "raison": "Margin target cut"
+  },
+  {
+   "ticker": "ZTS",
+   "nom": "Zoetis",
+   "raison": "Q1 miss and guidance slashed"
+  },
+  {
+   "ticker": "PGHN.SW",
+   "nom": "Partners Group",
+   "raison": "Short-seller report, profit down"
+  },
+  {
+   "ticker": "MC.PA",
+   "nom": "LVMH",
+   "raison": "Organic sales falling"
+  },
+  {
+   "ticker": "RMS.PA",
+   "nom": "Hermès",
+   "raison": "Q3 revenue below forecasts"
+  },
+  {
+   "ticker": "LISN.SW",
+   "nom": "Lindt & Sprüngli",
+   "raison": "Guidance cut and CEO exit"
+  },
+  {
+   "ticker": "BKNG",
+   "nom": "Booking",
+   "raison": "Guidance cut, AI agent threat"
+  },
+  {
+   "ticker": "NFLX",
+   "nom": "Netflix",
+   "raison": "Q4 guidance below forecasts"
+  },
+  {
+   "ticker": "MCO",
+   "nom": "Moody's",
+   "raison": "Q3 results missed"
   },
   {
    "ticker": "GOOGL",
    "nom": "Alphabet",
-   "raison": "Zone 36% below price"
+   "raison": "Q3 revenue missed"
   },
   {
-   "ticker": "UBER",
-   "nom": "Uber",
-   "raison": "Zone 51% below; listed under 10 years"
+   "ticker": "HD",
+   "nom": "Home Depot",
+   "raison": "Profit outlook below forecasts"
   },
   {
-   "ticker": "ASML.AS",
-   "nom": "ASML",
-   "raison": "Zone 32% below price"
+   "ticker": "HSY",
+   "nom": "Hershey",
+   "raison": "Sales forecast cut"
   },
   {
-   "ticker": "TXN",
-   "nom": "Texas Instruments",
-   "raison": "Zone 35% below price"
+   "ticker": "MCD",
+   "nom": "McDonald's",
+   "raison": "US customer visits falling"
   },
   {
-   "ticker": "META",
-   "nom": "Meta",
-   "raison": "Zone 21% below price"
+   "ticker": "SU.PA",
+   "nom": "Schneider Electric",
+   "raison": "PTC purchase and EUR6B share sale"
   },
   {
-   "ticker": "AVGO",
-   "nom": "Broadcom",
-   "raison": "Zone 13% below price"
+   "ticker": "GEBN.SW",
+   "nom": "Geberit",
+   "raison": "Cautious outlook, no recovery yet"
   },
   {
-   "ticker": "7974.T",
-   "nom": "Nintendo",
-   "raison": "Zone 12% below price"
+   "ticker": "LOGN.SW",
+   "nom": "Logitech",
+   "raison": "Q2 below forecasts"
   },
   {
-   "ticker": "TSLA",
-   "nom": "Tesla",
-   "raison": "Zone 11% below price"
+   "ticker": "GRMN",
+   "nom": "Garmin",
+   "raison": "Revenue only in line; P/E 30 vs 22-24 average"
   },
   {
-   "ticker": "CMG",
-   "nom": "Chipotle",
-   "raison": "Zone 26% below price"
+   "ticker": "9983.T",
+   "nom": "Fast Retailing",
+   "raison": "P/E 44 vs 36.5 median; results due around Jan 8"
   },
   {
-   "ticker": "CROX",
-   "nom": "Crocs",
-   "raison": "Zone 18% below price"
+   "ticker": "6758.T",
+   "nom": "Sony",
+   "raison": "P/E about 19.6 vs 17.6 average; memory cost pressure"
   },
   {
-   "ticker": "LLY",
-   "nom": "Eli Lilly",
-   "raison": "Zone 15% below price"
-  },
-  {
-   "ticker": "4911.T",
-   "nom": "Shiseido",
-   "raison": "Zone 26% below price"
-  },
-  {
-   "ticker": "AMZN",
-   "nom": "Amazon",
-   "raison": "Zone 9.6% below price"
-  },
-  {
-   "ticker": "ABNB",
-   "nom": "Airbnb",
-   "raison": "Zone 10% below; listed under 10 years"
-  },
-  {
-   "ticker": "EL.PA",
-   "nom": "EssilorLuxottica",
-   "raison": "Zone 9.9% below price"
-  },
-  {
-   "ticker": "INTU",
-   "nom": "Intuit",
-   "raison": "Zone 7.5% below price, not in zone"
+   "ticker": "8035.T",
+   "nom": "Tokyo Electron",
+   "raison": "US chip-equipment export bill"
   },
   {
    "ticker": "TSM",
    "nom": "TSMC",
-   "raison": "Zone 8.8% below price"
+   "raison": "Export-control risk; support 8.8% below"
+  },
+  {
+   "ticker": "WMT",
+   "nom": "Walmart",
+   "raison": "US sales and revenue forecast below expectations"
+  },
+  {
+   "ticker": "AMZN",
+   "nom": "Amazon",
+   "raison": "Already near its high; support far below"
+  },
+  {
+   "ticker": "META",
+   "nom": "Meta",
+   "raison": "Already near its high; support 20% below"
+  },
+  {
+   "ticker": "AVGO",
+   "nom": "Broadcom",
+   "raison": "Not verified; support 13% below"
+  },
+  {
+   "ticker": "ASML.AS",
+   "nom": "ASML",
+   "raison": "Support 32% below"
+  },
+  {
+   "ticker": "LLY",
+   "nom": "Eli Lilly",
+   "raison": "Support 15% below"
+  },
+  {
+   "ticker": "NOVO-B.CO",
+   "nom": "Novo Nordisk",
+   "raison": "Not checked today"
+  },
+  {
+   "ticker": "ONON",
+   "nom": "On Holding",
+   "raison": "Less than 10 years listed"
+  },
+  {
+   "ticker": "ABNB",
+   "nom": "Airbnb",
+   "raison": "Less than 10 years listed"
+  },
+  {
+   "ticker": "UBER",
+   "nom": "Uber",
+   "raison": "Less than 10 years listed; support far below"
+  },
+  {
+   "ticker": "P911.DE",
+   "nom": "Porsche",
+   "raison": "Less than 10 years listed"
+  },
+  {
+   "ticker": "PEP",
+   "nom": "PepsiCo",
+   "raison": "Likely lagged S&P over 10y (not recalculated)"
+  },
+  {
+   "ticker": "NESN.SW",
+   "nom": "Nestlé",
+   "raison": "Likely lagged S&P over 10y; drop too small"
+  },
+  {
+   "ticker": "ULVR.L",
+   "nom": "Unilever",
+   "raison": "Likely lagged S&P over 10y"
+  },
+  {
+   "ticker": "DGE.L",
+   "nom": "Diageo",
+   "raison": "Likely lagged S&P over 10y"
+  },
+  {
+   "ticker": "SAP.DE",
+   "nom": "SAP",
+   "raison": "Likely lagged S&P over 10y (not recalculated)"
+  },
+  {
+   "ticker": "CFR.SW",
+   "nom": "Richemont",
+   "raison": "10y roughly in line with S&P at best (not recalculated)"
   },
   {
    "ticker": "AAPL",
    "nom": "Apple",
    "raison": "Did not fall more than its sector"
-  },
-  {
-   "ticker": "7309.T",
-   "nom": "Shimano",
-   "raison": "Did not fall more than its sector"
-  },
-  {
-   "ticker": "ITX.MC",
-   "nom": "Inditex",
-   "raison": "Did not fall more than its sector"
-  },
-  {
-   "ticker": "ONON",
-   "nom": "On Holding",
-   "raison": "Listed under 10 years"
-  },
-  {
-   "ticker": "SPOT",
-   "nom": "Spotify",
-   "raison": "Listed under 10 years"
-  },
-  {
-   "ticker": "P911.DE",
-   "nom": "Porsche",
-   "raison": "Listed under 10 years"
-  },
-  {
-   "ticker": "CRM",
-   "nom": "Salesforce",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "DECK",
-   "nom": "Deckers",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "PUM.DE",
-   "nom": "Puma",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "MBG.DE",
-   "nom": "Mercedes-Benz",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "BMW.DE",
-   "nom": "BMW",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "BEI.DE",
-   "nom": "Beiersdorf",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "ULVR.L",
-   "nom": "Unilever",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "HSY",
-   "nom": "Hershey",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "RI.PA",
-   "nom": "Pernod Ricard",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "7203.T",
-   "nom": "Toyota",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "BRBY.L",
-   "nom": "Burberry",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "ZAL.DE",
-   "nom": "Zalando",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "ADS.DE",
-   "nom": "Adidas",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "9983.T",
-   "nom": "Fast Retailing",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "PEP",
-   "nom": "PepsiCo",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "6861.T",
-   "nom": "Keyence",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "GEBN.SW",
-   "nom": "Geberit",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "BN.PA",
-   "nom": "Danone",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "SAP.DE",
-   "nom": "SAP",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "PYPL",
-   "nom": "PayPal",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "CFR.SW",
-   "nom": "Richemont",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "MNST",
-   "nom": "Monster Beverage",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "DSY.PA",
-   "nom": "Dassault Systèmes",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "KNIN.SW",
-   "nom": "Kuehne+Nagel",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "JNJ",
-   "nom": "Johnson & Johnson",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "NESN.SW",
-   "nom": "Nestlé",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "HEIA.AS",
-   "nom": "Heineken",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "CL",
-   "nom": "Colgate-Palmolive",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "MDLZ",
-   "nom": "Mondelez",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "DGE.L",
-   "nom": "Diageo",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "UHR.SW",
-   "nom": "Swatch",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "SBUX",
-   "nom": "Starbucks",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "SIKA.SW",
-   "nom": "Sika",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "REL.L",
-   "nom": "RELX",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "EL",
-   "nom": "Estée Lauder",
-   "raison": "Not verified (search budget)"
-  },
-  {
-   "ticker": "8035.T",
-   "nom": "Tokyo Electron",
-   "raison": "Not verified (search budget)"
   }
  ]
 }

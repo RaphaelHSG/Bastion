@@ -1,5 +1,26 @@
 [
  {
+  "date": "2026-12-26",
+  "ticker": "RACE",
+  "nom": "Ferrari",
+  "type": "approche",
+  "texte": "À 2.35 % de la zone 400.41-406.70 (6 touches)."
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "approche",
+  "texte": "À 1.75 % de la zone 296.28-301.28 (9 touches)."
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "RL",
+  "nom": "Ralph Lauren",
+  "type": "approche",
+  "texte": "À 2.04 % de la zone 363.17-373.06 (10 touches)."
+ },
+ {
   "date": "2026-12-25",
   "ticker": "RACE",
   "nom": "Ferrari",
