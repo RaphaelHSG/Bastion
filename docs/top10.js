@@ -85,7 +85,7 @@ function pageHTML(p) {
   return `<div class="why page"><span class="amb">Page · in test</span>
     <b class="amb">P(A) ${Math.round(p.p_a * 100)}%</b> · debt A ${fx(p.dette_a, 1)} · debt B ${fx(p.dette_b, 1)} · gap ${p.ecart > 0 ? "+" : ""}${fx(p.ecart, 1)} ·
     ${p.meme_sens ? "the 3 draws agree" : "the 3 draws disagree, low confidence"}
-    <div class="q">${esc(p.question?.A || "")} · <a href="#page">see the full reasoning</a></div>
+    <div class="q">${esc(p.question?.A || "")} · <a href="#page">watch Page reason</a></div>
     <details><summary>Strongest inventions and facts</summary>
       <div><span class="amb">If A</span>${li(p.inventions_a || [])}</div>
       <div><span class="amb">If B</span>${li(p.inventions_b || [])}</div>
@@ -221,27 +221,67 @@ async function drawChart(el, row) {
   show(innerWidth < 600 ? "6M" : "1Y");
 }
 
-// onglet 2) Page : le raisonnement de Page sur chaque finaliste, tel qu'il s'est déroulé pendant le dernier scan
+// onglet 2) Page : journal façon terminal (principe de l'accueil de Meridian, style propre à Page) qui rejoue
+// le vrai passage de Page sur les finalistes du dernier scan. Rien n'est inventé : sans passage, l'état vide le dit.
+let PG_TIMER = null;
+function pageLines(x) {
+  const p = x.page, L = [], t = esc(x.ticker), sgn = v => (v > 0 ? "+" : "") + fx(v, 1);
+  const c = h => L.push(["c", h]), o = (h, k = "o") => L.push([k, h]);
+  c(`q = question(<u class="tk" data-t="${t}">${t}</u>)  <i># ${esc(x.nom || x.ticker)} · ${esc(VD[x.verdict] || x.verdict || "")}</i>`);
+  o(esc(p.question?.A || "")); o(esc(p.question?.B || ""), "o dim");
+  c(`facts = scan.facts(${t})  <i># ${(p.faits || []).length} known facts, the only free claims</i>`);
+  (p.faits || []).forEach(f => o(esc(f), "o dim"));
+  for (const k of ["A", "B"]) (p.recits || []).filter(r => r.issue === k).forEach(r => {
+    c(`story = narrate("${k}", draw=${r.tirage + 1})  <i># start from the end: ${k} happened</i>`);
+    o(`“${esc(r.texte)}”`, "o q");
+    c(`claims = check(story)  <i># blind: the checker does not know the outcome</i>`);
+    (r.affirmations || []).forEach(a => o(a.type === "F" ? `<b class="f">fact</b> ${esc(a.texte)}${a.justification ? ` <i>(#${esc(a.justification)})</i>` : ""}` : `<b class="h">+${a.invraisemblance}</b> ${esc(a.texte)}`, a.type === "F" ? "o dim" : "o"));
+    o(`debt ${k}${r.tirage + 1} = <b>${fx(r.dette, 0)}</b>`);
+  });
+  c(`gap = mean(debt B) − mean(debt A)`);
+  o(`A ${fx(p.dette_a, 1)} · B ${fx(p.dette_b, 1)} · gap <b>${sgn(p.ecart)}</b> · ${p.meme_sens ? "the 3 draws agree" : "the 3 draws disagree, low confidence"}`);
+  c(`p = 1 / (1 + exp(−0.15 × ${fx(p.ecart, 1)}))  <i># kept between 20% and 80%, never adjusted by hand</i>`);
+  o(`<u class="tk" data-t="${t}">${t}</u> <b class="pa2">P(A) ${Math.round(p.p_a * 100)}%</b> · rank ${x.rang} · ${esc(VD[x.verdict] || "")}`);
+  L.push(["gap", ""]);
+  return L;
+}
 function pageTabHTML(list) {
   const ev = list.filter(x => x.page);
-  const intro = `<div class="muted">Page judges each finalist with the "assumption debt" method. It never guesses a probability:
-    it writes 3 stories where outcome A happens and 3 where B happens, a blind checker counts what each story had to invent,
-    and the code turns the gap into P(A). It only ranks names that already passed the strategy rules; it never rescues one.
-    This is the run from the last scan${TOP?.date ? ` (${esc(TOP.date)})` : ""}, not live. Method in test: 0.15 is a starting value, not yet calibrated.</div>`;
-  if (!ev.length) return `<section class="pg">${intro}<div class="empty">Page has not run yet. It runs on the finalists at the next scan (weeknights, results in the morning).</div></section>`;
-  const cl = a => `<ul class="cl">${(a || []).map(c => `<li class="${c.type}"><span class="w">${c.type === "F" ? "fact" : "+" + c.invraisemblance}</span> ${esc(c.texte)}</li>`).join("")}</ul>`;
-  const card = x => { const p = x.page, R = p.recits || [];
-    const sto = k => R.filter(r => r.issue === k).map(r => `<div class="rc ${k}"><div class="t">Story ${k}${r.tirage + 1} · debt ${fx(r.dette, 0)}</div>${esc(r.texte)}${cl(r.affirmations)}</div>`).join("");
-    return `<div class="card"><div class="hd"><span class="amb">${x.rang})</span><b>${esc(x.nom || x.ticker)}</b><span class="tk">${esc(x.ticker)}</span>${vd(x)}<span class="big">P(A) ${Math.round(p.p_a * 100)}%</span></div>
-      <div class="st"><b>1</b>Question</div><div>${esc(p.question?.A || "")}<br><span class="muted">${esc(p.question?.B || "")}</span></div>
-      <div class="st"><b>2</b>Known facts (only these count as free)</div><ol class="fx">${(p.faits || []).map(f => `<li>${esc(f.replace(/^\d+\.\s*/, ""))}</li>`).join("")}</ol>
-      <div class="st"><b>3</b>Stories if A, and the claims the checker found (+1 banal, +2 notable, +3 strong invention)</div><div class="sto">${sto("A")}</div>
-      <div class="st"><b>4</b>Stories if B</div><div class="sto">${sto("B")}</div>
-      <div class="st"><b>5</b>Debt and result</div><div class="sum">Mean debt A ${fx(p.dette_a, 1)} · mean debt B ${fx(p.dette_b, 1)} · gap B − A = ${p.ecart > 0 ? "+" : ""}${fx(p.ecart, 1)}<br>
-        P(A) = 1 / (1 + e^(−0.15 × ${fx(p.ecart, 1)})) = <b class="amb">${Math.round(p.p_a * 100)}%</b> (kept between 20% and 80%)<br>
-        ${p.meme_sens ? "The 3 draws agree." : "The 3 draws disagree: low confidence."} Gaps per draw: ${(p.ecarts_par_tirage || []).map(g => fx(g, 0)).join(", ")}</div>
-    </div>`; };
-  return `<section class="pg">${intro}${ev.map(card).join("")}</section>`;
+  const fin = list.length;
+  const side = ev.length ? `<small>FINALISTS · tap to replay</small>` + ev.map((x, i) => `<button class="pc" data-t="${esc(x.ticker)}"><u>${String(i + 1).padStart(2, "0")}</u><strong>${esc((x.nom || x.ticker).replace(/\s*\(.*\)$/, ""))}</strong>
+      <p><b>${Math.round(x.page.p_a * 100)}%</b> · ${esc(x.ticker)} · ${esc(VD[x.verdict] || "")} · gap ${(x.page.ecart > 0 ? "+" : "") + fx(x.page.ecart, 1)}</p></button>`).join("")
+      + `<button class="pc" data-t=""><u>··</u><strong>Replay all</strong><p>${ev.length} finalists · scan of ${esc(TOP?.date || "")}</p></button>`
+    : `<small>FINALISTS</small><div class="pc off"><u>··</u><strong>None yet</strong><p>${fin ? `${fin} finalists, not judged by Page yet` : "no finalist in the last scan"}</p></div>`;
+  return `<section id="pgx">
+    <div class="pg-hd"><svg class="pg-mk" viewBox="0 0 32 32"><path class="o" d="M4 26h24"/><path class="o" d="M6 20c4 0 5-12 10-12s6 12 10 12"/><circle class="dot" cx="16" cy="8" r="2.4"/></svg>
+      <div><div class="pg-nm">P A G E<i>_</i></div><div class="pg-sub">assumption-debt agent · claude-opus-5-5 · ${ev.length ? `<b>${ev.length}</b> finalists · scan of <b>${esc(TOP?.date || "")}</b>` : "waiting for its first run"} · method in test</div></div></div>
+    <div class="pg-mid"><div class="pg-log"><div class="pg-lines" id="pglines"></div></div><div class="pg-go">${side}</div></div>
+    <div class="pg-cmd"><label>page ❯</label><span class="hint">replay of the last scan, not live · it ranks finalists, it never rescues a rejected name</span><span class="nx">next scan: weeknights, results in the morning</span></div>
+  </section>`;
+}
+function pageStart(el) {
+  const box = el.querySelector("#pglines"); if (!box) return;
+  const ev = LIST.filter(x => x.page);
+  const play = (lines) => {
+    clearInterval(PG_TIMER); box.innerHTML = ""; let i = 0;
+    const cur = document.createElement("span"); cur.className = "pg-cur";
+    const step = () => {
+      if (i >= lines.length) { clearInterval(PG_TIMER); const d = box.lastElementChild || box; d.appendChild(cur); return; }
+      const [k, h] = lines[i++], d = document.createElement("div"); d.className = k; d.innerHTML = h; box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { while (i < lines.length) step(); step(); return; }
+    PG_TIMER = setInterval(step, 70);
+  };
+  const all = () => play(ev.length ? ev.flatMap(pageLines) : [
+    ["c", "page.status()"], ["o", "no Page run yet: it judges the finalists at the next scan"],
+    ["o dim", "nothing to replay, and no example is made up"], ["c", ""]]);
+  el.querySelectorAll(".pc[data-t]").forEach(b => b.onclick = () => {
+    el.querySelectorAll(".pc").forEach(z => z.classList.toggle("on", z === b));
+    const x = ev.find(y => y.ticker === b.dataset.t); play(x ? pageLines(x) : ev.flatMap(pageLines)); });
+  box.addEventListener("click", e => { const t = e.target.closest(".tk"); if (t) location.hash = "t/" + encodeURIComponent(t.dataset.t);
+    const q = e.target.closest(".q"); if (q) q.classList.toggle("open"); });
+  all();
 }
 
 let LIST = [], BYT = {}, TOP = null;
@@ -258,6 +298,7 @@ function render() {
   if (pg) { document.getElementById("note").style.display = "none"; document.getElementById("tape").style.display = "none"; }
   if (x) { el.innerHTML = detailHTML(x, BYT[x.ticker]); drawChart(el.querySelector(".chart"), BYT[x.ticker]); }
   else el.innerHTML = pg ? pageTabHTML(LIST) : listHTML(LIST);
+  if (!pg) clearInterval(PG_TIMER); else pageStart(el);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
