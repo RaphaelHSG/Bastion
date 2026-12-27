@@ -49,6 +49,10 @@ qualité et sans vraie mauvaise nouvelle.
 Budget : garde la plupart de tes recherches pour l'étape 3. Si tu arrives au bout des recherches avant d'avoir
 vérifié un nom, il ne peut pas être « passe » : mets-le en « très proche » avec « non vérifié : … », ou écarte-le.
 
+Règle de Raphael (27.12, frais bancaires) : il faut **au moins +15 % de potentiel entre le cours actuel et le plus
+haut 52 semaines** (`potentiel_plus_haut_pct` dans le dossier). En dessous, le titre est écarté, ni « passe » ni
+« très proche ». Bastion retire déjà ces titres des candidats ; pour un nom hors univers, vérifie-le toi-même.
+
 Rappels : jamais de titre coté à Milan (suffixe .MI ; Ferrari se suit à New York, RACE). Les chiffres de cours
 viennent du dossier ; les fondamentaux du web, avec source.
 
@@ -67,7 +71,7 @@ viennent du dossier ; les fondamentaux du web, avec source.
    {"ticker": "ticker Yahoo du dossier", "nom": "...", "hors_univers": false,
     "pourquoi_baisse": "1-2 sentences",
     "criteres": [{"critere": "Quality | 10y vs S&P | Drop ≥15% | Worse than S&P and sector | Last quarter beat |
-                  Guidance | No real bad news | P/E below 5y average", "ok": true | false | null, "detail": "figures + source name"}],
+                  Guidance | No real bad news | P/E below 5y average | Upside to 52w high ≥15%", "ok": true | false | null, "detail": "figures + source name"}],
     "bloque": "what blocks, or null",
     "signal": {"declenche": true | false, "detail": "what is needed to trigger"},
     "niveaux": {"support": [bas, haut] ou null, "invalidation": nombre ou null, "declencheur": nombre ou null},

@@ -224,12 +224,18 @@ addEventListener("hashchange", render);
   TOP = top;
   const L = top?.listes || {};
   // la liste de Claude = « passe » puis « très proche » (jamais de remplissage) ; les anciens « surveiller » ne s'affichent plus
-  const ia = (L.top10 || []).filter(x => /^(passe|très)/.test(x.verdict || "")).map((x, i) => ({...x, rang: i + 1}));
+  // règle du 27.12 (frais bancaires) : au moins +15 % jusqu'au plus haut 52 semaines, sinon le titre sort de la liste
+  const MIN_UP = 15, trop = [];
+  const ia = (L.top10 || []).filter(x => /^(passe|très)/.test(x.verdict || "")).filter(x => {
+    const u = versHaut(BYT[x.ticker]);
+    if (u != null && u < MIN_UP) { trop.push({ticker: x.ticker, nom: x.nom, raison: `Only +${fx(u, 1)}% to its 52w high (minimum ${MIN_UP}% because of bank fees)`}); return false; }
+    return true; }).map((x, i) => ({...x, rang: i + 1}));
+  if (top && trop.length) top.listes = {...L, ecartes: [...trop, ...(L.ecartes || []).filter(e => !trop.some(t => t.ticker === e.ticker))]};
   LIST = top ? ia : technique(scan);
   const when = new Date(scan.genere_le).toLocaleString("en-GB", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
   document.getElementById("when").innerHTML = `${esc(when)}<br><span class="hide-s">${scan.nb_analyses} markets · ${scan.nb_dips} dips</span>`;
   document.getElementById("note").innerHTML = top
-    ? `<b>Scan of ${esc(top.date)}</b> · ${esc(L.synthese || "Claude applies your Quality Dip strategy: fundamentals checked on the web, entry from the support zones.")}`
+    ? `<b>Scan of ${esc(top.date)}</b> · ${trop.length ? `15% upside rule (bank fees) applied: ${esc(trop.map(t => t.nom || t.ticker).join(", "))} removed. ` : ""}${esc(trop.length ? "" : (L.synthese || "Claude applies your Quality Dip strategy: fundamentals checked on the web, entry from the support zones."))}`
     : `<b>Provisional technical ranking</b>: Claude's scan is not available yet.`;
   tape(scan);
   render();

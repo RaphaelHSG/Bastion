@@ -47,6 +47,7 @@ Pas de prise de bénéfices automatique : signale-moi quand le cours revient ver
 - Maximum 2000 CHF par entreprise et 15 % du portefeuille par ligne.
 - Jamais d'actions cotées à Milan.
 - Uniquement des quality dips : pas de paris techniques sur des valeurs hors filtre.
+- Potentiel minimum (à cause des frais bancaires) : au moins +15 % entre le cours actuel et le plus haut 52 semaines. En dessous, le titre est écarté.
 
 ## Mot-code « top »
 1. Balayage de tous les marchés (US, Europe, Suisse, Japon…) et secteurs, en partant des marques que je connais. Garde les noms précédents s'ils tiennent encore.

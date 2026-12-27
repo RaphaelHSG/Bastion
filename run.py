@@ -17,6 +17,7 @@ from qdip.net import ntfy, yahoo
 ROOT = Path(__file__).resolve().parent
 DATA, DOCS = ROOT / "data", ROOT / "docs" / "data"
 APP_URL = os.environ.get("APP_URL", "https://raphaelhsg.github.io/Bastion/")
+POTENTIEL_MIN = float(os.environ.get("POTENTIEL_MIN", "15"))  # % jusqu'au plus haut 52 sem. (frais bancaires)
 SEUIL_BAISSE = float(os.environ.get("SEUIL_PREFILTRE", "-12"))  # marge sous le repère de -15 %, l'IA tranche
 
 
@@ -87,9 +88,16 @@ def cmd_top():
         return d.get("statut") in ("In Zone", "Near Zone") and (z.get("touches") or 0) >= 3 and not d["ticker"].endswith(".MI")
     zones = sorted([d for d in dossiers.values() if d not in dips and sur_support(d)], key=lambda d: d.get("distance_zone_sous_cours_pct") or 99)
     candidats = dips + zones + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips and d not in zones]
+    # règle du 27.12 (frais bancaires) : au moins +15 % de potentiel jusqu'au plus haut 52 semaines
+    def potentiel(d):
+        return (d["plus_haut_52s"] / d["cours"] - 1) * 100 if d.get("plus_haut_52s") and d.get("cours") else None
+    trop_proches = [d for d in candidats if potentiel(d) is not None and potentiel(d) < POTENTIEL_MIN]
+    candidats = [d for d in candidats if d not in trop_proches]
     pris = {d["ticker"] for d in candidats}
     ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"]}
-               for t, d in dossiers.items() if t not in pris]
+               for t, d in dossiers.items() if t not in pris] + \
+              [{"ticker": d["ticker"], "nom": d["nom"], "raison": f"potentiel jusqu'au plus haut 52 sem. de {potentiel(d):.1f} % seulement (< {POTENTIEL_MIN:.0f} %)"}
+               for d in trop_proches]
     scan = load(DOCS / "scan.json", {})
     payload = {"date": today, "precedents": {k: [x.get("ticker") for x in prec.get(k, [])] for k in ("passe", "tres_proche")},
                "positions": positions, "candidats": [compact(d, pire_que_marche(d)) for d in candidats],
