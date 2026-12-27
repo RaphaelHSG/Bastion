@@ -100,6 +100,18 @@ main{max-width:none;margin:0}
 .why .amb{font:12px var(--m);margin-right:6px;text-transform:uppercase}
 .why.page .q{color:var(--mu,#8a8a8a);font-size:12.5px;margin-top:4px}.why.page details{margin-top:4px}.why.page summary{cursor:pointer;color:#FB8B1E;font:12px var(--m)}.why.page ul,.why.page ol{margin:4px 0 6px 18px;padding:0}.why.page .fx{font-size:12.5px;color:var(--mu,#8a8a8a)}
 .pa{font:12px var(--m);color:#FB8B1E;margin-left:4px}
+.pg{padding:8px 20px 24px}.pg h3{font:13px var(--m);color:var(--amb);text-transform:uppercase;margin:18px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+.pg .card{border:1px solid var(--bd);background:var(--bar2);margin:14px 0;padding:10px 14px}
+.pg .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.pg .hd .big{font:22px var(--m);color:var(--amb);margin-left:auto}
+.pg .st{font:12px var(--m);color:var(--amb);margin:12px 0 4px}.pg .st b{color:#000;background:var(--amb);padding:0 5px;margin-right:6px}
+.pg ol.fx{margin:0 0 0 20px;padding:0;font-size:13px;color:var(--mu,#9a9a9a)}
+.pg .sto{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.pg .rc{border:1px solid var(--bd);padding:8px 10px;font-size:13px;line-height:1.45}.pg .rc .t{font:12px var(--m);margin-bottom:4px}
+.pg .rc.A .t{color:#4FD17A}.pg .rc.B .t{color:#F0544F}
+.pg .cl{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}.pg .cl li{padding:1px 0}
+.pg .cl .F{color:var(--mu,#8a8a8a)}.pg .cl .w{font:11px var(--m);display:inline-block;min-width:28px}
+.pg .cl .H .w{color:var(--amb)}.pg .cl .F .w{color:#4FD17A}
+.pg .sum{font:13px var(--m);line-height:1.7}.pg .muted{color:var(--mu,#8a8a8a);font-size:12.5px}
 .lnk{padding:6px 20px;font:12.5px var(--m);color:var(--tx2)}
 footer{padding:14px 20px 26px;color:var(--tx2);font:11.5px/1.5 var(--m);border-top:1px solid var(--bd)}
 footer a{color:var(--tx2)}
@@ -117,13 +129,13 @@ body.is-detail footer{display:none}
 </head>
 <body>
 <header><img src="icon-192.png?v=7" alt=""><div><h1>BASTION</h1><div class="sub">Quality Dip scan · critical support zones</div></div><div class="right" id="when"></div></header>
-<nav class="fn"><a class="on" href="#"><b>1)</b>Quality Dips</a><span class="cmd">QDIP &lt;GO&gt;</span></nav>
+<nav class="fn"><a id="nav-q" class="on" href="#"><b>1)</b>Quality Dips</a><a id="nav-p" href="#page"><b>2)</b>Page</a><span class="cmd">QDIP &lt;GO&gt;</span></nav>
 <div class="tape" id="tape"></div>
 <div class="note" id="note"></div>
 <main id="list"><div class="empty">Loading…</div></main>
 <footer>Yahoo Finance prices, delayed closes, not real time. Tap a stock to open its chart: buy support in green (the zone where the price bounced several times), invalidation as a red dashed line. Drag or scroll on the price scale to zoom prices, double-tap it to reset.
   Research only, Bastion buys nothing, this is not financial advice. · Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.</footer>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
-<script src="top10.js?v=21"></script>
+<script src="top10.js?v=22"></script>
 </body>
 </html>

@@ -43,6 +43,7 @@ _ISSUE_RE = re.compile(r"\b(outcome a|outcome b|issue a|issue b)\b", re.I)
 def question(t, nom, cours, zone_bas, devise=""):
     """Les deux issues, l'échéance et la règle vérifiable (valeurs réglables par variables d'environnement)."""
     cible = round(cours * (1 + GAIN / 100), 2)
+    zone_bas = round(zone_bas, 2) if isinstance(zone_bas, (int, float)) else zone_bas
     a = (f"A: within {HORIZON} from today, {nom} ({t}) closes at or above {cible} {devise} (+{GAIN:.0f}% from {cours}) "
          f"before it has {SEMAINES} consecutive weekly closes below its support zone (below {zone_bas}).")
     b = f"B: anything else (it closes {SEMAINES} weeks in a row below {zone_bas} first, or never reaches {cible} within {HORIZON})."
@@ -62,7 +63,8 @@ def faits(fiche, dossier):
         f"sector ETF {d.get('secteur_etf')} {d.get('secteur_meme_periode_pct')}%.")
     z = d.get("support_sous_le_cours") or {}
     if z:
-        add(f"Support zone {z.get('bas')}-{z.get('haut')}, touched {z.get('touches')} times ({z.get('touches_hebdo')} on weekly bars), "
+        r2 = lambda v: round(v, 2) if isinstance(v, (int, float)) else v
+        add(f"Support zone {r2(z.get('bas'))}-{r2(z.get('haut'))}, touched {z.get('touches')} times ({z.get('touches_hebdo')} on weekly bars), "
             f"price {d.get('distance_support_pct')}% above it.")
     add(f"200-day moving average {d.get('mm200')} (price {d.get('cours_vs_mm200_pct')}% from it).")
     s = d.get("signal_rebond") or {}
