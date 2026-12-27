@@ -65,6 +65,25 @@ def compact(d, pire):
             "prochains_resultats_yahoo": d.get("prochains_resultats")}
 
 
+def page_classer(listes, compacts):
+    """Évalue chaque finaliste avec Page, puis trie « passe » et « très proche » chacun par P(A) décroissante.
+    Un échec sur un titre le laisse à sa place, sans note."""
+    from qdip import page
+    usage = []
+    for k in ("passe", "tres_proche"):
+        for x in listes.get(k, []):
+            try:
+                x["page"] = page.evaluer(x, compacts.get(x.get("ticker")))
+                usage += x["page"].pop("usage", [])
+                print(f"page: {x.get('ticker')} P(A)={x['page']['p_a']:.0%} écart={x['page']['ecart']}")
+            except Exception as e:
+                print(f"page: {x.get('ticker')} non évalué ({e})")
+        listes[k] = sorted(listes.get(k, []), key=lambda x: -((x.get("page") or {}).get("p_a") or 0))
+    tot = {"appels": len(usage), "in": sum(u["in"] for u in usage), "out": sum(u["out"] for u in usage),
+           "usd": round(page.cout_usd(usage), 3)}
+    return listes, tot
+
+
 def cmd_top():
     """Scan complet (comme suivi), puis Claude classe le Top 10 du jour et écrit le rapport."""
     from qdip import analyste
@@ -103,6 +122,11 @@ def cmd_top():
                "positions": positions, "candidats": [compact(d, pire_que_marche(d)) for d in candidats],
                "ecartes_technique": ecartes, "cours_indisponibles": scan.get("indisponibles", [])}
     rapport, listes, usage = analyste.top(payload)
+    # Page (27.12, demande de Raphael) : la « dette d'hypothèses » départage les finalistes, sans jamais repêcher
+    # un titre écarté par les règles. Méthode en test ; PAGE=0 la coupe.
+    if listes and os.environ.get("PAGE", "1") != "0":
+        listes, usage_page = page_classer(listes, {d["ticker"]: compact(d, pire_que_marche(d)) for d in candidats})
+        usage = dict(usage or {}, page=usage_page)
     # liste affichée dans l'app = « passe » puis « très proche », sans remplissage (comme le prompt)
     avant = set(payload["precedents"]["passe"]) | set(payload["precedents"]["tres_proche"])
     if listes:

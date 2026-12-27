@@ -1,0 +1,52 @@
+import json
+import math
+import unittest
+
+from qdip import page
+
+FICHE = {"ticker": "AXP", "nom": "American Express", "pourquoi_baisse": "Credit worries.",
+         "criteres": [{"critere": "Quality", "ok": True, "detail": "Strong brand"}],
+         "signal": {"declenche": False, "detail": "no reversal yet"}, "prochains_resultats": "2027-01-23",
+         "niveaux": {"invalidation": 240}}
+DOS = {"cours": 280.0, "devise": "USD", "date_cours": "2026-12-24", "plus_haut_52s": 350,
+       "support_sous_le_cours": {"bas": 250, "haut": 262, "touches": 4, "touches_hebdo": 2}}
+
+
+class TestPage(unittest.TestCase):
+    def test_formule_et_bornes(self):
+        self.assertAlmostEqual(page.p_a(0), 0.5)
+        self.assertAlmostEqual(page.p_a(4), 1 / (1 + math.exp(-0.6)))
+        self.assertEqual(page.p_a(50), 0.8)
+        self.assertEqual(page.p_a(-50), 0.2)
+
+    def test_question_et_faits(self):
+        a, b = page.question("AXP", "American Express", 280.0, 250, "USD")
+        self.assertIn("322.0", a)
+        self.assertIn("3 consecutive weekly closes below", a)
+        fx = page.faits(FICHE, DOS)
+        self.assertTrue(fx[0].startswith("1. Last close 280.0"))
+        self.assertTrue(any("Quality: met" in f for f in fx))
+
+    def test_lire_refuse_invention_sans_note(self):
+        with self.assertRaises(ValueError):
+            page.lire(json.dumps({"affirmations": [{"texte": "x", "type": "H", "invraisemblance": 0}]}))
+
+    def test_evaluer_avec_faux_appels(self):
+        def call(model, system, user, schema=None):
+            u = {"in": 100, "out": 50, "model": model}
+            if schema is None:  # narrateur : on renvoie un récit marqué par l'issue
+                return ("story-" + ("A" if "outcome A happened" in system else "B"), u)
+            # vérificateur : le récit A a 1 invention banale, le B 2 inventions fortes
+            h = [1] if "story-A" in user else [3, 3]
+            return json.dumps({"affirmations": [{"texte": f"claim {i}", "type": "H", "invraisemblance": v, "justification": ""}
+                                                for i, v in enumerate(h)]}), u
+        r = page.evaluer(FICHE, DOS, call=call, n=3, seed=1)
+        self.assertEqual((r["dette_a"], r["dette_b"], r["ecart"]), (1.0, 6.0, 5.0))
+        self.assertAlmostEqual(r["p_a"], round(1 / (1 + math.exp(-0.75)), 4))
+        self.assertTrue(r["meme_sens"])
+        self.assertEqual(len(r["usage"]), 12)
+        self.assertLess(page.cout_usd(r["usage"]), 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()

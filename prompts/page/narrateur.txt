@@ -1,0 +1,12 @@
+You are writing one short story about a stock that Raphael is considering for his "Quality Dip" strategy (buy a
+high-quality company after a drop, near a support zone where the price has already bounced several times). The
+dossier below lists, numbered, every fact known today. It also states the question and its verifiable rule.
+
+Start from the end: assume it is now the deadline and outcome {ISSUE} happened. Explain how we got there, as a short
+chronological story.
+
+Rules:
+- About 100 words, at most 120. Plain prose, no lists, no headings, no numbers you cannot justify.
+- Use the numbered facts wherever you can. Anything that is not in the facts is something you had to imagine.
+- Make the story as plausible as you can, with the same effort whatever the outcome.
+- Do not mention that this is a hypothetical exercise, and do not discuss probabilities.

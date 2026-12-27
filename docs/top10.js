@@ -56,7 +56,7 @@ function rowHTML(x, r) {
     <td class="bar hide-s hide-l"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
     <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
     <td class="n vh">${versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + "%"}</td>
-    <td class="vd hide-s">${vd(x)}${x.resultats_14j ? ` <span class="v rs" title="Earnings within 2 weeks: no buying before">earnings</span>` : ""}</td>
+    <td class="vd hide-s">${vd(x)}${x.page ? ` <span class="pa" title="Page: P(A), method in test">${Math.round(x.page.p_a * 100)}%</span>` : ""}${x.resultats_14j ? ` <span class="v rs" title="Earnings within 2 weeks: no buying before">earnings</span>` : ""}</td>
     <td class="n st2 ${ST[r?.statut] || ""} hide-s hide-l">${esc(r?.statut || "")}</td>
   </tr>`;
 }
@@ -76,6 +76,22 @@ function listHTML(list) {
       ${rej.map(e => `<div><b>${esc(e.nom || e.ticker)}</b> <span class="tk">${esc(e.ticker || "")}</span> ${esc(e.raison || "")}</div>`).join("")}</details>` : ""}
     ${(TOP?.listes?.sources || []).length ? `<details class="rej"><summary><span class="amb">4)</span> Sources · ${TOP.listes.sources.length}</summary>
       ${TOP.listes.sources.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titre || x.url)}</a></div>`).join("")}</details>` : ""}`;
+}
+
+// Page : « dette d'hypothèses » (méthode en test, 0.15 pas encore calibré)
+function pageHTML(p) {
+  if (!p) return "";
+  const li = a => a.length ? `<ul>${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : " none";
+  return `<div class="why page"><span class="amb">Page · in test</span>
+    <b class="amb">P(A) ${Math.round(p.p_a * 100)}%</b> · debt A ${fx(p.dette_a, 1)} · debt B ${fx(p.dette_b, 1)} · gap ${p.ecart > 0 ? "+" : ""}${fx(p.ecart, 1)} ·
+    ${p.meme_sens ? "the 3 draws agree" : "the 3 draws disagree, low confidence"}
+    <div class="q">${esc(p.question?.A || "")}</div>
+    <details><summary>Strongest inventions and facts</summary>
+      <div><span class="amb">If A</span>${li(p.inventions_a || [])}</div>
+      <div><span class="amb">If B</span>${li(p.inventions_b || [])}</div>
+      <div class="q">P(A) = 1/(1+e^(−0.15×gap)), kept between 20% and 80%. Computed from the stories' invented assumptions, not guessed. 0.15 is a starting value, not yet calibrated on real outcomes.</div>
+      <ol class="fx">${(p.faits || []).map(f => `<li>${esc(f.replace(/^\d+\.\s*/, ""))}</li>`).join("")}</ol>
+    </details></div>`;
 }
 
 function detailHTML(x, r) {
@@ -104,6 +120,7 @@ function detailHTML(x, r) {
     ${x.pourquoi_baisse ? `<div class="why"><span class="amb">Why it dropped</span> ${esc(x.pourquoi_baisse)}</div>` : ""}
     ${(x.criteres || []).length ? `<div class="crit"><div class="ct amb">Criteria</div>${x.criteres.map(c =>
       `<div class="cr"><i class="${c.ok === true ? "up" : c.ok === false ? "dn" : "amb"}">${c.ok === true ? "✓" : c.ok === false ? "✗" : "?"}</i><b>${esc(c.critere)}</b><span>${esc(c.detail || (c.ok == null ? "not found" : ""))}</span></div>`).join("")}</div>` : ""}
+    ${pageHTML(x.page)}
     ${x.bloque ? `<div class="why"><span class="amb">Blocking</span> ${esc(x.bloque)}</div>` : ""}
     ${x.signal ? `<div class="why"><span class="amb">Entry signal</span> <b class="${x.signal.declenche ? "up" : "dn"}">${x.signal.declenche ? "Triggered" : "Not yet"}</b> · ${esc(x.signal.detail || "")}</div>` : ""}
     ${x.niveaux && (x.niveaux.declencheur != null || x.niveaux.support) ? `<div class="why"><span class="amb">Key levels</span>
