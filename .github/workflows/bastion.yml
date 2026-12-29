@@ -8,7 +8,7 @@ on:
       mode:
         description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA, build = reconstruire le site sans alertes, page_en = mettre en anglais les textes de Page du dernier scan"
         type: choice
-        options: [top, suivi, build, page_en]
+        options: [top, suivi, build, page_en, page_rerun]
         default: top
   push:
     branches: [main]

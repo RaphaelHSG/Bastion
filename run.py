@@ -75,7 +75,8 @@ def page_classer(listes, compacts):
             try:
                 x["page"] = page.evaluer(x, compacts.get(x.get("ticker")))
                 usage += x["page"].pop("usage", [])
-                print(f"page: {x.get('ticker')} P(A)={x['page']['p_a']:.0%} écart={x['page']['ecart']}")
+                print(f"page: {x.get('ticker')} P(A)={x['page']['p_a']:.0%} écart={x['page']['ecart']}"
+                      + (f" ({len(x['page']['problemes'])} réponses refaites ou écartées)" if x["page"].get("problemes") else ""))
             except Exception as e:
                 print(f"page: {x.get('ticker')} non évalué ({e})")
     listes = page_decide(listes)
@@ -102,6 +103,21 @@ def page_decide(listes):
     listes["tres_proche"] = [x for x in tous if x not in listes["passe"]]
     listes["page_seuil"] = PAGE_SEUIL
     return listes
+
+
+def cmd_page_rerun():
+    """Refait Page sur les finalistes du dernier rapport qui n'ont pas de résultat (sans refaire le scan Claude)."""
+    reps = sorted((DATA / "rapports").glob("*.json"))
+    rec = load(reps[-1], {})
+    L = rec.get("listes") or {}
+    compacts = {d["ticker"]: compact(d, None) for d in rec.get("dossiers", [])}
+    manque = {k: [x for x in L.get(k, []) if not x.get("page")] for k in ("passe", "tres_proche")}
+    _, u = page_classer(manque, compacts)
+    print("page_rerun:", u)
+    rec["usage"] = dict(rec.get("usage") or {}, page_rerun=u)
+    save(reps[-1], rec)
+    cmd_page_seuil()
+    cmd_build()
 
 
 def cmd_page_seuil():
@@ -474,4 +490,4 @@ if __name__ == "__main__":
     if mode == "top" and not os.environ.get("ANTHROPIC_API_KEY"):
         print("Pas de clé ANTHROPIC_API_KEY / CLAUDE_API : scan sans IA uniquement (pas de Top 10).")
         mode = "suivi"
-    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build, "page_en": cmd_page_en, "page_seuil": cmd_page_seuil}[mode]()
+    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build, "page_en": cmd_page_en, "page_seuil": cmd_page_seuil, "page_rerun": cmd_page_rerun}[mode]()

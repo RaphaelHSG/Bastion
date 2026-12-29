@@ -101,7 +101,7 @@ def lire(text):
         inv = a.get("invraisemblance")
         if t == "H" and (isinstance(inv, bool) or not isinstance(inv, int) or not 1 <= inv <= 3):
             raise ValueError("invraisemblance")
-        if not str(a.get("texte", "")).strip() or len(str(a.get("texte", "")).strip()) < 4:
+        if not str(a.get("texte", "")).strip() or len(str(a.get("texte", "")).strip()) < 2:
             raise ValueError("affirmation vide")
         out.append({"texte": a.get("texte", ""), "type": t, "invraisemblance": inv if t == "H" else 0})
     # un récit de ~100 mots contient toujours plusieurs affirmations ; une liste de 0-2 est une réponse cassée
@@ -113,7 +113,7 @@ def lire(text):
 
 def valide(r):
     affs = r.get("affirmations") or []
-    return len(affs) >= 3 and all(len(str(a.get("texte", "")).strip()) >= 4 for a in affs)
+    return len(affs) >= 3 and all(len(str(a.get("texte", "")).strip()) >= 2 for a in affs)
 
 
 def recalculer(res):
@@ -192,37 +192,48 @@ def evaluer(fiche, dossier, call=appel, n=None, seed=None):
     rng.shuffle(jobs)
     usage = []
 
+    raisons = []
+
     def narrer(j):
         issue, _ = j
-        txt, u = call(NARRATEUR, sys_n.replace("{ISSUE}", issue), base)
-        usage.append(u)
+        txt = ""
+        for _ in range(3):  # un récit d'une poignée de mots est une réponse cassée : on le redemande
+            txt, u = call(NARRATEUR, sys_n.replace("{ISSUE}", issue), base)
+            usage.append(u)
+            if len(txt.split()) >= 40:
+                break
+            raisons.append(f"narrateur {issue}: {len(txt.split())} mots")
         return tronquer(txt)
 
     def verifier(texte):
         user = base + "\n\nStory to check:\n" + neutraliser(texte)
-        for _ in range(2):
+        for _ in range(3):
             try:
                 txt, u = call(VERIFICATEUR, sys_v, user, SCHEMA)
                 usage.append(u)
                 return lire(txt)
-            except (ValueError, KeyError, json.JSONDecodeError):
-                continue
-        raise RuntimeError("vérificateur : JSON invalide deux fois")
+            except (ValueError, KeyError, json.JSONDecodeError) as e:
+                raisons.append(f"vérificateur: {e}")
+        return None  # ce récit sera écarté du calcul, pas tout le titre
 
     with ThreadPoolExecutor(max_workers=6) as ex:
         recits = dict(zip(jobs, ex.map(narrer, jobs)))
         ordre = list(recits)
         rng.shuffle(ordre)
         affs = dict(zip(ordre, ex.map(lambda j: verifier(recits[j]), ordre)))
-    dA = [dette(affs[(issue, k)]) for (issue, k) in affs if issue == "A"]
-    dB = [dette(affs[(issue, k)]) for (issue, k) in affs if issue == "B"]
-    mA, mB = statistics.fmean(dA), statistics.fmean(dB)
-    ecart = mB - mA
-    paires = [dette(affs[("B", k)]) - dette(affs[("A", k)]) for k in range(n)]
-    meme_sens = all(x > 0 for x in paires) or all(x < 0 for x in paires) or all(x == 0 for x in paires)
+    res = {"version": VERSION, "question": {"A": a, "B": b}, "faits": fx,
+           "recits": [{"issue": i, "tirage": k, "texte": recits[(i, k)], "dette": dette(affs[(i, k)] or []),
+                       "affirmations": affs[(i, k)] or []} for (i, k) in sorted(recits)],
+           "parametres": {"b1": B1, "bornes": BORNES, "n": n, "gain_pct": GAIN, "horizon": HORIZON, "semaines": SEMAINES,
+                          "narrateur": NARRATEUR, "verificateur": VERIFICATEUR},
+           "problemes": raisons, "usage": usage}
+    ok = [r for r in res["recits"] if valide(r)]
+    if sum(r["issue"] == "A" for r in ok) < 2 or sum(r["issue"] == "B" for r in ok) < 2:
+        raise RuntimeError("moins de 2 récits valides d'un côté (" + "; ".join(raisons[:4]) + ")")
+    recalculer(res)
 
     def fortes(issue, k=3):
-        hs = sorted((x for (i, _), L in affs.items() if i == issue for x in L if x["type"] == "H"), key=lambda x: -x["invraisemblance"])
+        hs = sorted((x for r in ok if r["issue"] == issue for x in r["affirmations"] if x["type"] == "H"), key=lambda x: -x["invraisemblance"])
         out, vu = [], set()
         for x in hs:
             cle = re.sub(r"\W+", " ", x["texte"].lower()).strip()
@@ -233,16 +244,8 @@ def evaluer(fiche, dossier, call=appel, n=None, seed=None):
                 break
         return out
 
-    p = p_a(ecart)
-    return {"version": VERSION, "question": {"A": a, "B": b}, "faits": fx,
-            "p_a": round(p, 4), "dette_a": round(mA, 2), "dette_b": round(mB, 2), "ecart": round(ecart, 2),
-            "ecarts_par_tirage": paires, "meme_sens": meme_sens,
-            "inventions_a": fortes("A"), "inventions_b": fortes("B"),
-            "recits": [{"issue": i, "tirage": k, "texte": recits[(i, k)], "dette": dette(affs[(i, k)]),
-                        "affirmations": affs[(i, k)]} for (i, k) in sorted(recits)],
-            "parametres": {"b1": B1, "bornes": BORNES, "n": n, "gain_pct": GAIN, "horizon": HORIZON, "semaines": SEMAINES,
-                           "narrateur": NARRATEUR, "verificateur": VERIFICATEUR},
-            "usage": usage}
+    res["inventions_a"], res["inventions_b"] = fortes("A"), fortes("B")
+    return res
 
 
 TRAD_SCHEMA = {"type": "object", "properties": {"en": {"type": "array", "items": {"type": "string"}}},

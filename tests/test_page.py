@@ -37,7 +37,7 @@ class TestPage(unittest.TestCase):
         def call(model, system, user, schema=None):
             u = {"in": 100, "out": 50, "model": model}
             if schema is None:  # narrateur : on renvoie un récit marqué par l'issue
-                return ("story-" + ("A" if "outcome A happened" in system else "B"), u)
+                return ("story-" + ("A" if "outcome A happened" in system else "B") + " word" * 45, u)
             # vérificateur : le récit A a 1 invention banale, le B 2 inventions fortes
             h = [1, 0, 0] if "story-A" in user else [3, 3, 0]
             return json.dumps({"affirmations": [{"texte": f"claim {i}", "type": "H" if v else "F", "invraisemblance": v, "justification": ""}
