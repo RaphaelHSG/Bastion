@@ -341,3 +341,9 @@ function tape(scan) {
   trk.addEventListener("click", e => { const q = e.target.closest(".q.t10"); if (q) location.hash = "t/" + encodeURIComponent(q.dataset.t); });
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+// l'app d'accueil iPad/iPhone reste en mémoire : au retour, si la page a plus de 10 minutes, on recharge les données
+const PG_LOADED = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - PG_LOADED > 10 * 60 * 1000) location.reload();
+});
