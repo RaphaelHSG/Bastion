@@ -50,3 +50,14 @@ class TestPage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTraduire(unittest.TestCase):
+    def test_garde_les_chiffres(self):
+        res = {"recits": [{"texte": "Le titre monte", "affirmations": [{"texte": "Le titre monte", "type": "H", "invraisemblance": 2}]}],
+               "inventions_a": ["Le titre monte"], "inventions_b": [], "p_a": 0.6, "ecart": 2.0}
+        call = lambda m, s, u, sc=None: (json.dumps({"en": ["The stock rises"]}), {})
+        r = page.traduire(res, call=call)
+        self.assertEqual(r["recits"][0]["affirmations"][0]["texte"], "The stock rises")
+        self.assertEqual(r["inventions_a"], ["The stock rises"])
+        self.assertEqual((r["p_a"], r["ecart"]), (0.6, 2.0))

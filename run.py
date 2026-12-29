@@ -84,6 +84,25 @@ def page_classer(listes, compacts):
     return listes, tot
 
 
+def cmd_page_en():
+    """Met en anglais les textes de Page du dernier rapport (sans rien recalculer), puis republie le site."""
+    from qdip import page
+    reps = sorted((DATA / "rapports").glob("*.json"))
+    if not reps:
+        return
+    rec = load(reps[-1], {})
+    for k in ("passe", "tres_proche", "top10"):
+        for x in (rec.get("listes") or {}).get(k, []):
+            if x.get("page"):
+                x["page"] = page.traduire(x["page"])
+                print(f"page_en: {x.get('ticker')} ({k})")
+    save(reps[-1], rec)
+    w = load(DATA / "watchlist.json", {})
+    if w.get("date") == rec.get("date"):
+        save(DATA / "watchlist.json", {"date": rec["date"], **{k: rec["listes"].get(k, []) for k in ("top10", "passe", "tres_proche", "ecartes")}})
+    cmd_build()
+
+
 def cmd_top():
     """Scan complet (comme suivi), puis Claude classe le Top 10 du jour et écrit le rapport."""
     from qdip import analyste
@@ -408,4 +427,4 @@ if __name__ == "__main__":
     if mode == "top" and not os.environ.get("ANTHROPIC_API_KEY"):
         print("Pas de clé ANTHROPIC_API_KEY / CLAUDE_API : scan sans IA uniquement (pas de Top 10).")
         mode = "suivi"
-    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build}[mode]()
+    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build, "page_en": cmd_page_en}[mode]()

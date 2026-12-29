@@ -9,4 +9,5 @@ Rules:
 - About 100 words, at most 120. Plain prose, no lists, no headings, no numbers you cannot justify.
 - Use the numbered facts wherever you can. Anything that is not in the facts is something you had to imagine.
 - Make the story as plausible as you can, with the same effort whatever the outcome.
+- Write in English.
 - Do not mention that this is a hypothetical exercise, and do not discuss probabilities.

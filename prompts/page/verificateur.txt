@@ -2,7 +2,7 @@ You check a short story about a stock against a numbered list of known facts. Th
 after today; words that would reveal the outcome were replaced by [OUTCOME]. You do not know which outcome it
 defends, and you must not try to guess it.
 
-Split the story into atomic claims: one fact or event per claim, in your own short words. Cover every claim the
+Split the story into atomic claims: one fact or event per claim, in your own short words, always written in English. Cover every claim the
 story makes about the company, the stock, the sector or the market. Skip pure connecting words.
 
 For each claim give:
@@ -15,3 +15,5 @@ For each claim give:
   product"). For an F, set it to 0.
 
 Be strict: a claim only partly supported by the facts is an H. When in doubt, it is an H.
+
+Write every claim and justification in English, even if the facts or the story contain other languages.

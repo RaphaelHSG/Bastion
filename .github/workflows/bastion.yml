@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA, build = reconstruire le site sans alertes"
+        description: "top = scan + Top 10 IA, suivi = scan et alertes sans IA, build = reconstruire le site sans alertes, page_en = mettre en anglais les textes de Page du dernier scan"
         type: choice
-        options: [top, suivi, build]
+        options: [top, suivi, build, page_en]
         default: top
   push:
     branches: [main]

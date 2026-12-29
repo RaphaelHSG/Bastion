@@ -212,3 +212,34 @@ def evaluer(fiche, dossier, call=appel, n=None, seed=None):
             "parametres": {"b1": B1, "bornes": BORNES, "n": n, "gain_pct": GAIN, "horizon": HORIZON, "semaines": SEMAINES,
                            "narrateur": NARRATEUR, "verificateur": VERIFICATEUR},
             "usage": usage}
+
+
+TRAD_SCHEMA = {"type": "object", "properties": {"en": {"type": "array", "items": {"type": "string"}}},
+               "required": ["en"], "additionalProperties": False}
+
+
+def traduire(page_res, call=appel):
+    """Met en anglais les textes d'un passage déjà fait (affirmations, inventions, récits), sans rien recalculer :
+    dettes, écart et P(A) restent identiques. Sert à corriger les passages écrits en français avant le 29.12."""
+    textes = []
+    for r in page_res.get("recits", []):
+        textes.append(r["texte"])
+        textes += [a["texte"] for a in r.get("affirmations", [])]
+    textes += page_res.get("inventions_a", []) + page_res.get("inventions_b", [])
+    uniques = list(dict.fromkeys(textes))
+    if not uniques:
+        return page_res
+    txt, _ = call(VERIFICATEUR, "Translate each string into plain English. Keep numbers, tickers and names exactly. "
+                  "If a string is already in English, return it unchanged. Return the list in the same order, same length.",
+                  json.dumps(uniques, ensure_ascii=False), TRAD_SCHEMA)
+    en = json.loads(txt)["en"]
+    if len(en) != len(uniques):
+        raise RuntimeError("traduction : longueur différente")
+    m = dict(zip(uniques, en))
+    for r in page_res.get("recits", []):
+        r["texte"] = m.get(r["texte"], r["texte"])
+        for a in r.get("affirmations", []):
+            a["texte"] = m.get(a["texte"], a["texte"])
+    for k in ("inventions_a", "inventions_b"):
+        page_res[k] = [m.get(t, t) for t in page_res.get(k, [])]
+    return page_res
