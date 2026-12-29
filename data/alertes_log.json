@@ -1,59 +1,45 @@
 [
  {
   "date": "2026-12-29",
-  "ticker": "RACE",
-  "nom": "Ferrari",
-  "type": "approche",
-  "texte": "À 1.75 % de la zone 400.41-406.70 (6 touches)."
+  "ticker": "CFR.SW",
+  "nom": "Richemont (Cartier)",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 164.14-166.27 (3 touches). Pas encore de signal de rebond."
+ },
+ {
+  "date": "2026-12-29",
+  "ticker": "ULVR.L",
+  "nom": "Unilever (Dove, Magnum)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 86 · zone 4815.72-4971.05"
  },
  {
   "date": "2026-12-29",
   "ticker": "AXP",
   "nom": "American Express",
   "type": "approche",
-  "texte": "À 1.82 % de la zone 296.28-301.28 (9 touches)."
+  "texte": "À 1.31 % de la zone 296.28-301.28 (9 touches)."
  },
  {
   "date": "2026-12-29",
-  "ticker": "9983.T",
-  "nom": "Fast Retailing (Uniqlo)",
+  "ticker": "EL",
+  "nom": "Estée Lauder",
   "type": "statut_In Zone",
-  "texte": "In Zone · score 73 · zone 74280.00-75259.11"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "BMW.DE",
-  "nom": "BMW",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 75 · zone 58.32-59.30"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "MBG.DE",
-  "nom": "Mercedes-Benz",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 75 · zone 37.09-37.66"
+  "texte": "In Zone · score 60 · zone 98.79-100.60"
  },
  {
   "date": "2026-12-29",
   "ticker": "RL",
   "nom": "Ralph Lauren",
-  "type": "approche",
-  "texte": "À 2.84 % de la zone 363.17-373.06 (10 touches)."
- },
- {
-  "date": "2026-12-29",
-  "ticker": "SAP.DE",
-  "nom": "SAP (business software)",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 61 · zone 184.78-187.94"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "6861.T",
-  "nom": "Keyence (industrial sensors)",
   "type": "statut_In Zone",
-  "texte": "In Zone · score 64 · zone 15476.00-15845.00"
+  "texte": "In Zone · score 92 · zone 363.17-373.06"
+ },
+ {
+  "date": "2026-12-29",
+  "ticker": "KNIN.SW",
+  "nom": "Kuehne+Nagel (global logistics)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 77 · zone 213.40-216.95"
  },
  {
   "date": "2026-12-26",
