@@ -8,38 +8,24 @@
  },
  {
   "date": "2026-12-29",
-  "ticker": "ULVR.L",
-  "nom": "Unilever (Dove, Magnum)",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 86 · zone 4815.72-4971.05"
+  "ticker": "NFLX",
+  "nom": "Netflix",
+  "type": "statut_In Zone",
+  "texte": "In Zone · score 68 · zone 61.39-62.64"
  },
  {
   "date": "2026-12-29",
   "ticker": "AXP",
   "nom": "American Express",
   "type": "approche",
-  "texte": "À 1.31 % de la zone 296.28-301.28 (9 touches)."
+  "texte": "À 1.51 % de la zone 296.28-301.28 (9 touches)."
  },
  {
   "date": "2026-12-29",
-  "ticker": "EL",
-  "nom": "Estée Lauder",
+  "ticker": "MCD",
+  "nom": "McDonald's",
   "type": "statut_In Zone",
-  "texte": "In Zone · score 60 · zone 98.79-100.60"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "RL",
-  "nom": "Ralph Lauren",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 92 · zone 363.17-373.06"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "KNIN.SW",
-  "nom": "Kuehne+Nagel (global logistics)",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 77 · zone 213.40-216.95"
+  "texte": "In Zone · score 81 · zone 288.88-292.26"
  },
  {
   "date": "2026-12-26",
