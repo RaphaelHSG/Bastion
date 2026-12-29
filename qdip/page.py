@@ -101,8 +101,39 @@ def lire(text):
         inv = a.get("invraisemblance")
         if t == "H" and (isinstance(inv, bool) or not isinstance(inv, int) or not 1 <= inv <= 3):
             raise ValueError("invraisemblance")
+        if not str(a.get("texte", "")).strip() or len(str(a.get("texte", "")).strip()) < 4:
+            raise ValueError("affirmation vide")
         out.append({"texte": a.get("texte", ""), "type": t, "invraisemblance": inv if t == "H" else 0})
+    # un récit de ~100 mots contient toujours plusieurs affirmations ; une liste de 0-2 est une réponse cassée
+    # (vu le 29.12 : « x » seul, dette 0, qui gonflait P(A))
+    if len(out) < 3:
+        raise ValueError("trop peu d'affirmations")
     return out
+
+
+def valide(r):
+    affs = r.get("affirmations") or []
+    return len(affs) >= 3 and all(len(str(a.get("texte", "")).strip()) >= 4 for a in affs)
+
+
+def recalculer(res):
+    """Recalcule dettes, écart et P(A) en écartant les récits dont la vérification est cassée (passages d'avant le 30.12)."""
+    R = res.get("recits") or []
+    ok = [r for r in R if valide(r)]
+    dA = [r["dette"] for r in ok if r["issue"] == "A"]
+    dB = [r["dette"] for r in ok if r["issue"] == "B"]
+    if not dA or not dB:
+        return None
+    mA, mB = statistics.fmean(dA), statistics.fmean(dB)
+    paires = [next(r["dette"] for r in ok if r["issue"] == "B" and r["tirage"] == k) - next(r["dette"] for r in ok if r["issue"] == "A" and r["tirage"] == k)
+              for k in sorted({r["tirage"] for r in ok}) if sum(1 for r in ok if r["tirage"] == k) == 2]
+    ecart = mB - mA
+    res.update({"dette_a": round(mA, 2), "dette_b": round(mB, 2), "ecart": round(ecart, 2), "p_a": round(p_a(ecart), 4),
+                "ecarts_par_tirage": paires, "meme_sens": bool(paires) and (all(x > 0 for x in paires) or all(x < 0 for x in paires)),
+                "recits_ecartes": len(R) - len(ok)})
+    for r in R:
+        r["exclu"] = not valide(r)
+    return res
 
 
 def neutraliser(texte):

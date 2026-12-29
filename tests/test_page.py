@@ -29,7 +29,9 @@ class TestPage(unittest.TestCase):
 
     def test_lire_refuse_invention_sans_note(self):
         with self.assertRaises(ValueError):
-            page.lire(json.dumps({"affirmations": [{"texte": "x", "type": "H", "invraisemblance": 0}]}))
+            page.lire(json.dumps({"affirmations": [{"texte": "abcd", "type": "H", "invraisemblance": 0}]}))
+        with self.assertRaises(ValueError):  # réponse cassée du 29.12
+            page.lire(json.dumps({"affirmations": [{"texte": "x", "type": "F", "invraisemblance": 0}]}))
 
     def test_evaluer_avec_faux_appels(self):
         def call(model, system, user, schema=None):
@@ -37,8 +39,8 @@ class TestPage(unittest.TestCase):
             if schema is None:  # narrateur : on renvoie un récit marqué par l'issue
                 return ("story-" + ("A" if "outcome A happened" in system else "B"), u)
             # vérificateur : le récit A a 1 invention banale, le B 2 inventions fortes
-            h = [1] if "story-A" in user else [3, 3]
-            return json.dumps({"affirmations": [{"texte": f"claim {i}", "type": "H", "invraisemblance": v, "justification": ""}
+            h = [1, 0, 0] if "story-A" in user else [3, 3, 0]
+            return json.dumps({"affirmations": [{"texte": f"claim {i}", "type": "H" if v else "F", "invraisemblance": v, "justification": ""}
                                                 for i, v in enumerate(h)]}), u
         r = page.evaluer(FICHE, DOS, call=call, n=3, seed=1)
         self.assertEqual((r["dette_a"], r["dette_b"], r["ecart"]), (1.0, 6.0, 5.0))

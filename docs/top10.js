@@ -56,7 +56,7 @@ function rowHTML(x, r) {
     <td class="bar hide-s hide-l"><i class="${cls}" style="height:${Math.max(8, bar)}%"></i></td>
     <td class="n ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(v, 2) + "%"}</td>
     <td class="n vh">${versHaut(r) == null ? "–" : "+" + fx(versHaut(r), 1) + "%"}</td>
-    <td class="vd hide-s">${vd(x)}${x.page ? ` <span class="pa" title="Page: P(A), method in test">${Math.round(x.page.p_a * 100)}%</span>` : ""}${x.resultats_14j ? ` <span class="v rs" title="Earnings within 2 weeks: no buying before">earnings</span>` : ""}</td>
+    <td class="vd hide-s">${vd(x)}${x.page ? ` <span class="pa" title="Page: P(A), method in test">${Math.round(x.page.p_a * 100)}%</span>` : (TOP?.listes?.page_seuil != null ? ` <span class="pa" title="Not judged by Page">n/j</span>` : "")}${x.resultats_14j ? ` <span class="v rs" title="Earnings within 2 weeks: no buying before">earnings</span>` : ""}</td>
     <td class="n st2 ${ST[r?.statut] || ""} hide-s hide-l">${esc(r?.statut || "")}</td>
   </tr>`;
 }
@@ -69,13 +69,26 @@ function listHTML(list) {
   const pass = list.filter(x => (x.verdict || "").startsWith("passe")), close = list.filter(x => (x.verdict || "").startsWith("très"));
   const tech = list.filter(x => !x.verdict);
   const body = tech.length ? tech.map(y => rowHTML(y, BYT[y.ticker])).join("")
-    : grp(1, "Pass", pass, "No stock passes every criterion today.") + grp(2, "Close", close, "None.");
+    : grp(1, "Pass", pass, "No finalist reaches Page's threshold today.") + grp(2, "Close", close, "None.");
   const rej = (TOP?.listes?.ecartes || []);
   return `<div class="wl"><table>${head}<tbody>${body}</tbody></table></div>
     ${rej.length ? `<details class="rej"><summary><span class="amb">3)</span> Rejected · ${rej.length}</summary>
       ${rej.map(e => `<div><b>${esc(e.nom || e.ticker)}</b> <span class="tk">${esc(e.ticker || "")}</span> ${esc(e.raison || "")}</div>`).join("")}</details>` : ""}
     ${(TOP?.listes?.sources || []).length ? `<details class="rej"><summary><span class="amb">4)</span> Sources · ${TOP.listes.sources.length}</summary>
       ${TOP.listes.sources.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titre || x.url)}</a></div>`).join("")}</details>` : ""}`;
+}
+
+// décision (29.12) : Claude source et vérifie, Page décide Pass (P(A) >= seuil) ou Close ; Pass ne veut pas dire « acheter maintenant »
+function decisionHTML(x) {
+  const p = x.page, th = Math.round((TOP?.listes?.page_seuil ?? 0.6) * 100);
+  const fails = (x.criteres || []).filter(c => c.ok === false).map(c => c.critere);
+  const sig = x.signal ? (x.signal.declenche ? `<b class="up">entry signal triggered</b>` : `<b class="dn">entry signal not triggered yet</b>`) : "";
+  const ear = x.pas_achat_des ? ` · no buying from ${esc(x.pas_achat_des)} (2 weeks before earnings)` : x.resultats_14j ? ` · <b class="dn">earnings within 2 weeks: no buying</b>` : "";
+  const head = !p ? `<b>Close</b> · not judged by Page, so it cannot be a Pass`
+    : `<b class="amb">${(x.verdict || "").startsWith("passe") ? "Pass" : "Close"}</b> · Page P(A) ${Math.round(p.p_a * 100)}% ${p.p_a >= th / 100 ? "≥" : "<"} ${th}% threshold`;
+  return `<div class="why"><span class="amb">Decision</span> ${head}
+    ${fails.length ? `<br><b class="dn">Strategy rule not met: ${esc(fails.join(", "))}</b>` : ""}
+    ${sig || ear ? `<br>${sig}${ear}. Pass does not mean buy now.` : ""}</div>`;
 }
 
 // Page : « dette d'hypothèses » (méthode en test, 0.15 pas encore calibré)
@@ -85,7 +98,7 @@ function pageHTML(p) {
   return `<div class="why page"><span class="amb">Page · in test</span>
     <b class="amb">P(A) ${Math.round(p.p_a * 100)}%</b> · debt A ${fx(p.dette_a, 1)} · debt B ${fx(p.dette_b, 1)} · gap ${p.ecart > 0 ? "+" : ""}${fx(p.ecart, 1)} ·
     ${p.meme_sens ? "the 3 draws agree" : "the 3 draws disagree, low confidence"}
-    <div class="q">${esc(p.question?.A || "")} · <a href="#page">watch Page reason</a></div>
+    <div class="q">${esc(p.question?.A || "")} · <a href="#">watch Page reason</a></div>
     <details><summary>Strongest inventions and facts</summary>
       <div><span class="amb">If A</span>${li(p.inventions_a || [])}</div>
       <div><span class="amb">If B</span>${li(p.inventions_b || [])}</div>
@@ -99,7 +112,7 @@ function detailHTML(x, r) {
   const kv = (k, val, c = "") => `<div class="kv"><span>${k}</span><i></i><b class="${c}">${val}</b></div>`;
   const tkb = String(x.ticker).replace(/\.[A-Z]+$/, ""), mk = (String(x.ticker).match(/\.([A-Z]+)$/) || [, "US"])[1];
   return `<section class="sec">
-    <div class="secbar"><a class="back" href="#">‹ List</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
+    <div class="secbar"><a class="back" href="#list">‹ List</a><span class="amb">${x.rang})</span> <span class="amb">${esc(tkb)} ${esc(mk)} Equity</span>
       <span class="secnm">${esc(x.nom || r?.nom || x.ticker)}</span>
       ${vd(x)}${x.resultats_14j ? ` <span class="v rs">earnings</span>` : ""}</div>
     <div class="quote"><span class="last">${fx(r?.cours)}</span><span class="ch ${cls}">${v == null ? "–" : (v > 0 ? "+" : "") + fx(r?.variation_1j, 2) + "  " + (v > 0 ? "+" : "") + fx(v, 2) + "%"}</span>
@@ -120,6 +133,7 @@ function detailHTML(x, r) {
     ${x.pourquoi_baisse ? `<div class="why"><span class="amb">Why it dropped</span> ${esc(x.pourquoi_baisse)}</div>` : ""}
     ${(x.criteres || []).length ? `<div class="crit"><div class="ct amb">Criteria</div>${x.criteres.map(c =>
       `<div class="cr"><i class="${c.ok === true ? "up" : c.ok === false ? "dn" : "amb"}">${c.ok === true ? "✓" : c.ok === false ? "✗" : "?"}</i><b>${esc(c.critere)}</b><span>${esc(c.detail || (c.ok == null ? "not found" : ""))}</span></div>`).join("")}</div>` : ""}
+    ${decisionHTML(x)}
     ${pageHTML(x.page)}
     ${x.bloque ? `<div class="why"><span class="amb">Blocking</span> ${esc(x.bloque)}</div>` : ""}
     ${x.signal ? `<div class="why"><span class="amb">Entry signal</span> <b class="${x.signal.declenche ? "up" : "dn"}">${x.signal.declenche ? "Triggered" : "Not yet"}</b> · ${esc(x.signal.detail || "")}</div>` : ""}
@@ -236,12 +250,14 @@ function pageLines(x) {
     o(`“${esc(r.texte)}”`, "o q");
     c(`claims = check(story)  <i># blind: the checker does not know the outcome</i>`);
     (r.affirmations || []).forEach(a => o(a.type === "F" ? `<b class="f">fact</b> ${esc(a.texte)}${a.justification ? ` <i>(#${esc(a.justification)})</i>` : ""}` : `<b class="h">+${a.invraisemblance}</b> ${esc(a.texte)}`, a.type === "F" ? "o dim" : "o"));
-    o(`debt ${k}${r.tirage + 1} = <b>${fx(r.dette, 0)}</b>`);
+    o(r.exclu ? `debt ${k}${r.tirage + 1} = <i>left out: the check of this story failed</i>` : `debt ${k}${r.tirage + 1} = <b>${fx(r.dette, 0)}</b>`);
   });
   c(`gap = mean(debt B) − mean(debt A)`);
-  o(`A ${fx(p.dette_a, 1)} · B ${fx(p.dette_b, 1)} · gap <b>${sgn(p.ecart)}</b> · ${p.meme_sens ? "the 3 draws agree" : "the 3 draws disagree, low confidence"}`);
+  o(`A ${fx(p.dette_a, 1)} · B ${fx(p.dette_b, 1)} · gap <b>${sgn(p.ecart)}</b> · ${p.meme_sens ? "the draws agree" : "the draws disagree, low confidence"}${p.recits_ecartes ? ` · ${p.recits_ecartes} story left out` : ""}`);
   c(`p = 1 / (1 + exp(−0.15 × ${fx(p.ecart, 1)}))  <i># kept between 20% and 80%, never adjusted by hand</i>`);
-  o(`<u class="tk" data-t="${t}">${t}</u> <b class="pa2">P(A) ${Math.round(p.p_a * 100)}%</b> · rank ${x.rang} · ${esc(VD[x.verdict] || "")}`);
+  const th = Math.round((TOP?.listes?.page_seuil ?? 0.6) * 100);
+  c(`verdict = "Pass" if p >= ${th}% else "Close"`);
+  o(`<u class="tk" data-t="${t}">${t}</u> <b class="pa2">P(A) ${Math.round(p.p_a * 100)}%</b> → <b class="pa2">${p.p_a >= th / 100 ? "Pass" : "Close"}</b> · rank ${x.rang}`);
   L.push(["gap", ""]);
   return L;
 }
@@ -254,9 +270,9 @@ function pageTabHTML(list) {
     : `<small>FINALISTS</small><div class="pc off"><u>··</u><strong>None yet</strong><p>${fin ? `${fin} finalists, not judged by Page yet` : "no finalist in the last scan"}</p></div>`;
   return `<section id="pgx">
     <div class="pg-hd"><svg class="pg-mk" viewBox="0 0 32 32"><path class="o" d="M4 26h24"/><path class="o" d="M6 20c4 0 5-12 10-12s6 12 10 12"/><circle class="dot" cx="16" cy="8" r="2.4"/></svg>
-      <div><div class="pg-nm">P A G E<i>_</i></div><div class="pg-sub">assumption-debt agent · claude-opus-5-5 · ${ev.length ? `<b>${ev.length}</b> finalists · scan of <b>${esc(TOP?.date || "")}</b>` : "waiting for its first run"} · method in test</div></div></div>
+      <div><div class="pg-nm">P A G E<i>_</i></div><div class="pg-sub">decides Pass (P(A) ≥ ${Math.round((TOP?.listes?.page_seuil ?? 0.6) * 100)}%) or Close · assumption-debt agent · claude-opus-5-5 · ${ev.length ? `<b>${ev.length}</b> finalists · scan of <b>${esc(TOP?.date || "")}</b>` : "waiting for its first run"} · method in test</div></div></div>
     <div class="pg-mid"><div class="pg-log"><div class="pg-lines" id="pglines"></div></div><div class="pg-go">${side}</div></div>
-    <div class="pg-cmd"><label>page ❯</label><span class="hint">replay of the last scan, not live · it ranks finalists, it never rescues a rejected name</span><span class="nx">next scan: weeknights, results in the morning</span></div>
+    <div class="pg-cmd"><label>page ❯</label><span class="hint">replay of the last scan, not live · Claude sources and checks the facts, Page decides Pass or Close · rejected names never reach Page</span><span class="nx">next scan: weeknights, results in the morning</span></div>
   </section>`;
 }
 function pageStart(el) {
@@ -292,10 +308,10 @@ function render() {
   document.getElementById("note").style.display = x ? "none" : "";
   document.getElementById("tape").style.display = x ? "none" : "";
   document.body.classList.toggle("is-detail", !!x);
-  const pg = h === "page";
+  const pg = !x && (h === "" || h === "page");  // 30.12 : l'app s'ouvre sur Page (journal), la liste est en 2)
   document.getElementById("nav-q")?.classList.toggle("on", !pg);
   document.getElementById("nav-p")?.classList.toggle("on", pg);
-  if (pg) { document.getElementById("note").style.display = "none"; document.getElementById("tape").style.display = "none"; }
+  if (pg) document.getElementById("note").style.display = "none";
   if (x) { el.innerHTML = detailHTML(x, BYT[x.ticker]); drawChart(el.querySelector(".chart"), BYT[x.ticker]); }
   else el.innerHTML = pg ? pageTabHTML(LIST) : listHTML(LIST);
   if (!pg) clearInterval(PG_TIMER); else pageStart(el);

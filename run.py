@@ -78,10 +78,49 @@ def page_classer(listes, compacts):
                 print(f"page: {x.get('ticker')} P(A)={x['page']['p_a']:.0%} écart={x['page']['ecart']}")
             except Exception as e:
                 print(f"page: {x.get('ticker')} non évalué ({e})")
-        listes[k] = sorted(listes.get(k, []), key=lambda x: -((x.get("page") or {}).get("p_a") or 0))
+    listes = page_decide(listes)
     tot = {"appels": len(usage), "in": sum(u["in"] for u in usage), "out": sum(u["out"] for u in usage),
            "usd": round(page.cout_usd(usage), 3)}
     return listes, tot
+
+
+PAGE_SEUIL = float(os.environ.get("PAGE_SEUIL", "0.60"))
+
+
+def page_decide(listes):
+    """Demande de Raphael (29.12) : l'agent Claude fait le sourcing (finalistes = « passe » + « très proche » de
+    Claude, après la règle des +15 %), puis c'est Page qui décide : Pass si P(A) >= PAGE_SEUIL, sinon Close.
+    Un titre sans résultat de Page reste Close (« not judged by Page »). Le verdict de Claude est gardé à part."""
+    tous = []
+    for k in ("passe", "tres_proche"):
+        for x in listes.get(k, []):
+            x.setdefault("verdict_claude", "passe" if k == "passe" else "très proche")
+            tous.append(x)
+    pa = lambda x: (x.get("page") or {}).get("p_a")
+    tous.sort(key=lambda x: -(pa(x) or 0))
+    listes["passe"] = [x for x in tous if pa(x) is not None and pa(x) >= PAGE_SEUIL]
+    listes["tres_proche"] = [x for x in tous if x not in listes["passe"]]
+    listes["page_seuil"] = PAGE_SEUIL
+    return listes
+
+
+def cmd_page_seuil():
+    """Applique la décision de Page au dernier rapport déjà fait (aucun appel à Claude), puis republie le site."""
+    reps = sorted((DATA / "rapports").glob("*.json"))
+    rec = load(reps[-1], {})
+    from qdip import page
+    for k in ("passe", "tres_proche"):
+        for x in (rec.get("listes") or {}).get(k, []):
+            if x.get("page") and page.recalculer(x["page"]) is None:
+                x.pop("page")
+    L = page_decide(rec.get("listes") or {})
+    mv = {x.get("ticker"): x.get("mouvement") for x in L.get("top10", [])}
+    L["top10"] = [dict(x, rang=i + 1, verdict=v, mouvement=mv.get(x.get("ticker"), "=")) for i, (v, x) in enumerate(
+        [("passe", x) for x in L["passe"]] + [("très proche", x) for x in L["tres_proche"]])]
+    save(reps[-1], rec)
+    w = load(DATA / "watchlist.json", {})
+    if w.get("date") == rec.get("date"):
+        save(DATA / "watchlist.json", {"date": rec["date"], **{k: L.get(k, []) for k in ("top10", "passe", "tres_proche", "ecartes")}})
 
 
 def cmd_page_en():
@@ -424,7 +463,15 @@ def cmd_build():
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "suivi"
+    # un seul scan payant par soir : si un scan « top » a réussi il y a moins de 12 h (lancé à la main par ex.),
+    # le scan planifié (souvent parti en retard) ne refait que le scan gratuit
+    if mode == "top" and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        reps = sorted((DATA / "rapports").glob("*.json"))
+        g = load(reps[-1], {}).get("genere_le") if reps else None
+        if g and datetime.now(timezone.utc) - datetime.fromisoformat(g) < timedelta(hours=12):
+            print(f"Scan top déjà fait à {g} : le scan planifié se limite au scan gratuit.")
+            mode = "build"
     if mode == "top" and not os.environ.get("ANTHROPIC_API_KEY"):
         print("Pas de clé ANTHROPIC_API_KEY / CLAUDE_API : scan sans IA uniquement (pas de Top 10).")
         mode = "suivi"
-    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build, "page_en": cmd_page_en}[mode]()
+    {"top": cmd_top, "suivi": cmd_suivi, "build": cmd_build, "page_en": cmd_page_en, "page_seuil": cmd_page_seuil}[mode]()
