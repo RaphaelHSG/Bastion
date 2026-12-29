@@ -101,8 +101,8 @@ def lire(text):
         inv = a.get("invraisemblance")
         if t == "H" and (isinstance(inv, bool) or not isinstance(inv, int) or not 1 <= inv <= 3):
             raise ValueError("invraisemblance")
-        if not str(a.get("texte", "")).strip() or len(str(a.get("texte", "")).strip()) < 2:
-            raise ValueError("affirmation vide")
+        if len(str(a.get("texte", "")).strip()) < 2:
+            continue  # le vérificateur ajoute parfois une ligne vide : ce n'est pas une affirmation, on l'ignore
         out.append({"texte": a.get("texte", ""), "type": t, "invraisemblance": inv if t == "H" else 0})
     # un récit de ~100 mots contient toujours plusieurs affirmations ; une liste de 0-2 est une réponse cassée
     # (vu le 29.12 : « x » seul, dette 0, qui gonflait P(A))
