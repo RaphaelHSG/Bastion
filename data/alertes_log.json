@@ -7,27 +7,6 @@
   "texte": "Arrivé dans la zone 164.14-166.27 (3 touches). Pas encore de signal de rebond."
  },
  {
-  "date": "2026-12-29",
-  "ticker": "NFLX",
-  "nom": "Netflix",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 68 · zone 61.39-62.64"
- },
- {
-  "date": "2026-12-29",
-  "ticker": "AXP",
-  "nom": "American Express",
-  "type": "approche",
-  "texte": "À 1.51 % de la zone 296.28-301.28 (9 touches)."
- },
- {
-  "date": "2026-12-29",
-  "ticker": "MCD",
-  "nom": "McDonald's",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 81 · zone 288.88-292.26"
- },
- {
   "date": "2026-12-26",
   "ticker": "RACE",
   "nom": "Ferrari",

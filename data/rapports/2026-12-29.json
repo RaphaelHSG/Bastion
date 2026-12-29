@@ -203,7 +203,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "A",
@@ -276,7 +277,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "A",
@@ -349,7 +351,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -432,7 +435,8 @@
          "type": "H",
          "invraisemblance": 2
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -505,7 +509,8 @@
          "type": "H",
          "invraisemblance": 2
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -583,7 +588,8 @@
          "type": "H",
          "invraisemblance": 1
         }
-       ]
+       ],
+       "exclu": false
       }
      ],
      "parametres": {
@@ -598,78 +604,9 @@
       "semaines": 3,
       "narrateur": "claude-opus-5-5",
       "verificateur": "claude-sonnet-5-5"
-     }
+     },
+     "recits_ecartes": 0
     },
-    "verdict_claude": "très proche"
-   },
-   {
-    "ticker": "LOGN.SW",
-    "nom": "Logitech",
-    "hors_univers": false,
-    "pourquoi_baisse": "A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
-    "criteres": [
-     {
-      "critere": "Quality",
-      "ok": true,
-      "detail": "Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)"
-     },
-     {
-      "critere": "10y vs S&P",
-      "ok": true,
-      "detail": "+749% vs S&P +286% (FinanceCharts, TotalRealReturns)"
-     },
-     {
-      "critere": "Drop ≥15%",
-      "ok": true,
-      "detail": "-28.2% at the low (Bastion)"
-     },
-     {
-      "critere": "Worse than S&P and sector",
-      "ok": true,
-      "detail": "-28.2% vs S&P -4.5%, sector -10.9%"
-     },
-     {
-      "critere": "Last quarter beat",
-      "ok": true,
-      "detail": "EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)"
-     },
-     {
-      "critere": "Guidance",
-      "ok": true,
-      "detail": "Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)"
-     },
-     {
-      "critere": "No real bad news",
-      "ok": null,
-      "detail": "Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3"
-     },
-     {
-      "critere": "P/E below 5y average",
-      "ok": true,
-      "detail": "16.9 vs 21.8 (tgmcharts)"
-     },
-     {
-      "critere": "Upside to 52w high ≥15%",
-      "ok": true,
-      "detail": "+16.6% (Bastion)"
-     }
-    ],
-    "bloque": "Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
-    "signal": {
-     "declenche": false,
-     "detail": "No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding"
-    },
-    "niveaux": {
-     "support": [
-      79.66,
-      81.01
-     ],
-     "invalidation": 78.07,
-     "declencheur": 88.0
-    },
-    "prochains_resultats": "2027-01-26",
-    "pas_achat_des": "2027-01-12",
-    "pourquoi": "Strong numbers and guidance above consensus, but the memory-cost debate is real and there is no signal yet.",
     "verdict_claude": "très proche"
    },
    {
@@ -740,7 +677,1009 @@
     "prochains_resultats": "2027-01-14",
     "pas_achat_des": "2026-12-31",
     "pourquoi": "Sitting on its zone with profits well above forecasts, but wait for the January 14 sales update.",
-    "verdict_claude": "très proche"
+    "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Richemont (Cartier) (CFR.SW) closes at or above 191.76 CHF (+15% from 166.75) before it has 3 consecutive weekly closes below its support zone (below 164.14).",
+      "B": "B: anything else (it closes 3 weeks in a row below 164.14 first, or never reaches 191.76 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 166.75 CHF on 2026-12-29.",
+      "2. 52-week high 197.08 on 2026-08-11; trough 160.3 on 2026-11-13.",
+      "3. Drop at the trough -18.7%; S&P 500 over the same period -4.8%; sector ETF XLY -8.5%.",
+      "4. Support zone 164.14-166.27, touched 3 times (1 on weekly bars), price 0.29% above it.",
+      "5. 200-day moving average 168.54 (price -1.1% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=True.",
+      "7. Why it dropped (web check): Fell 6% after strong half-year results on gold-cost margin worries and slower jewellery growth.",
+      "8. Quality: met. Cartier and Van Cleef brands, net cash (nss magazine)",
+      "9. 10y vs S&P: met. 15.5%/yr vs 13.5%/yr (PortfoliosLab, small gap, data date unclear)",
+      "10. Drop ≥15%: met. -18.7% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -18.7% vs S&P -4.8%, sector -8.5%",
+      "12. Last quarter beat: not found. Operating profit €3.13B vs €2.82B, net €2.5B vs €2.1B; jewellery Q2 +14% vs 16% expected; total sales consensus not found (FX Leaders)",
+      "13. Guidance: not found. Richemont gives no formal guidance",
+      "14. No real bad news: not found. Gold cost pressure on margins: real but cyclical",
+      "15. P/E below 5y average: met. About 23 vs 5y average 76, average inflated by past write-downs (Yahoo, FinanceCharts)",
+      "16. Upside to 52w high ≥15%: met. +18.2% (Bastion)",
+      "17. What blocks: Sales vs consensus not confirmed; no-buy window from Dec 31",
+      "18. Entry signal: not triggered. In the zone and stable, but no higher low; needs a close above 171.25 CHF after the Jan 14 sales update",
+      "19. Next earnings: 2027-01-14."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "In the last days of December, Richemont sat just above its 164-166 CHF support, stable but without a higher low and still under its 200-day average near 168.5. The January 14 sales update did the work: Cartier and Van Cleef jewellery growth came in firmer than feared after the second-quarter shortfall, and management sounded calm about gold costs. The stock closed above 171.25, triggering Raphael's entry, and never posted three weekly closes under 164.14. As gold prices eased through spring, the margin worry behind the autumn sell-off faded. A P/E around 23 looked reasonable for net-cash brands, and by early summer the shares crossed 191.76, still shy of August's 197.08 high.",
+       "dette": 15.0,
+       "affirmations": [
+        {
+         "texte": "In late December Richemont traded just above its 164-166 CHF support zone",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was stable in the zone but had no higher low",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was below its 200-day average near 168.5",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "A sales update took place on January 14",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Cartier and Van Cleef jewellery growth in the January update came in firmer than feared",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "There had been a second-quarter jewellery growth shortfall",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Management sounded calm about gold costs at the update",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 171.25 after the update, triggering the entry signal",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock never had three consecutive weekly closes below 164.14",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold prices eased through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The gold-cost margin worry behind the autumn sell-off faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The autumn sell-off was driven by margin worries over gold costs",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E was around 23",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Richemont is a net-cash company with strong brands",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "By early summer the shares crossed 191.76 CHF",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The shares stayed below the August 52-week high of 197.08",
+         "type": "F",
+         "invraisemblance": 0
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Richemont sat at 166.75 CHF, just above a support zone that had held three times and still under its 200-day average of 168.54. The drop had come from gold-cost margin worries and slower jewellery growth, not from damage to Cartier or Van Cleef, and the balance sheet still carried net cash. Over the holidays the price dipped into the zone but never stayed below it for three weeks. The January 14 sales update showed jewellery picking up again, and the stock closed above 171.25. As gold prices cooled through spring, margin fears faded. By early summer the shares closed above 191.76, just short of the August high.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Richemont stood at 166.75 CHF at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above a support zone that had held three times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was still below its 200-day average of 168.54",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The drop came from gold-cost margin worries and slower jewellery growth",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Cartier and Van Cleef brands were not damaged",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The company still had net cash",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Over the holidays the price dipped into the support zone",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The price never stayed below the zone for three weeks",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The January 14 sales update showed jewellery picking up again",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 171.25 after the update",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold prices cooled through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Margin fears faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "By early summer the shares closed above 191.76",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The shares stayed just short of the August high of 197.08",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF. That was just above its 164.14–166.27 support zone and below its 200-day average of 168.54. The stock was stable there but had not yet made a higher low. Trading stayed thin into the January 14 sales update. That update showed Cartier and Van Cleef jewellery holding up better than feared, and price increases eased worries about gold costs. The stock closed above 171.25, triggering Raphael's entry, and then reclaimed its 200-day average. A spring pullback stopped above the zone. Helped by net cash and a P/E near 23, buyers kept coming back. By early summer 2027, Richemont closed above 191.76, still short of its August high of 197.08.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF, just above its 164.14–166.27 support zone and below its 200-day average. It was stable there but had made no higher low. Raphael waited for the January 14 sales update and a close above 171.25. That close never came. The update showed jewellery still growing, but more slowly than hoped, and gold costs were again squeezing margins. With no formal guidance to reassure them, investors kept selling. The stock slipped under 164.14 and stayed there three weeks running. The net cash and the modest P/E were not enough to hold it, the support gave way, and 191.76 stayed out of reach.",
+       "dette": 17.0,
+       "affirmations": [
+        {
+         "texte": "Richemont closed at 166.75 CHF at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The close was just above the 164.14–166.27 support zone.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was below its 200-day average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was stable in the zone but had made no higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 sales update and a close above 171.25 were awaited before entry.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock never closed above 171.25 after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The January update showed jewellery still growing but more slowly than hoped.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold costs again squeezed margins in the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Richemont gives no formal guidance.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Investors kept selling the stock after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock fell below 164.14 and stayed below it for three consecutive weekly closes.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "Richemont has net cash.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E was modest, below its 5-year average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone gave way.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock did not reach 191.76 CHF.",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF, just above its 164.14–166.27 support zone and still below its 200-day average of 168.54. It had stabilised in the zone but had not made a higher low, so Raphael waited for the January 14 sales update and a close above 171.25. That update showed Cartier holding up, but jewellery growth slowed again and gold costs kept squeezing margins. The stock never cleared 171.25. It slipped under 164.14 instead and stayed there for three straight weekly closes in late January. The zone had broken before any climb toward 191.76 could begin.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Richemont closed at 166.75 CHF at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above the support zone of 164.14–166.27.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was still below its 200-day average of 168.54.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had stabilised in the zone but had not made a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry signal required waiting for the January 14 sales update and a close above 171.25.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 sales update showed Cartier holding up.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The January update showed jewellery growth slowing again.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold costs kept squeezing margins after the update.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never closed above 171.25 afterwards.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock fell below 164.14 after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock had three consecutive weekly closes below 164.14 in late January.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The support zone broke before any climb toward 191.76 began.",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December, Richemont sat at 166.75 CHF, just above its 164.14–166.27 support zone and below its 200-day average. It had stabilised there but had not yet made a higher low. Raphael waited, as his rules required, for the January 14 sales update and a close above 171.25. The update showed jewellery still growing but again short of hopes, and management repeated its warnings about gold costs eating into margins. Without formal guidance to reassure anyone, sellers returned. The stock slipped under 164.14 and failed to reclaim it for three straight weekly closes. The support that had held three times finally gave way, and the entry never came.",
+       "dette": 16.0,
+       "affirmations": [
+        {
+         "texte": "At the end of December Richemont was at 166.75 CHF.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above the 164.14–166.27 support zone.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was below its 200-day moving average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had stabilised in the zone but had not made a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry rules require waiting for the January 14 sales update and a close above 171.25.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 update showed jewellery still growing.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The January 14 update showed jewellery growth again short of expectations.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Management repeated warnings about gold costs hurting margins.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Richemont gives no formal guidance.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Sellers returned after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock fell below 164.14.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock failed to reclaim 164.14 for three consecutive weekly closes.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The support zone that had held three times finally broke.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been touched three times before.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry signal never triggered.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 14.5,
+     "dette_b": 15.67,
+     "ecart": 1.17,
+     "p_a": 0.5436,
+     "ecarts_par_tirage": [
+      2.0,
+      0.0
+     ],
+     "meme_sens": false,
+     "recits_ecartes": 1,
+     "inventions_a": [
+      "By early summer the shares crossed 191.76 CHF",
+      "By early summer the shares closed above 191.76",
+      "Cartier and Van Cleef jewellery growth in the January update came in firmer than feared"
+     ],
+     "inventions_b": [
+      "The stock fell below 164.14 and stayed below it for three consecutive weekly closes.",
+      "The support zone gave way.",
+      "The stock did not reach 191.76 CHF."
+     ]
+    }
+   },
+   {
+    "ticker": "LOGN.SW",
+    "nom": "Logitech",
+    "hors_univers": false,
+    "pourquoi_baisse": "A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
+    "criteres": [
+     {
+      "critere": "Quality",
+      "ok": true,
+      "detail": "Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)"
+     },
+     {
+      "critere": "10y vs S&P",
+      "ok": true,
+      "detail": "+749% vs S&P +286% (FinanceCharts, TotalRealReturns)"
+     },
+     {
+      "critere": "Drop ≥15%",
+      "ok": true,
+      "detail": "-28.2% at the low (Bastion)"
+     },
+     {
+      "critere": "Worse than S&P and sector",
+      "ok": true,
+      "detail": "-28.2% vs S&P -4.5%, sector -10.9%"
+     },
+     {
+      "critere": "Last quarter beat",
+      "ok": true,
+      "detail": "EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)"
+     },
+     {
+      "critere": "Guidance",
+      "ok": true,
+      "detail": "Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)"
+     },
+     {
+      "critere": "No real bad news",
+      "ok": null,
+      "detail": "Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3"
+     },
+     {
+      "critere": "P/E below 5y average",
+      "ok": true,
+      "detail": "16.9 vs 21.8 (tgmcharts)"
+     },
+     {
+      "critere": "Upside to 52w high ≥15%",
+      "ok": true,
+      "detail": "+16.6% (Bastion)"
+     }
+    ],
+    "bloque": "Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
+    "signal": {
+     "declenche": false,
+     "detail": "No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding"
+    },
+    "niveaux": {
+     "support": [
+      79.66,
+      81.01
+     ],
+     "invalidation": 78.07,
+     "declencheur": 88.0
+    },
+    "prochains_resultats": "2027-01-26",
+    "pas_achat_des": "2027-01-12",
+    "pourquoi": "Strong numbers and guidance above consensus, but the memory-cost debate is real and there is no signal yet.",
+    "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Logitech (LOGN.SW) closes at or above 99.77 CHF (+15% from 86.76) before it has 3 consecutive weekly closes below its support zone (below 79.66).",
+      "B": "B: anything else (it closes 3 weeks in a row below 79.66 first, or never reaches 99.77 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 86.76 CHF on 2026-12-29.",
+      "2. 52-week high 101.12 on 2026-06-02; trough 72.63 on 2026-06-30.",
+      "3. Drop at the trough -28.2%; S&P 500 over the same period -4.5%; sector ETF XLK -10.9%.",
+      "4. Support zone 79.66-81.01, touched 6 times (4 on weekly bars), price 6.63% above it.",
+      "5. 200-day moving average 81.37 (price 6.6% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=False.",
+      "7. Why it dropped (web check): A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
+      "8. Quality: met. Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)",
+      "9. 10y vs S&P: met. +749% vs S&P +286% (FinanceCharts, TotalRealReturns)",
+      "10. Drop ≥15%: met. -28.2% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -28.2% vs S&P -4.5%, sector -10.9%",
+      "12. Last quarter beat: met. EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)",
+      "13. Guidance: met. Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)",
+      "14. No real bad news: not found. Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3",
+      "15. P/E below 5y average: met. 16.9 vs 21.8 (tgmcharts)",
+      "16. Upside to 52w high ≥15%: met. +16.6% (Bastion)",
+      "17. What blocks: Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
+      "18. Entry signal: not triggered. No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding",
+      "19. Next earnings: 2027-01-26."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "At the end of December 2026, Logitech closed at 86.76 CHF, still weighed down by the June supplier incident and the BofA, UBS and JPMorgan downgrades over memory costs. The support zone near 80 had held six times, and it held again. On January 26 the company reported results in line with its upbeat guidance. Margins stayed near the top of their range, and the supplier hit proved contained. The stock closed above 88, confirming a higher low. Through spring, memory-cost fears faded as PC demand stayed steady. A valuation of 16.9 times earnings, against a five-year average of 21.8, drew buyers back. By early summer it closed above 99.77, near its old high.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "In late December 2026, Logitech closed at 86.76 CHF, above the 79.66–81.01 support zone that had held six times and slightly above its 200-day average. On January 26 it reported a quarter that absorbed the $70–80M supplier hit while keeping full-year margin near the top of its range, in line with guidance that had beaten consensus. The stock closed above 88.0 CHF with the zone intact, forming the higher low it had lacked. Through spring, fears about memory costs faded as PC demand held up, and a downgraded leader trading at 16.9 times earnings attracted buyers. By summer it closed above 99.77 without ever breaking support.",
+       "dette": 21.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF in late December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The 79.66–81.01 support zone is below the price.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone had held six times.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was slightly above its 200-day moving average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported a quarter on January 26.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The quarter absorbed the $70–80M supplier hit.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Full-year margin stayed near the top of its range in the report.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The quarter's results were in line with guidance.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Guidance had beaten consensus.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock closed above 88.0 CHF after earnings.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone stayed intact after the earnings.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock formed a higher low.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Before this, the stock lacked a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Fears about memory costs faded through spring.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "PC demand held up through spring.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Logitech was a downgraded leader.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock traded at 16.9 times earnings.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers were attracted to the stock because of its valuation.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By summer the stock closed above 99.77 CHF.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never broke support on the way to 99.77.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December, Logitech sat at 86.76 CHF, above a 79.66-81.01 zone that had held six times. The January 26 earnings did the work: the $70-80M supplier hit proved contained, and quarterly sales landed near the $1.395B midpoint, well above the $1.3B consensus. The stock closed above 88.0, confirming a higher low after the December dip. Through spring, memory costs eased and PC demand held up better than BofA, UBS and JPMorgan had feared. At 16.9 times earnings against a five-year average of 21.8, buyers returned. A brief pullback stalled above 81, and by early summer Logitech closed at 99.77, just shy of its 101.12 high.",
+       "dette": 15.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF at the end of December",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The 79.66-81.01 support zone had held six times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was above the support zone at end of December",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported earnings on January 26",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The supplier hit of $70-80M proved contained at the earnings",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Quarterly sales came in near the $1.395B midpoint, well above the $1.3B consensus",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 88.0 after the earnings, confirming a higher low after the December dip",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Memory costs eased through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "PC demand held up better than BofA, UBS and JPMorgan had feared",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan had feared weaker demand from higher memory costs",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E is 16.9 against a five-year average of 21.8",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers returned to the stock because of its valuation",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "A brief pullback occurred and stalled above 81",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By early summer Logitech closed at 99.77 CHF",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The 52-week high is 101.12",
+         "type": "F",
+         "invraisemblance": 0
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "On 29 December 2026 Logitech closed at 86.76 CHF, still short of the 88.0 close that would have confirmed a higher low. The January 26 results looked solid at first glance, but the $70-80M supplier hit from the June factory incident landed in the quarter, and management sounded cautious about memory costs. The worry behind the BofA, UBS and JPMorgan downgrades, that pricier memory would squeeze PC and accessory demand, began showing up in weaker retailer orders. The stock drifted back into the 79.66-81.01 zone it had defended six times, lost its 200-day average near 81.37, and this time did not bounce. Three straight weekly closes below 79.66 followed in spring, long before 99.77 came into view.",
+       "dette": 17.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF on 29 December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was below the 88.0 close needed to confirm a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported results on January 26 (2027).",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 26 results looked solid at first glance.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The $70-80M supplier hit from the June factory incident landed in the quarter reported in January.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Management sounded cautious about memory costs on the January call.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan downgraded the stock over fears that pricier memory would squeeze PC and accessory demand.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Weaker retailer orders began to show up, reflecting the memory-cost demand worry.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock drifted back into the 79.66-81.01 support zone after the January results.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been defended six times before.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell below its 200-day moving average near 81.37.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "This time the stock did not bounce from the support zone.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Three consecutive weekly closes below 79.66 occurred in spring 2027.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never got close to 99.77 before the three weekly closes below support.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December, Logitech closed at 86.76 CHF, comfortably above its 79.66-81.01 support zone and its 200-day average near 81.37. It never printed a higher low or a close above 88.0, so the entry signal stayed off. The January 26 report kept the margin story intact, but the June supplier incident cost $70-80M in the third quarter. Management also sounded cautious about spring, as higher memory costs began to weigh on PC buyers, the fear behind the BofA, UBS and JPMorgan downgrades. The stock drifted through its 200-day average and then the support zone, which had held six times. By early spring it had logged three straight weekly closes below 79.66, well short of 99.77.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Logitech closed at 86.76 CHF, still below the 88.0 close the entry signal needed and with no higher low in place. The January 26 earnings faced a high bar. Guidance had promised a Q3 sales midpoint above consensus, and the $70-80M supplier hit weighed on the quarter. Management sounded cautious on memory costs and PC demand, echoing the BofA, UBS and JPMorgan downgrades. The stock slid back toward the 79.66-81.01 zone it had held six times and lost its 200-day average near 81.37. This time buyers stayed away. Three straight weekly closes below 79.66 ended the setup long before 99.77 came into view.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The close was below the 88.0 level needed for the entry signal",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "There was no higher low in place",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Earnings were scheduled for January 26",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Earnings faced a high bar",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Guidance had promised a Q3 sales midpoint above consensus",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "A $70-80M supplier hit weighed on the quarter",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Management sounded cautious on memory costs and PC demand on the January earnings call",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan had downgraded the stock over memory costs and PC demand worries",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock slid back toward the 79.66-81.01 support zone",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been touched six times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell below its 200-day average near 81.37",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The 200-day average was near 81.37",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers stayed away and the support zone did not hold this time",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock had three consecutive weekly closes below 79.66",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never came near 99.77 CHF before the setup ended",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 18.0,
+     "dette_b": 15.5,
+     "ecart": -2.5,
+     "p_a": 0.4073,
+     "ecarts_par_tirage": [
+      -1.0
+     ],
+     "meme_sens": true,
+     "recits_ecartes": 2,
+     "inventions_a": [
+      "By summer the stock closed above 99.77 CHF.",
+      "By early summer Logitech closed at 99.77 CHF",
+      "The quarter absorbed the $70–80M supplier hit."
+     ],
+     "inventions_b": [
+      "Three consecutive weekly closes below 79.66 occurred in spring 2027.",
+      "The stock had three consecutive weekly closes below 79.66",
+      "Management sounded cautious about memory costs on the January call."
+     ]
+    }
    },
    {
     "ticker": "MSFT",
@@ -810,7 +1749,504 @@
     "prochains_resultats": "2027-01-27",
     "pas_achat_des": "2027-01-12",
     "pourquoi": "Strong numbers and cheaper than usual, but far from a support zone before results.",
-    "verdict_claude": "très proche"
+    "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Microsoft (MSFT) closes at or above 531.12 USD (+15% from 461.84) before it has 3 consecutive weekly closes below its support zone (below 369.03).",
+      "B": "B: anything else (it closes 3 weeks in a row below 369.03 first, or never reaches 531.12 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 461.84 USD on 2026-12-29.",
+      "2. 52-week high 558.07 on 2026-11-04; trough 418.67 on 2026-12-16.",
+      "3. Drop at the trough -25.0%; S&P 500 over the same period -10.3%; sector ETF XLK -15.6%.",
+      "4. Support zone 369.03-378.17, touched 6 times (5 on weekly bars), price 18.12% above it.",
+      "5. 200-day moving average 449.74 (price 2.7% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=False.",
+      "7. Why it dropped (web check): Fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese AI access via the cloud.",
+      "8. Quality: met. Strong balance sheet; exact net debt/EBITDA not found",
+      "9. 10y vs S&P: met. +806% vs +289% (Exent)",
+      "10. Drop ≥15%: met. -25.0% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -25.0% vs S&P -10.3%, sector -15.6%",
+      "12. Last quarter beat: met. Sales $92.3B vs $90.6B; EPS $4.89 vs $4.72 (Yahoo, 24/7 Wall St)",
+      "13. Guidance: met. Q2 sales $96.0-97.1B vs $95.7B consensus (MarketBeat)",
+      "14. No real bad news: not found. Debate on AI spending, OpenAI and the US review (TNW, Invezz)",
+      "15. P/E below 5y average: met. About 24 vs 31 (FullRatio)",
+      "16. Upside to 52w high ≥15%: met. +20.8% (Bastion)",
+      "17. What blocks: No support zone nearby (18% below) and an ongoing debate",
+      "18. Entry signal: not triggered. Lower lows; wait for results, then a held support and a higher low",
+      "19. Next earnings: 2027-01-27."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "Raphael held off at 461.84, since no rebound signal had fired and the support zone sat far below. The late-January results settled the argument. Sales beat once more, the top of the earlier guidance range held, and management framed the heavy AI spending and the bond plan as capacity already spoken for by cloud customers. The stock dipped in the following weeks but carved a higher low well above the December trough of 418.67, then climbed back over its 200-day average. With the P/E near 24 against a five-year average of 31, buyers kept returning. The US review of Chinese cloud access ended mildly, OpenAI worries faded, and by autumn Microsoft closed above 531.12, never approaching 369.",
+       "dette": 19.0,
+       "affirmations": [
+        {
+         "texte": "Raphael stayed out of the stock at 461.84",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "No rebound signal had fired at that point",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone sat far below the price",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Results were released in late January",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The late-January results settled the debate on the stock",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Sales beat expectations again in the January quarter",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Results stayed at the top of the earlier guidance range",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Management said the heavy AI spending and bond plan were capacity already committed by cloud customers",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock dipped in the weeks after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock made a higher low well above the December trough of 418.67",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock climbed back above its 200-day moving average",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The P/E was near 24 versus a five-year average of 31",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers kept returning to the stock",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access ended mildly",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "OpenAI worries faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "By autumn Microsoft closed above 531.12",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never approached 369",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Microsoft sat at 461.84, just above its 200-day average of 449.74, after sliding a quarter from its November high of 558.07 on fears about AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. The January 27 report did the heavy lifting: sales landed above the $96.0-97.1B guidance, and management showed AI revenue catching up with spending. The price never came near the 369 support. A higher low formed above the December trough of 418.67, the US review ended mildly, and, with the P/E near 24 against a five-year average of 31, buyers returned. By spring it closed above 531.12.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, just above its 200-day average, after a 25% slide that was far worse than the S&P 500 or its sector. Investors feared heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. No rebound signal had fired yet. Then the January 27 results arrived. Echoing the previous quarter's beat and guidance, they showed AI revenue growth that reassured investors the spending was paying off. Shares held above the December trough, formed a higher low and broke local resistance. With a P/E near 24 against a five-year average of 31, buyers returned. The US review ended mildly, and by spring Microsoft closed above 531.12",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock closed just above its 200-day moving average",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had slid about 25%, far worse than the S&P 500 and its sector",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Investors feared heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "No rebound signal had fired yet",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Microsoft reported results on January 27",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The previous quarter had beaten expectations and guidance was above consensus",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 27 results echoed the prior beat and guidance",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The results showed AI revenue growth that reassured investors the spending was paying off",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Shares held above the December trough after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock formed a higher low after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock broke local resistance",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "P/E was near 24 against a five-year average of 31",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers returned to the stock because of the low valuation",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access ended mildly",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "By spring Microsoft closed above 531.12",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "On 29 December 2026 Microsoft closed at 461.84, barely above its 200-day average and still without a higher low. Results on 27 January beat estimates again, but the AI spending debate, the $25B bond plan and the OpenAI exposure kept buyers cautious, and the US review of Chinese cloud access dragged on. The stock retested the mid-400s in spring, climbed toward 500 by summer, then stalled as investors kept questioning the return on capital spending. Through autumn it drifted sideways, valued below its five-year average yet far from its 558.07 high. It never approached the 369 support either. By late December 2027 it had never closed at 531.12.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 on 29 December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was barely above its 200-day moving average",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had not yet made a higher low",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Results on 27 January 2027 were released",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January results beat estimates again",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The AI spending debate kept buyers cautious after results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The $25B bond plan and OpenAI exposure continued to worry investors",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access dragged on",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock retested the mid-400s in spring",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock climbed toward 500 by summer",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock stalled in summer as investors questioned return on capital spending",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock drifted sideways through autumn",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock stayed valued below its five-year average P/E",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock stayed well below its 558.07 high",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never approached the 369 support zone",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never closed at or above 531.12 by late December 2027",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, rebounding from its 418.67 trough but still showing lower lows and no confirmed entry signal. On 27 January 2027, results again beat expectations and guidance held, yet the debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the call. The US review of Chinese AI access through the cloud dragged on without resolution. The shares hovered around the 200-day average and rallied into the low 500s before stalling. Investors wanted proof that AI spending would pay off. By the deadline Microsoft had never closed at 531.12 and had stayed well above the 369.03 support.",
+       "dette": 13.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock rebounded from a trough of 418.67.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock still showed lower lows and no confirmed entry signal.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Microsoft reported results on 27 January 2027.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 2027 results beat expectations.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Guidance held in the January 2027 report.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the earnings call.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The US review of Chinese AI access through the cloud dragged on without resolution.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The shares hovered around the 200-day average.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The shares rallied into the low 500s before stalling.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Investors wanted proof that AI spending would pay off.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Microsoft never closed at or above 531.12 within the 12-month window.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock stayed well above the 369.03 support throughout the period.",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, after sliding a quarter from its November high of 558.07 on fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. The January 27 results beat estimates again, but investors focused on capital spending rather than the upbeat guidance. The stock hovered around its 200-day average near 450 and never formed the higher low Raphael wanted. Through spring, the US review dragged on and OpenAI headlines kept the debate alive. Each rally stalled well short of the target. The support zone near 370 was never tested, but by December 2027, 531.12 remained out of reach.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell from a November high of 558.07",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The decline was driven by fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 27 results beat estimates",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Guidance given with the results was upbeat",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Investors focused on capital spending rather than the guidance",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock hovered around its 200-day average near 450 after earnings",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never formed a higher low",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Through spring, the US review dragged on",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "OpenAI headlines kept the debate alive through spring",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Each rally stalled well short of the 531.12 target",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The support zone near 370 was never tested",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By December 2027, the stock had not reached 531.12",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 16.5,
+     "dette_b": 13.67,
+     "ecart": -2.83,
+     "p_a": 0.3953,
+     "ecarts_par_tirage": [
+      -5.0,
+      0.0
+     ],
+     "meme_sens": false,
+     "recits_ecartes": 1,
+     "inventions_a": [
+      "By autumn Microsoft closed above 531.12",
+      "The US review of Chinese cloud access ended mildly",
+      "By spring Microsoft closed above 531.12"
+     ],
+     "inventions_b": [
+      "The stock climbed toward 500 by summer",
+      "The stock never closed at or above 531.12 by late December 2027",
+      "The debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the earnings call."
+     ]
+    }
    }
   ],
   "ecartes": [
@@ -1341,7 +2777,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "A",
@@ -1414,7 +2851,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "A",
@@ -1487,7 +2925,8 @@
          "type": "H",
          "invraisemblance": 3
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -1570,7 +3009,8 @@
          "type": "H",
          "invraisemblance": 2
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -1643,7 +3083,8 @@
          "type": "H",
          "invraisemblance": 2
         }
-       ]
+       ],
+       "exclu": false
       },
       {
        "issue": "B",
@@ -1721,7 +3162,8 @@
          "type": "H",
          "invraisemblance": 1
         }
-       ]
+       ],
+       "exclu": false
       }
      ],
      "parametres": {
@@ -1736,83 +3178,11 @@
       "semaines": 3,
       "narrateur": "claude-opus-5-5",
       "verificateur": "claude-sonnet-5-5"
-     }
+     },
+     "recits_ecartes": 0
     },
     "verdict_claude": "très proche",
     "rang": 1,
-    "verdict": "très proche",
-    "mouvement": "="
-   },
-   {
-    "ticker": "LOGN.SW",
-    "nom": "Logitech",
-    "hors_univers": false,
-    "pourquoi_baisse": "A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
-    "criteres": [
-     {
-      "critere": "Quality",
-      "ok": true,
-      "detail": "Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)"
-     },
-     {
-      "critere": "10y vs S&P",
-      "ok": true,
-      "detail": "+749% vs S&P +286% (FinanceCharts, TotalRealReturns)"
-     },
-     {
-      "critere": "Drop ≥15%",
-      "ok": true,
-      "detail": "-28.2% at the low (Bastion)"
-     },
-     {
-      "critere": "Worse than S&P and sector",
-      "ok": true,
-      "detail": "-28.2% vs S&P -4.5%, sector -10.9%"
-     },
-     {
-      "critere": "Last quarter beat",
-      "ok": true,
-      "detail": "EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)"
-     },
-     {
-      "critere": "Guidance",
-      "ok": true,
-      "detail": "Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)"
-     },
-     {
-      "critere": "No real bad news",
-      "ok": null,
-      "detail": "Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3"
-     },
-     {
-      "critere": "P/E below 5y average",
-      "ok": true,
-      "detail": "16.9 vs 21.8 (tgmcharts)"
-     },
-     {
-      "critere": "Upside to 52w high ≥15%",
-      "ok": true,
-      "detail": "+16.6% (Bastion)"
-     }
-    ],
-    "bloque": "Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
-    "signal": {
-     "declenche": false,
-     "detail": "No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding"
-    },
-    "niveaux": {
-     "support": [
-      79.66,
-      81.01
-     ],
-     "invalidation": 78.07,
-     "declencheur": 88.0
-    },
-    "prochains_resultats": "2027-01-26",
-    "pas_achat_des": "2027-01-12",
-    "pourquoi": "Strong numbers and guidance above consensus, but the memory-cost debate is real and there is no signal yet.",
-    "verdict_claude": "très proche",
-    "rang": 2,
     "verdict": "très proche",
     "mouvement": "="
    },
@@ -1885,6 +3255,1011 @@
     "pas_achat_des": "2026-12-31",
     "pourquoi": "Sitting on its zone with profits well above forecasts, but wait for the January 14 sales update.",
     "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Richemont (Cartier) (CFR.SW) closes at or above 191.76 CHF (+15% from 166.75) before it has 3 consecutive weekly closes below its support zone (below 164.14).",
+      "B": "B: anything else (it closes 3 weeks in a row below 164.14 first, or never reaches 191.76 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 166.75 CHF on 2026-12-29.",
+      "2. 52-week high 197.08 on 2026-08-11; trough 160.3 on 2026-11-13.",
+      "3. Drop at the trough -18.7%; S&P 500 over the same period -4.8%; sector ETF XLY -8.5%.",
+      "4. Support zone 164.14-166.27, touched 3 times (1 on weekly bars), price 0.29% above it.",
+      "5. 200-day moving average 168.54 (price -1.1% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=True.",
+      "7. Why it dropped (web check): Fell 6% after strong half-year results on gold-cost margin worries and slower jewellery growth.",
+      "8. Quality: met. Cartier and Van Cleef brands, net cash (nss magazine)",
+      "9. 10y vs S&P: met. 15.5%/yr vs 13.5%/yr (PortfoliosLab, small gap, data date unclear)",
+      "10. Drop ≥15%: met. -18.7% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -18.7% vs S&P -4.8%, sector -8.5%",
+      "12. Last quarter beat: not found. Operating profit €3.13B vs €2.82B, net €2.5B vs €2.1B; jewellery Q2 +14% vs 16% expected; total sales consensus not found (FX Leaders)",
+      "13. Guidance: not found. Richemont gives no formal guidance",
+      "14. No real bad news: not found. Gold cost pressure on margins: real but cyclical",
+      "15. P/E below 5y average: met. About 23 vs 5y average 76, average inflated by past write-downs (Yahoo, FinanceCharts)",
+      "16. Upside to 52w high ≥15%: met. +18.2% (Bastion)",
+      "17. What blocks: Sales vs consensus not confirmed; no-buy window from Dec 31",
+      "18. Entry signal: not triggered. In the zone and stable, but no higher low; needs a close above 171.25 CHF after the Jan 14 sales update",
+      "19. Next earnings: 2027-01-14."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "In the last days of December, Richemont sat just above its 164-166 CHF support, stable but without a higher low and still under its 200-day average near 168.5. The January 14 sales update did the work: Cartier and Van Cleef jewellery growth came in firmer than feared after the second-quarter shortfall, and management sounded calm about gold costs. The stock closed above 171.25, triggering Raphael's entry, and never posted three weekly closes under 164.14. As gold prices eased through spring, the margin worry behind the autumn sell-off faded. A P/E around 23 looked reasonable for net-cash brands, and by early summer the shares crossed 191.76, still shy of August's 197.08 high.",
+       "dette": 15.0,
+       "affirmations": [
+        {
+         "texte": "In late December Richemont traded just above its 164-166 CHF support zone",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was stable in the zone but had no higher low",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was below its 200-day average near 168.5",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "A sales update took place on January 14",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Cartier and Van Cleef jewellery growth in the January update came in firmer than feared",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "There had been a second-quarter jewellery growth shortfall",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Management sounded calm about gold costs at the update",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 171.25 after the update, triggering the entry signal",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock never had three consecutive weekly closes below 164.14",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold prices eased through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The gold-cost margin worry behind the autumn sell-off faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The autumn sell-off was driven by margin worries over gold costs",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E was around 23",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Richemont is a net-cash company with strong brands",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "By early summer the shares crossed 191.76 CHF",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The shares stayed below the August 52-week high of 197.08",
+         "type": "F",
+         "invraisemblance": 0
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Richemont sat at 166.75 CHF, just above a support zone that had held three times and still under its 200-day average of 168.54. The drop had come from gold-cost margin worries and slower jewellery growth, not from damage to Cartier or Van Cleef, and the balance sheet still carried net cash. Over the holidays the price dipped into the zone but never stayed below it for three weeks. The January 14 sales update showed jewellery picking up again, and the stock closed above 171.25. As gold prices cooled through spring, margin fears faded. By early summer the shares closed above 191.76, just short of the August high.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Richemont stood at 166.75 CHF at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above a support zone that had held three times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was still below its 200-day average of 168.54",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The drop came from gold-cost margin worries and slower jewellery growth",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Cartier and Van Cleef brands were not damaged",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The company still had net cash",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Over the holidays the price dipped into the support zone",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The price never stayed below the zone for three weeks",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The January 14 sales update showed jewellery picking up again",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 171.25 after the update",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold prices cooled through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Margin fears faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "By early summer the shares closed above 191.76",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The shares stayed just short of the August high of 197.08",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF. That was just above its 164.14–166.27 support zone and below its 200-day average of 168.54. The stock was stable there but had not yet made a higher low. Trading stayed thin into the January 14 sales update. That update showed Cartier and Van Cleef jewellery holding up better than feared, and price increases eased worries about gold costs. The stock closed above 171.25, triggering Raphael's entry, and then reclaimed its 200-day average. A spring pullback stopped above the zone. Helped by net cash and a P/E near 23, buyers kept coming back. By early summer 2027, Richemont closed above 191.76, still short of its August high of 197.08.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF, just above its 164.14–166.27 support zone and below its 200-day average. It was stable there but had made no higher low. Raphael waited for the January 14 sales update and a close above 171.25. That close never came. The update showed jewellery still growing, but more slowly than hoped, and gold costs were again squeezing margins. With no formal guidance to reassure them, investors kept selling. The stock slipped under 164.14 and stayed there three weeks running. The net cash and the modest P/E were not enough to hold it, the support gave way, and 191.76 stayed out of reach.",
+       "dette": 17.0,
+       "affirmations": [
+        {
+         "texte": "Richemont closed at 166.75 CHF at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The close was just above the 164.14–166.27 support zone.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was below its 200-day average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was stable in the zone but had made no higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 sales update and a close above 171.25 were awaited before entry.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock never closed above 171.25 after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The January update showed jewellery still growing but more slowly than hoped.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold costs again squeezed margins in the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Richemont gives no formal guidance.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Investors kept selling the stock after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock fell below 164.14 and stayed below it for three consecutive weekly closes.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "Richemont has net cash.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E was modest, below its 5-year average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone gave way.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock did not reach 191.76 CHF.",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Richemont closed at 166.75 CHF, just above its 164.14–166.27 support zone and still below its 200-day average of 168.54. It had stabilised in the zone but had not made a higher low, so Raphael waited for the January 14 sales update and a close above 171.25. That update showed Cartier holding up, but jewellery growth slowed again and gold costs kept squeezing margins. The stock never cleared 171.25. It slipped under 164.14 instead and stayed there for three straight weekly closes in late January. The zone had broken before any climb toward 191.76 could begin.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Richemont closed at 166.75 CHF at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above the support zone of 164.14–166.27.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was still below its 200-day average of 168.54.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had stabilised in the zone but had not made a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry signal required waiting for the January 14 sales update and a close above 171.25.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 sales update showed Cartier holding up.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The January update showed jewellery growth slowing again.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Gold costs kept squeezing margins after the update.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never closed above 171.25 afterwards.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock fell below 164.14 after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock had three consecutive weekly closes below 164.14 in late January.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The support zone broke before any climb toward 191.76 began.",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December, Richemont sat at 166.75 CHF, just above its 164.14–166.27 support zone and below its 200-day average. It had stabilised there but had not yet made a higher low. Raphael waited, as his rules required, for the January 14 sales update and a close above 171.25. The update showed jewellery still growing but again short of hopes, and management repeated its warnings about gold costs eating into margins. Without formal guidance to reassure anyone, sellers returned. The stock slipped under 164.14 and failed to reclaim it for three straight weekly closes. The support that had held three times finally gave way, and the entry never came.",
+       "dette": 16.0,
+       "affirmations": [
+        {
+         "texte": "At the end of December Richemont was at 166.75 CHF.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was just above the 164.14–166.27 support zone.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was below its 200-day moving average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had stabilised in the zone but had not made a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry rules require waiting for the January 14 sales update and a close above 171.25.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 14 update showed jewellery still growing.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The January 14 update showed jewellery growth again short of expectations.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Management repeated warnings about gold costs hurting margins.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Richemont gives no formal guidance.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Sellers returned after the update.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock fell below 164.14.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock failed to reclaim 164.14 for three consecutive weekly closes.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The support zone that had held three times finally broke.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been touched three times before.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The entry signal never triggered.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 14.5,
+     "dette_b": 15.67,
+     "ecart": 1.17,
+     "p_a": 0.5436,
+     "ecarts_par_tirage": [
+      2.0,
+      0.0
+     ],
+     "meme_sens": false,
+     "recits_ecartes": 1,
+     "inventions_a": [
+      "By early summer the shares crossed 191.76 CHF",
+      "By early summer the shares closed above 191.76",
+      "Cartier and Van Cleef jewellery growth in the January update came in firmer than feared"
+     ],
+     "inventions_b": [
+      "The stock fell below 164.14 and stayed below it for three consecutive weekly closes.",
+      "The support zone gave way.",
+      "The stock did not reach 191.76 CHF."
+     ]
+    },
+    "rang": 2,
+    "verdict": "très proche",
+    "mouvement": "="
+   },
+   {
+    "ticker": "LOGN.SW",
+    "nom": "Logitech",
+    "hors_univers": false,
+    "pourquoi_baisse": "A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
+    "criteres": [
+     {
+      "critere": "Quality",
+      "ok": true,
+      "detail": "Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)"
+     },
+     {
+      "critere": "10y vs S&P",
+      "ok": true,
+      "detail": "+749% vs S&P +286% (FinanceCharts, TotalRealReturns)"
+     },
+     {
+      "critere": "Drop ≥15%",
+      "ok": true,
+      "detail": "-28.2% at the low (Bastion)"
+     },
+     {
+      "critere": "Worse than S&P and sector",
+      "ok": true,
+      "detail": "-28.2% vs S&P -4.5%, sector -10.9%"
+     },
+     {
+      "critere": "Last quarter beat",
+      "ok": true,
+      "detail": "EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)"
+     },
+     {
+      "critere": "Guidance",
+      "ok": true,
+      "detail": "Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)"
+     },
+     {
+      "critere": "No real bad news",
+      "ok": null,
+      "detail": "Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3"
+     },
+     {
+      "critere": "P/E below 5y average",
+      "ok": true,
+      "detail": "16.9 vs 21.8 (tgmcharts)"
+     },
+     {
+      "critere": "Upside to 52w high ≥15%",
+      "ok": true,
+      "detail": "+16.6% (Bastion)"
+     }
+    ],
+    "bloque": "Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
+    "signal": {
+     "declenche": false,
+     "detail": "No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding"
+    },
+    "niveaux": {
+     "support": [
+      79.66,
+      81.01
+     ],
+     "invalidation": 78.07,
+     "declencheur": 88.0
+    },
+    "prochains_resultats": "2027-01-26",
+    "pas_achat_des": "2027-01-12",
+    "pourquoi": "Strong numbers and guidance above consensus, but the memory-cost debate is real and there is no signal yet.",
+    "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Logitech (LOGN.SW) closes at or above 99.77 CHF (+15% from 86.76) before it has 3 consecutive weekly closes below its support zone (below 79.66).",
+      "B": "B: anything else (it closes 3 weeks in a row below 79.66 first, or never reaches 99.77 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 86.76 CHF on 2026-12-29.",
+      "2. 52-week high 101.12 on 2026-06-02; trough 72.63 on 2026-06-30.",
+      "3. Drop at the trough -28.2%; S&P 500 over the same period -4.5%; sector ETF XLK -10.9%.",
+      "4. Support zone 79.66-81.01, touched 6 times (4 on weekly bars), price 6.63% above it.",
+      "5. 200-day moving average 81.37 (price 6.6% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=False.",
+      "7. Why it dropped (web check): A chip supplier's factory incident in June, plus analyst fears that higher memory costs will hurt PC and accessory demand (BofA, UBS, JPMorgan downgrades).",
+      "8. Quality: met. Leading brand, $1.51B cash, gross margin up 150bp; hardware, so limited recurring revenue (Logitech IR)",
+      "9. 10y vs S&P: met. +749% vs S&P +286% (FinanceCharts, TotalRealReturns)",
+      "10. Drop ≥15%: met. -28.2% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -28.2% vs S&P -4.5%, sector -10.9%",
+      "12. Last quarter beat: met. EPS $1.51 vs $1.13 expected; sales $1.22B above consensus (GuruFocus)",
+      "13. Guidance: met. Q3 sales midpoint $1.395B vs $1.3B consensus; full-year margin at top of 15-18% range (Investing, TipRanks)",
+      "14. No real bad news: not found. Real debate on memory costs and PC demand; supplier hit of $70-80M on Q3",
+      "15. P/E below 5y average: met. 16.9 vs 21.8 (tgmcharts)",
+      "16. Upside to 52w high ≥15%: met. +16.6% (Bastion)",
+      "17. What blocks: Debated memory-cost and PC-demand risk; check the zone held at the close after the Dec 15 low",
+      "18. Entry signal: not triggered. No higher low yet; needs a close above 88.0 CHF with the 79.7-81.0 zone holding",
+      "19. Next earnings: 2027-01-26."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "At the end of December 2026, Logitech closed at 86.76 CHF, still weighed down by the June supplier incident and the BofA, UBS and JPMorgan downgrades over memory costs. The support zone near 80 had held six times, and it held again. On January 26 the company reported results in line with its upbeat guidance. Margins stayed near the top of their range, and the supplier hit proved contained. The stock closed above 88, confirming a higher low. Through spring, memory-cost fears faded as PC demand stayed steady. A valuation of 16.9 times earnings, against a five-year average of 21.8, drew buyers back. By early summer it closed above 99.77, near its old high.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "In late December 2026, Logitech closed at 86.76 CHF, above the 79.66–81.01 support zone that had held six times and slightly above its 200-day average. On January 26 it reported a quarter that absorbed the $70–80M supplier hit while keeping full-year margin near the top of its range, in line with guidance that had beaten consensus. The stock closed above 88.0 CHF with the zone intact, forming the higher low it had lacked. Through spring, fears about memory costs faded as PC demand held up, and a downgraded leader trading at 16.9 times earnings attracted buyers. By summer it closed above 99.77 without ever breaking support.",
+       "dette": 21.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF in late December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The 79.66–81.01 support zone is below the price.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone had held six times.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was slightly above its 200-day moving average.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported a quarter on January 26.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The quarter absorbed the $70–80M supplier hit.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Full-year margin stayed near the top of its range in the report.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The quarter's results were in line with guidance.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Guidance had beaten consensus.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock closed above 88.0 CHF after earnings.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone stayed intact after the earnings.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock formed a higher low.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Before this, the stock lacked a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Fears about memory costs faded through spring.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "PC demand held up through spring.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Logitech was a downgraded leader.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock traded at 16.9 times earnings.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers were attracted to the stock because of its valuation.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By summer the stock closed above 99.77 CHF.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never broke support on the way to 99.77.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December, Logitech sat at 86.76 CHF, above a 79.66-81.01 zone that had held six times. The January 26 earnings did the work: the $70-80M supplier hit proved contained, and quarterly sales landed near the $1.395B midpoint, well above the $1.3B consensus. The stock closed above 88.0, confirming a higher low after the December dip. Through spring, memory costs eased and PC demand held up better than BofA, UBS and JPMorgan had feared. At 16.9 times earnings against a five-year average of 21.8, buyers returned. A brief pullback stalled above 81, and by early summer Logitech closed at 99.77, just shy of its 101.12 high.",
+       "dette": 15.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF at the end of December",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The 79.66-81.01 support zone had held six times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was above the support zone at end of December",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported earnings on January 26",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The supplier hit of $70-80M proved contained at the earnings",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Quarterly sales came in near the $1.395B midpoint, well above the $1.3B consensus",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock closed above 88.0 after the earnings, confirming a higher low after the December dip",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Memory costs eased through spring",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "PC demand held up better than BofA, UBS and JPMorgan had feared",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan had feared weaker demand from higher memory costs",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The P/E is 16.9 against a five-year average of 21.8",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers returned to the stock because of its valuation",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "A brief pullback occurred and stalled above 81",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By early summer Logitech closed at 99.77 CHF",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The 52-week high is 101.12",
+         "type": "F",
+         "invraisemblance": 0
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "On 29 December 2026 Logitech closed at 86.76 CHF, still short of the 88.0 close that would have confirmed a higher low. The January 26 results looked solid at first glance, but the $70-80M supplier hit from the June factory incident landed in the quarter, and management sounded cautious about memory costs. The worry behind the BofA, UBS and JPMorgan downgrades, that pricier memory would squeeze PC and accessory demand, began showing up in weaker retailer orders. The stock drifted back into the 79.66-81.01 zone it had defended six times, lost its 200-day average near 81.37, and this time did not bounce. Three straight weekly closes below 79.66 followed in spring, long before 99.77 came into view.",
+       "dette": 17.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF on 29 December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock was below the 88.0 close needed to confirm a higher low.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Logitech reported results on January 26 (2027).",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 26 results looked solid at first glance.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The $70-80M supplier hit from the June factory incident landed in the quarter reported in January.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Management sounded cautious about memory costs on the January call.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan downgraded the stock over fears that pricier memory would squeeze PC and accessory demand.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Weaker retailer orders began to show up, reflecting the memory-cost demand worry.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock drifted back into the 79.66-81.01 support zone after the January results.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been defended six times before.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell below its 200-day moving average near 81.37.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "This time the stock did not bounce from the support zone.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Three consecutive weekly closes below 79.66 occurred in spring 2027.",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never got close to 99.77 before the three weekly closes below support.",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December, Logitech closed at 86.76 CHF, comfortably above its 79.66-81.01 support zone and its 200-day average near 81.37. It never printed a higher low or a close above 88.0, so the entry signal stayed off. The January 26 report kept the margin story intact, but the June supplier incident cost $70-80M in the third quarter. Management also sounded cautious about spring, as higher memory costs began to weigh on PC buyers, the fear behind the BofA, UBS and JPMorgan downgrades. The stock drifted through its 200-day average and then the support zone, which had held six times. By early spring it had logged three straight weekly closes below 79.66, well short of 99.77.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Logitech closed at 86.76 CHF, still below the 88.0 close the entry signal needed and with no higher low in place. The January 26 earnings faced a high bar. Guidance had promised a Q3 sales midpoint above consensus, and the $70-80M supplier hit weighed on the quarter. Management sounded cautious on memory costs and PC demand, echoing the BofA, UBS and JPMorgan downgrades. The stock slid back toward the 79.66-81.01 zone it had held six times and lost its 200-day average near 81.37. This time buyers stayed away. Three straight weekly closes below 79.66 ended the setup long before 99.77 came into view.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Logitech closed at 86.76 CHF at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The close was below the 88.0 level needed for the entry signal",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "There was no higher low in place",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Earnings were scheduled for January 26",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Earnings faced a high bar",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Guidance had promised a Q3 sales midpoint above consensus",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "A $70-80M supplier hit weighed on the quarter",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Management sounded cautious on memory costs and PC demand on the January earnings call",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "BofA, UBS and JPMorgan had downgraded the stock over memory costs and PC demand worries",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock slid back toward the 79.66-81.01 support zone",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The support zone had been touched six times",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell below its 200-day average near 81.37",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The 200-day average was near 81.37",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers stayed away and the support zone did not hold this time",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock had three consecutive weekly closes below 79.66",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never came near 99.77 CHF before the setup ended",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 18.0,
+     "dette_b": 15.5,
+     "ecart": -2.5,
+     "p_a": 0.4073,
+     "ecarts_par_tirage": [
+      -1.0
+     ],
+     "meme_sens": true,
+     "recits_ecartes": 2,
+     "inventions_a": [
+      "By summer the stock closed above 99.77 CHF.",
+      "By early summer Logitech closed at 99.77 CHF",
+      "The quarter absorbed the $70–80M supplier hit."
+     ],
+     "inventions_b": [
+      "Three consecutive weekly closes below 79.66 occurred in spring 2027.",
+      "The stock had three consecutive weekly closes below 79.66",
+      "Management sounded cautious about memory costs on the January call."
+     ]
+    },
     "rang": 3,
     "verdict": "très proche",
     "mouvement": "="
@@ -1958,6 +4333,503 @@
     "pas_achat_des": "2027-01-12",
     "pourquoi": "Strong numbers and cheaper than usual, but far from a support zone before results.",
     "verdict_claude": "très proche",
+    "page": {
+     "version": "page-v1",
+     "question": {
+      "A": "A: within 12 months from today, Microsoft (MSFT) closes at or above 531.12 USD (+15% from 461.84) before it has 3 consecutive weekly closes below its support zone (below 369.03).",
+      "B": "B: anything else (it closes 3 weeks in a row below 369.03 first, or never reaches 531.12 within 12 months)."
+     },
+     "faits": [
+      "1. Last close 461.84 USD on 2026-12-29.",
+      "2. 52-week high 558.07 on 2026-11-04; trough 418.67 on 2026-12-16.",
+      "3. Drop at the trough -25.0%; S&P 500 over the same period -10.3%; sector ETF XLK -15.6%.",
+      "4. Support zone 369.03-378.17, touched 6 times (5 on weekly bars), price 18.12% above it.",
+      "5. 200-day moving average 449.74 (price 2.7% from it).",
+      "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=False.",
+      "7. Why it dropped (web check): Fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese AI access via the cloud.",
+      "8. Quality: met. Strong balance sheet; exact net debt/EBITDA not found",
+      "9. 10y vs S&P: met. +806% vs +289% (Exent)",
+      "10. Drop ≥15%: met. -25.0% at the low (Bastion)",
+      "11. Worse than S&P and sector: met. -25.0% vs S&P -10.3%, sector -15.6%",
+      "12. Last quarter beat: met. Sales $92.3B vs $90.6B; EPS $4.89 vs $4.72 (Yahoo, 24/7 Wall St)",
+      "13. Guidance: met. Q2 sales $96.0-97.1B vs $95.7B consensus (MarketBeat)",
+      "14. No real bad news: not found. Debate on AI spending, OpenAI and the US review (TNW, Invezz)",
+      "15. P/E below 5y average: met. About 24 vs 31 (FullRatio)",
+      "16. Upside to 52w high ≥15%: met. +20.8% (Bastion)",
+      "17. What blocks: No support zone nearby (18% below) and an ongoing debate",
+      "18. Entry signal: not triggered. Lower lows; wait for results, then a held support and a higher low",
+      "19. Next earnings: 2027-01-27."
+     ],
+     "recits": [
+      {
+       "issue": "A",
+       "tirage": 0,
+       "texte": "Raphael held off at 461.84, since no rebound signal had fired and the support zone sat far below. The late-January results settled the argument. Sales beat once more, the top of the earlier guidance range held, and management framed the heavy AI spending and the bond plan as capacity already spoken for by cloud customers. The stock dipped in the following weeks but carved a higher low well above the December trough of 418.67, then climbed back over its 200-day average. With the P/E near 24 against a five-year average of 31, buyers kept returning. The US review of Chinese cloud access ended mildly, OpenAI worries faded, and by autumn Microsoft closed above 531.12, never approaching 369.",
+       "dette": 19.0,
+       "affirmations": [
+        {
+         "texte": "Raphael stayed out of the stock at 461.84",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "No rebound signal had fired at that point",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The support zone sat far below the price",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Results were released in late January",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The late-January results settled the debate on the stock",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Sales beat expectations again in the January quarter",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Results stayed at the top of the earlier guidance range",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Management said the heavy AI spending and bond plan were capacity already committed by cloud customers",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock dipped in the weeks after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock made a higher low well above the December trough of 418.67",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock climbed back above its 200-day moving average",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The P/E was near 24 versus a five-year average of 31",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers kept returning to the stock",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access ended mildly",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "OpenAI worries faded",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "By autumn Microsoft closed above 531.12",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "The stock never approached 369",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "A",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Microsoft sat at 461.84, just above its 200-day average of 449.74, after sliding a quarter from its November high of 558.07 on fears about AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. The January 27 report did the heavy lifting: sales landed above the $96.0-97.1B guidance, and management showed AI revenue catching up with spending. The price never came near the 369 support. A higher low formed above the December trough of 418.67, the US review ended mildly, and, with the P/E near 24 against a five-year average of 31, buyers returned. By spring it closed above 531.12.",
+       "dette": 0.0,
+       "affirmations": [],
+       "exclu": true
+      },
+      {
+       "issue": "A",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, just above its 200-day average, after a 25% slide that was far worse than the S&P 500 or its sector. Investors feared heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. No rebound signal had fired yet. Then the January 27 results arrived. Echoing the previous quarter's beat and guidance, they showed AI revenue growth that reassured investors the spending was paying off. Shares held above the December trough, formed a higher low and broke local resistance. With a P/E near 24 against a five-year average of 31, buyers returned. The US review ended mildly, and by spring Microsoft closed above 531.12",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock closed just above its 200-day moving average",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had slid about 25%, far worse than the S&P 500 and its sector",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Investors feared heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "No rebound signal had fired yet",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Microsoft reported results on January 27",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The previous quarter had beaten expectations and guidance was above consensus",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 27 results echoed the prior beat and guidance",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The results showed AI revenue growth that reassured investors the spending was paying off",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Shares held above the December trough after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock formed a higher low after the results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock broke local resistance",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "P/E was near 24 against a five-year average of 31",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Buyers returned to the stock because of the low valuation",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access ended mildly",
+         "type": "H",
+         "invraisemblance": 3
+        },
+        {
+         "texte": "By spring Microsoft closed above 531.12",
+         "type": "H",
+         "invraisemblance": 3
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 0,
+       "texte": "On 29 December 2026 Microsoft closed at 461.84, barely above its 200-day average and still without a higher low. Results on 27 January beat estimates again, but the AI spending debate, the $25B bond plan and the OpenAI exposure kept buyers cautious, and the US review of Chinese cloud access dragged on. The stock retested the mid-400s in spring, climbed toward 500 by summer, then stalled as investors kept questioning the return on capital spending. Through autumn it drifted sideways, valued below its five-year average yet far from its 558.07 high. It never approached the 369 support either. By late December 2027 it had never closed at 531.12.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 on 29 December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The price was barely above its 200-day moving average",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock had not yet made a higher low",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Results on 27 January 2027 were released",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January results beat estimates again",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The AI spending debate kept buyers cautious after results",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The $25B bond plan and OpenAI exposure continued to worry investors",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The US review of Chinese cloud access dragged on",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock retested the mid-400s in spring",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock climbed toward 500 by summer",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock stalled in summer as investors questioned return on capital spending",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock drifted sideways through autumn",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock stayed valued below its five-year average P/E",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock stayed well below its 558.07 high",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never approached the 369 support zone",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never closed at or above 531.12 by late December 2027",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 1,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, rebounding from its 418.67 trough but still showing lower lows and no confirmed entry signal. On 27 January 2027, results again beat expectations and guidance held, yet the debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the call. The US review of Chinese AI access through the cloud dragged on without resolution. The shares hovered around the 200-day average and rallied into the low 500s before stalling. Investors wanted proof that AI spending would pay off. By the deadline Microsoft had never closed at 531.12 and had stayed well above the 369.03 support.",
+       "dette": 13.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock rebounded from a trough of 418.67.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock still showed lower lows and no confirmed entry signal.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "Microsoft reported results on 27 January 2027.",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 2027 results beat expectations.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Guidance held in the January 2027 report.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the earnings call.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The US review of Chinese AI access through the cloud dragged on without resolution.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The shares hovered around the 200-day average.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The shares rallied into the low 500s before stalling.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Investors wanted proof that AI spending would pay off.",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Microsoft never closed at or above 531.12 within the 12-month window.",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock stayed well above the 369.03 support throughout the period.",
+         "type": "H",
+         "invraisemblance": 1
+        }
+       ],
+       "exclu": false
+      },
+      {
+       "issue": "B",
+       "tirage": 2,
+       "texte": "At the end of December 2026, Microsoft closed at 461.84, after sliding a quarter from its November high of 558.07 on fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access. The January 27 results beat estimates again, but investors focused on capital spending rather than the upbeat guidance. The stock hovered around its 200-day average near 450 and never formed the higher low Raphael wanted. Through spring, the US review dragged on and OpenAI headlines kept the debate alive. Each rally stalled well short of the target. The support zone near 370 was never tested, but by December 2027, 531.12 remained out of reach.",
+       "dette": 14.0,
+       "affirmations": [
+        {
+         "texte": "Microsoft closed at 461.84 at the end of December 2026",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The stock fell from a November high of 558.07",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The decline was driven by fears over heavy AI spending, a $25B bond plan, OpenAI exposure and a US review of Chinese cloud access",
+         "type": "F",
+         "invraisemblance": 0
+        },
+        {
+         "texte": "The January 27 results beat estimates",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Guidance given with the results was upbeat",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "Investors focused on capital spending rather than the guidance",
+         "type": "H",
+         "invraisemblance": 2
+        },
+        {
+         "texte": "The stock hovered around its 200-day average near 450 after earnings",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The stock never formed a higher low",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Through spring, the US review dragged on",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "OpenAI headlines kept the debate alive through spring",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "Each rally stalled well short of the 531.12 target",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "The support zone near 370 was never tested",
+         "type": "H",
+         "invraisemblance": 1
+        },
+        {
+         "texte": "By December 2027, the stock had not reached 531.12",
+         "type": "H",
+         "invraisemblance": 2
+        }
+       ],
+       "exclu": false
+      }
+     ],
+     "parametres": {
+      "b1": 0.15,
+      "bornes": [
+       0.2,
+       0.8
+      ],
+      "n": 3,
+      "gain_pct": 15.0,
+      "horizon": "12 months",
+      "semaines": 3,
+      "narrateur": "claude-opus-5-5",
+      "verificateur": "claude-sonnet-5-5"
+     },
+     "problemes": [
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide",
+      "vérificateur: affirmation vide"
+     ],
+     "dette_a": 16.5,
+     "dette_b": 13.67,
+     "ecart": -2.83,
+     "p_a": 0.3953,
+     "ecarts_par_tirage": [
+      -5.0,
+      0.0
+     ],
+     "meme_sens": false,
+     "recits_ecartes": 1,
+     "inventions_a": [
+      "By autumn Microsoft closed above 531.12",
+      "The US review of Chinese cloud access ended mildly",
+      "By spring Microsoft closed above 531.12"
+     ],
+     "inventions_b": [
+      "The stock climbed toward 500 by summer",
+      "The stock never closed at or above 531.12 by late December 2027",
+      "The debate over heavy AI spending, the $25B bond plan and OpenAI exposure dominated the earnings call."
+     ]
+    },
     "rang": 4,
     "verdict": "très proche",
     "mouvement": "="
@@ -1973,6 +4845,12 @@
    "in": 17435,
    "out": 6829,
    "usd": 0.145
+  },
+  "page_rerun": {
+   "appels": 49,
+   "in": 80145,
+   "out": 21112,
+   "usd": 0.514
   }
  },
  "nb_univers": 110,
