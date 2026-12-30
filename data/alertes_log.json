@@ -1,5 +1,47 @@
 [
  {
+  "date": "2026-12-30",
+  "ticker": "CFR.SW",
+  "nom": "Richemont (Cartier)",
+  "type": "approche",
+  "texte": "À 1.09 % de la zone 164.14-166.27 (3 touches)."
+ },
+ {
+  "date": "2026-12-30",
+  "ticker": "6758.T",
+  "nom": "Sony",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 64 · zone 4150.86-4248.31"
+ },
+ {
+  "date": "2026-12-30",
+  "ticker": "9983.T",
+  "nom": "Fast Retailing (Uniqlo)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 73 · zone 74280.00-75259.11"
+ },
+ {
+  "date": "2026-12-30",
+  "ticker": "BMW.DE",
+  "nom": "BMW",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 75 · zone 58.32-59.30"
+ },
+ {
+  "date": "2026-12-30",
+  "ticker": "MBG.DE",
+  "nom": "Mercedes-Benz",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 75 · zone 37.09-37.66"
+ },
+ {
+  "date": "2026-12-30",
+  "ticker": "SU.PA",
+  "nom": "Schneider Electric (electrical equipment)",
+  "type": "statut_Near Zone",
+  "texte": "Near Zone · score 78 · zone 219.27-225.62"
+ },
+ {
   "date": "2026-12-29",
   "ticker": "CFR.SW",
   "nom": "Richemont (Cartier)",
