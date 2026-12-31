@@ -7,7 +7,7 @@
   },
   "NOVN.SW": {
    "statut": "Emerging",
-   "score": 40
+   "score": 39
   },
   "LISN.SW": {
    "statut": "In Zone",
@@ -15,15 +15,15 @@
   },
   "LOGN.SW": {
    "statut": "Emerging",
-   "score": 75
+   "score": 74
   },
   "GIVN.SW": {
    "statut": "Emerging",
-   "score": 37
+   "score": 38
   },
   "CFR.SW": {
-   "statut": "Near Zone",
-   "score": 58
+   "statut": "In Zone",
+   "score": 59
   },
   "UHR.SW": {
    "statut": "Near Zone",
@@ -55,11 +55,11 @@
   },
   "GEBN.SW": {
    "statut": "In Zone",
-   "score": 72
+   "score": 73
   },
   "KNIN.SW": {
    "statut": "Near Zone",
-   "score": 78
+   "score": 77
   },
   "LONN.SW": {
    "statut": "Emerging",
@@ -95,26 +95,26 @@
   },
   "EL.PA": {
    "statut": "Emerging",
-   "score": 61
+   "score": 63
   },
   "SU.PA": {
-   "statut": "Near Zone",
-   "score": 78
+   "statut": "Emerging",
+   "score": 77
   },
   "DSY.PA": {
    "statut": "Near Zone",
-   "score": 74
+   "score": 78
   },
   "ASML.AS": {
    "statut": "Emerging",
    "score": 53
   },
   "ADYEN.AS": {
-   "statut": "Near Zone",
-   "score": 52
+   "statut": "Emerging",
+   "score": 51
   },
   "HEIA.AS": {
-   "statut": "Near Zone",
+   "statut": "In Zone",
    "score": 40
   },
   "WKL.AS": {
@@ -127,7 +127,7 @@
   },
   "SAP.DE": {
    "statut": "Near Zone",
-   "score": 61
+   "score": 60
   },
   "NOVO-B.CO": {
    "statut": "Emerging",
@@ -159,11 +159,11 @@
   },
   "SPOT": {
    "statut": "Emerging",
-   "score": 56
+   "score": 57
   },
   "AAPL": {
    "statut": "In Zone",
-   "score": 40
+   "score": 41
   },
   "MSFT": {
    "statut": "Emerging",
@@ -175,7 +175,7 @@
   },
   "AMZN": {
    "statut": "Emerging",
-   "score": 61
+   "score": 62
   },
   "META": {
    "statut": "Emerging",
@@ -183,27 +183,27 @@
   },
   "NVDA": {
    "statut": "Emerging",
-   "score": 50
+   "score": 53
   },
   "NFLX": {
    "statut": "In Zone",
-   "score": 68
+   "score": 63
   },
   "ADBE": {
    "statut": "No zone",
    "score": 20
   },
   "CRM": {
-   "statut": "In Zone",
-   "score": 71
+   "statut": "Emerging",
+   "score": 37
   },
   "INTU": {
-   "statut": "Emerging",
-   "score": 41
+   "statut": "Near Zone",
+   "score": 42
   },
   "NOW": {
-   "statut": "Emerging",
-   "score": 46
+   "statut": "In Zone",
+   "score": 67
   },
   "AVGO": {
    "statut": "Emerging",
@@ -223,15 +223,15 @@
   },
   "MA": {
    "statut": "Emerging",
-   "score": 40
+   "score": 36
   },
   "AXP": {
-   "statut": "Near Zone",
-   "score": 80
+   "statut": "In Zone",
+   "score": 82
   },
   "SPGI": {
    "statut": "Emerging",
-   "score": 68
+   "score": 69
   },
   "MCO": {
    "statut": "In Zone",
@@ -247,35 +247,35 @@
   },
   "WMT": {
    "statut": "Near Zone",
-   "score": 71
+   "score": 72
   },
   "KO": {
    "statut": "Near Zone",
-   "score": 26
+   "score": 22
   },
   "PEP": {
    "statut": "Near Zone",
-   "score": 85
+   "score": 83
   },
   "PG": {
    "statut": "Emerging",
    "score": 35
   },
   "CL": {
-   "statut": "Near Zone",
+   "statut": "In Zone",
    "score": 40
   },
   "MNST": {
-   "statut": "Emerging",
-   "score": 57
+   "statut": "Near Zone",
+   "score": 58
   },
   "HSY": {
    "statut": "Near Zone",
-   "score": 79
+   "score": 82
   },
   "MDLZ": {
-   "statut": "Near Zone",
-   "score": 78
+   "statut": "In Zone",
+   "score": 81
   },
   "HD": {
    "statut": "In Zone",
@@ -287,11 +287,11 @@
   },
   "SBUX": {
    "statut": "Near Zone",
-   "score": 53
+   "score": 60
   },
   "MCD": {
-   "statut": "In Zone",
-   "score": 81
+   "statut": "Near Zone",
+   "score": 85
   },
   "LULU": {
    "statut": "No zone",
@@ -299,15 +299,15 @@
   },
   "DECK": {
    "statut": "Near Zone",
-   "score": 58
+   "score": 60
   },
   "CMG": {
    "statut": "Emerging",
    "score": 59
   },
   "BKNG": {
-   "statut": "Near Zone",
-   "score": 76
+   "statut": "In Zone",
+   "score": 78
   },
   "ABNB": {
    "statut": "Emerging",
@@ -331,7 +331,7 @@
   },
   "ISRG": {
    "statut": "Emerging",
-   "score": 61
+   "score": 62
   },
   "LLY": {
    "statut": "Emerging",
@@ -339,7 +339,7 @@
   },
   "JNJ": {
    "statut": "Near Zone",
-   "score": 54
+   "score": 55
   },
   "ZTS": {
    "statut": "Near Zone",
@@ -366,8 +366,8 @@
    "score": 50
   },
   "6758.T": {
-   "statut": "Near Zone",
-   "score": 64
+   "statut": "In Zone",
+   "score": 60
   },
   "7974.T": {
    "statut": "Emerging",
@@ -383,7 +383,7 @@
   },
   "9983.T": {
    "statut": "Near Zone",
-   "score": 73
+   "score": 72
   },
   "7309.T": {
    "statut": "In Zone",
@@ -395,7 +395,7 @@
   },
   "8035.T": {
    "statut": "Emerging",
-   "score": 58
+   "score": 57
   },
   "4911.T": {
    "statut": "Emerging",
@@ -403,23 +403,23 @@
   },
   "PUM.DE": {
    "statut": "Near Zone",
-   "score": 55
+   "score": 60
   },
   "BMW.DE": {
-   "statut": "Near Zone",
-   "score": 75
+   "statut": "Emerging",
+   "score": 73
   },
   "MBG.DE": {
-   "statut": "Near Zone",
-   "score": 75
+   "statut": "Emerging",
+   "score": 74
   },
   "P911.DE": {
    "statut": "Emerging",
-   "score": 70
+   "score": 69
   },
   "BN.PA": {
    "statut": "In Zone",
-   "score": 78
+   "score": 72
   },
   "RI.PA": {
    "statut": "In Zone",
@@ -435,31 +435,31 @@
   },
   "TSLA": {
    "statut": "Emerging",
-   "score": 56
+   "score": 55
   },
   "PYPL": {
-   "statut": "Near Zone",
-   "score": 76
+   "statut": "In Zone",
+   "score": 78
   },
   "GRMN": {
    "statut": "Emerging",
-   "score": 72
+   "score": 71
   },
   "EL": {
-   "statut": "Near Zone",
-   "score": 59
+   "statut": "In Zone",
+   "score": 60
   },
   "BEI.DE": {
    "statut": "In Zone",
-   "score": 70
+   "score": 71
   },
   "ZAL.DE": {
    "statut": "Near Zone",
-   "score": 78
+   "score": 79
   },
   "RL": {
    "statut": "In Zone",
-   "score": 92
+   "score": 93
   },
   "CROX": {
    "statut": "Emerging",
