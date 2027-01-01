@@ -261,6 +261,13 @@ function pageLines(x) {
   L.push(["gap", ""]);
   return L;
 }
+function pgModels(ev) {
+  const nm = m => String(m || "").replace(/^claude-/, "").replace(/-(\d)-(\d)$/, " $1.$2").replace(/^\w/, c => c.toUpperCase());
+  const p = ev.find(x => x.page?.parametres)?.page.parametres;
+  if (!p || p.verificateur === p.narrateur) return `runs on Claude ${nm(p?.narrateur || "claude-opus-5-5")}`;
+  return `stories by ${nm(p.narrateur)} · checks by ${nm(p.verificateur)}${p.reprise ? `, ${nm(p.reprise)} on retry` : ""}`;
+}
+
 function pageTabHTML(list) {
   const ev = list.filter(x => x.page);
   const fin = list.length;
@@ -270,7 +277,7 @@ function pageTabHTML(list) {
     : `<small>FINALISTS</small><div class="pc off"><u>··</u><strong>None yet</strong><p>${fin ? `${fin} finalists, not judged by Page yet` : "no finalist in the last scan"}</p></div>`;
   return `<section id="pgx">
     <div class="pg-hd"><svg class="pg-mk" viewBox="0 0 32 32"><path class="o" d="M4 26h24"/><path class="o" d="M6 20c4 0 5-12 10-12s6 12 10 12"/><circle class="dot" cx="16" cy="8" r="2.4"/></svg>
-      <div><div class="pg-nm">P A G E<i>_</i></div><div class="pg-sub">decides Pass (P(A) ≥ ${Math.round((TOP?.listes?.page_seuil ?? 0.6) * 100)}%) or Close · assumption-debt agent · stories by Claude Opus 5.5 · checks by Sonnet 5.5, Opus 5.5 on retry · ${ev.length ? `<b>${ev.length}</b> finalists · scan of <b>${esc(TOP?.date || "")}</b>` : "waiting for its first run"} · method in test</div></div></div>
+      <div><div class="pg-nm">P A G E<i>_</i></div><div class="pg-sub">decides Pass (P(A) ≥ ${Math.round((TOP?.listes?.page_seuil ?? 0.6) * 100)}%) or Close · assumption-debt agent · ${pgModels(ev)} · ${ev.length ? `<b>${ev.length}</b> finalists · scan of <b>${esc(TOP?.date || "")}</b>` : "waiting for its first run"} · method in test</div></div></div>
     <div class="pg-mid"><div class="pg-log"><div class="pg-lines" id="pglines"></div></div><div class="pg-go">${side}</div></div>
     <div class="pg-cmd"><label>page ❯</label><span class="hint">replay of the last scan, not live · Claude sources and checks every rule (pricing power and temporary problem included), Page decides Pass or Close · rejected names never reach Page</span><span class="nx">next scan: weeknights, results in the morning</span></div>
   </section>`;

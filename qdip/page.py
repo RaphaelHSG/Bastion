@@ -23,7 +23,7 @@ from pathlib import Path
 VERSION = "page-v1"
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "page"
 NARRATEUR = os.environ.get("PAGE_NARRATEUR", "claude-opus-5-5")
-VERIFICATEUR = os.environ.get("PAGE_VERIFICATEUR", "claude-sonnet-5-5")
+VERIFICATEUR = os.environ.get("PAGE_VERIFICATEUR", "claude-opus-5-5")  # tout Opus depuis le 01.01 (choix de Raphael)
 REPRISE = os.environ.get("PAGE_REPRISE", "claude-opus-5-5")  # vérificateur de secours si la réponse revient vide
 N = int(os.environ.get("PAGE_N", "3"))
 B1 = float(os.environ.get("PAGE_B1", "0.15"))
