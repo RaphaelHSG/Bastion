@@ -84,9 +84,11 @@ function decisionHTML(x) {
   const fails = (x.criteres || []).filter(c => c.ok === false).map(c => c.critere);
   const sig = x.signal ? (x.signal.declenche ? `<b class="up">entry signal triggered</b>` : `<b class="dn">entry signal not triggered yet</b>`) : "";
   const ear = x.pas_achat_des ? ` · no buying from ${esc(x.pas_achat_des)} (2 weeks before earnings)` : x.resultats_14j ? ` · <b class="dn">earnings within 2 weeks: no buying</b>` : "";
+  const nv = x.non_verifies || [];
   const head = !p ? `<b>Close</b> · not judged by Page, so it cannot be a Pass`
     : `<b class="amb">${(x.verdict || "").startsWith("passe") ? "Pass" : "Close"}</b> · Page P(A) ${Math.round(p.p_a * 100)}% ${p.p_a >= th / 100 ? "≥" : "<"} ${th}% threshold`;
   return `<div class="why"><span class="amb">Decision</span> ${head}
+    ${nv.length ? `<br>Blocking rule not verified, so it cannot be a Pass: ${esc(nv.join(", "))}` : ""}
     ${fails.length ? `<br><b class="dn">Strategy rule not met: ${esc(fails.join(", "))}</b>` : ""}
     ${sig || ear ? `<br>${sig}${ear}. Pass does not mean buy now.` : ""}</div>`;
 }
