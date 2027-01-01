@@ -24,6 +24,7 @@ VERSION = "page-v1"
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts" / "page"
 NARRATEUR = os.environ.get("PAGE_NARRATEUR", "claude-opus-5-5")
 VERIFICATEUR = os.environ.get("PAGE_VERIFICATEUR", "claude-sonnet-5-5")
+REPRISE = os.environ.get("PAGE_REPRISE", "claude-opus-5-5")  # vérificateur de secours si la réponse revient vide
 N = int(os.environ.get("PAGE_N", "3"))
 B1 = float(os.environ.get("PAGE_B1", "0.15"))
 BORNES = (0.20, 0.80)
@@ -207,13 +208,15 @@ def evaluer(fiche, dossier, call=appel, n=None, seed=None):
 
     def verifier(texte):
         user = base + "\n\nStory to check:\n" + neutraliser(texte)
-        for _ in range(3):
+        # Sonnet d'abord ; s'il renvoie une réponse vide ou cassée, on reprend avec Opus (décision de Raphael, 01.01)
+        for model in (VERIFICATEUR, REPRISE, REPRISE):
+            txt = ""
             try:
-                txt, u = call(VERIFICATEUR, sys_v, user, SCHEMA)
+                txt, u = call(model, sys_v, user, SCHEMA)
                 usage.append(u)
                 return lire(txt)
             except (ValueError, KeyError, json.JSONDecodeError) as e:
-                raisons.append(f"vérificateur: {e}")
+                raisons.append(f"vérificateur {model}: {e} · réponse: {str(txt)[:160]}")
         return None  # ce récit sera écarté du calcul, pas tout le titre
 
     with ThreadPoolExecutor(max_workers=6) as ex:
@@ -225,7 +228,7 @@ def evaluer(fiche, dossier, call=appel, n=None, seed=None):
            "recits": [{"issue": i, "tirage": k, "texte": recits[(i, k)], "dette": dette(affs[(i, k)] or []),
                        "affirmations": affs[(i, k)] or []} for (i, k) in sorted(recits)],
            "parametres": {"b1": B1, "bornes": BORNES, "n": n, "gain_pct": GAIN, "horizon": HORIZON, "semaines": SEMAINES,
-                          "narrateur": NARRATEUR, "verificateur": VERIFICATEUR},
+                          "narrateur": NARRATEUR, "verificateur": VERIFICATEUR, "reprise": REPRISE},
            "problemes": raisons, "usage": usage}
     ok = [r for r in res["recits"] if valide(r)]
     if sum(r["issue"] == "A" for r in ok) < 2 or sum(r["issue"] == "B" for r in ok) < 2:
