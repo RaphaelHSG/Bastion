@@ -16,6 +16,9 @@ Acheter une entreprise de grande qualité, que je connais et apprécie, dont le 
 - Dernier trimestre : CA ET bénéfice au-dessus du consensus.
 - Guidance maintenue ou relevée.
 - Aucune vraie mauvaise nouvelle (réglementation, concurrence, produit, direction). Un problème réel et débattu n'est pas une baisse « sans raison ».
+- **Pouvoir de prix** (idée de TCI, ajoutée le 01.01) : l'entreprise a monté ses prix plus vite que l'inflation ces dernières années sans perdre de marge ni de clients. Sinon, le titre est écarté.
+- **Baisse temporaire** (idée de Pershing, ajoutée le 01.01) : le problème touche le cours, pas l'entreprise (ses ventes, ses marges, sa position restent intactes). Si le problème abîme vraiment l'entreprise, le titre est écarté.
+- Ces deux filtres et « aucune vraie mauvaise nouvelle » sont **bloquants** : un titre qui en rate un est écarté, il n'est ni « passe » ni « très proche ».
 - P/E sous sa moyenne 5 ans.
 - Cas admis : une action qui glisse avant ses résultats par simple positionnement du marché, sans mauvaise nouvelle.
 

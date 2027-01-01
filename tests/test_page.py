@@ -63,3 +63,15 @@ class TestTraduire(unittest.TestCase):
         self.assertEqual(r["recits"][0]["affirmations"][0]["texte"], "The stock rises")
         self.assertEqual(r["inventions_a"], ["The stock rises"])
         self.assertEqual((r["p_a"], r["ecart"]), (0.6, 2.0))
+
+
+class TestBloquants(unittest.TestCase):
+    def test_critere_bloquant_ecarte(self):
+        import run
+        L = {"passe": [{"ticker": "ISRG", "criteres": [{"critere": "No real bad news", "ok": False}], "page": {"p_a": 0.7}}],
+             "tres_proche": [{"ticker": "AXP", "criteres": [{"critere": "Pricing power", "ok": True}], "page": {"p_a": 0.65}},
+                             {"ticker": "MSFT", "criteres": [{"critere": "Temporary problem", "ok": False}]}]}
+        L = run.page_decide(L)
+        self.assertEqual([x["ticker"] for x in L["passe"]], ["AXP"])
+        self.assertEqual(L["tres_proche"], [])
+        self.assertEqual({e["ticker"] for e in L["ecartes"]}, {"ISRG", "MSFT"})

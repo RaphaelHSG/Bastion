@@ -72,6 +72,8 @@ def page_classer(listes, compacts):
     usage = []
     for k in ("passe", "tres_proche"):
         for x in listes.get(k, []):
+            if any(c.get("critere") in BLOQUANTS and c.get("ok") is False for c in x.get("criteres") or []):
+                continue  # sera écarté par page_decide : inutile de payer Page
             try:
                 x["page"] = page.evaluer(x, compacts.get(x.get("ticker")))
                 usage += x["page"].pop("usage", [])
@@ -86,6 +88,7 @@ def page_classer(listes, compacts):
 
 
 PAGE_SEUIL = float(os.environ.get("PAGE_SEUIL", "0.60"))
+BLOQUANTS = ("No real bad news", "Pricing power", "Temporary problem")  # 01.01 : aucun écart toléré
 
 
 def page_decide(listes):
@@ -95,6 +98,11 @@ def page_decide(listes):
     tous = []
     for k in ("passe", "tres_proche"):
         for x in listes.get(k, []):
+            rates = [c.get("critere") for c in x.get("criteres") or [] if c.get("critere") in BLOQUANTS and c.get("ok") is False]
+            if rates:  # filet de sécurité : ces critères écartent le titre, même si Claude l'a laissé en finaliste
+                listes.setdefault("ecartes", []).append({"ticker": x.get("ticker"), "nom": x.get("nom"),
+                                                         "raison": "Fails a blocking rule: " + ", ".join(rates)})
+                continue
             x.setdefault("verdict_claude", "passe" if k == "passe" else "très proche")
             tous.append(x)
     pa = lambda x: (x.get("page") or {}).get("p_a")

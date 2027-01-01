@@ -42,8 +42,10 @@ qualité et sans vraie mauvaise nouvelle.
 4. **Entrée.** Seulement pour les noms retenus : support et signal de rebond **depuis le dossier** (ne recalcule pas,
    n'invente pas de niveau ; s'il n'y a pas de support valable, dis-le). Donne ce qu'il faut pour déclencher (clôture
    au-dessus de X, ou creux plus haut au-dessus de Y). Fenêtre sans achat : 14 jours avant les prochains résultats.
-5. **Listes.** « passe » = tout est rempli. « très proche » = un seul point bloque ou reste à confirmer, ou un
-   problème réel et débattu (cas Intuitive Surgical). Environ 5 noms au total, moins s'il n'y en a pas assez :
+5. **Listes.** « passe » = tout est rempli. « très proche » = un seul point bloque ou reste à confirmer.
+   **Trois critères ne tolèrent aucun écart** (décision du 01.01) : « No real bad news », « Pricing power » et
+   « Temporary problem ». Un titre qui en rate un (`ok: false`) est **écarté**, jamais « très proche ». Un problème
+   réel et débattu (cas Intuitive Surgical) rate « No real bad news ». Environ 5 noms au total, moins s'il n'y en a pas assez :
    **ne remplis jamais**. Une liste vide est une réponse normale.
 
 Budget : garde la plupart de tes recherches pour l'étape 3. Si tu arrives au bout des recherches avant d'avoir
@@ -71,10 +73,12 @@ viennent du dossier ; les fondamentaux du web, avec source.
    {"ticker": "ticker Yahoo du dossier", "nom": "...", "hors_univers": false,
     "pourquoi_baisse": "1-2 sentences",
     "criteres": [{"critere": "Quality | 10y vs S&P | Drop ≥15% | Worse than S&P and sector | Last quarter beat |
-                  Guidance | No real bad news | P/E below 5y average | Upside to 52w high ≥15%", "ok": true | false | null, "detail": "figures + source name"}],
+                  Guidance | No real bad news | Pricing power | Temporary problem | P/E below 5y average | Upside to 52w high ≥15%", "ok": true | false | null, "detail": "figures + source name"}],
     "bloque": "what blocks, or null",
     "signal": {"declenche": true | false, "detail": "what is needed to trigger"},
     "niveaux": {"support": [bas, haut] ou null, "invalidation": nombre ou null, "declencheur": nombre ou null},
     "prochains_resultats": "AAAA-MM-JJ ou null", "pas_achat_des": "AAAA-MM-JJ ou null",
     "pourquoi": "one sentence summary for the list"}
    `ok: null` = non trouvé. Une ligne par critère du prompt, dans cet ordre.
+   « Pricing power » : prix montés plus vite que l'inflation sans perte de marge ni de clients (chiffres + source).
+   « Temporary problem » : le problème touche le cours, pas l'entreprise (ventes, marges, position intactes).
