@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parent
 DATA, DOCS = ROOT / "data", ROOT / "docs" / "data"
 APP_URL = os.environ.get("APP_URL", "https://raphaelhsg.github.io/Bastion/")
 POTENTIEL_MIN = float(os.environ.get("POTENTIEL_MIN", "15"))  # % jusqu'au plus haut 52 sem. (frais bancaires)
-SEUIL_BAISSE = float(os.environ.get("SEUIL_PREFILTRE", "-12"))  # marge sous le repère de -15 %, l'IA tranche
 
 
 def load(p, default):
@@ -56,6 +55,7 @@ def compact(d, pire):
             "cours": d["cours"], "date_cours": d.get("date_cours"), "plus_haut_52s": d.get("plus_haut_52s"),
             "date_plus_haut": d.get("date_plus_haut"), "creux": d.get("creux_depuis"), "date_creux": d.get("date_creux"),
             "baisse_au_creux_pct": d["baisse_au_creux_pct"], "baisse_actuelle_pct": d.get("baisse_actuelle_pct"),
+            "potentiel_plus_haut_pct": d.get("distance_plus_haut_avant_baisse_pct"),
             "sp500_meme_periode_pct": d.get("sp500_meme_periode_pct"), "secteur_etf": d.get("secteur_etf"),
             "secteur_meme_periode_pct": d.get("secteur_meme_periode_pct"), "baisse_plus_forte_que_sp_et_secteur": pire,
             "mm200": d.get("mm200"), "cours_vs_mm200_pct": d.get("cours_vs_mm200_pct"),
@@ -72,7 +72,7 @@ def page_classer(listes, compacts):
     usage = []
     for k in ("passe", "tres_proche"):
         for x in listes.get(k, []):
-            if any(c.get("critere") in BLOQUANTS and c.get("ok") is False for c in x.get("criteres") or []):
+            if motif_rejet(x):
                 continue  # sera écarté par page_decide : inutile de payer Page
             try:
                 x["page"] = page.evaluer(x, compacts.get(x.get("ticker")))
@@ -88,26 +88,49 @@ def page_classer(listes, compacts):
 
 
 PAGE_SEUIL = float(os.environ.get("PAGE_SEUIL", "0.60"))
-BLOQUANTS = ("No real bad news", "Pricing power", "Temporary problem")  # 01.01 : aucun écart toléré
+# Critères revus le 01.01.2027 : ce qui peut casser l'entreprise bloque, la solidité et le prix tolèrent un raté
+BLOQUANTS = ("Durable advantage", "Pricing power", "Temporary problem", "Results and guidance", "Estimates holding")
+TOLERES = ("High profitability", "Manageable debt", "Reasonable price")
+ANCIENS_BLOQUANTS = ("No real bad news",)  # rapports d'avant la révision
+
+
+def motif_rejet(x):
+    """Raison d'écarter le titre avant Page, ou None."""
+    rates = [c.get("critere") for c in x.get("criteres") or [] if c.get("ok") is False]
+    durs = [c for c in rates if c in BLOQUANTS + ANCIENS_BLOQUANTS]
+    if durs:
+        return "Fails a blocking rule: " + ", ".join(durs)
+    mous = [c for c in rates if c in TOLERES]
+    return "Fails two or more rules: " + ", ".join(mous) if len(mous) >= 2 else None
+
+
+def non_verifies(x):
+    """Critères bloquants sans réponse : le titre ne peut pas être Pass. Vide pour un rapport d'avant la révision."""
+    vus = {c.get("critere"): c.get("ok") for c in x.get("criteres") or []}
+    if not any(n in vus for n in ("Durable advantage", "Results and guidance", "Estimates holding") + TOLERES):
+        return []
+    return [n for n in BLOQUANTS if vus.get(n) is None]
 
 
 def page_decide(listes):
     """Demande de Raphael (29.12) : l'agent Claude fait le sourcing (finalistes = « passe » + « très proche » de
     Claude, après la règle des +15 %), puis c'est Page qui décide : Pass si P(A) >= PAGE_SEUIL, sinon Close.
+    Un critère bloquant non vérifié empêche aussi le Pass.
     Un titre sans résultat de Page reste Close (« not judged by Page »). Le verdict de Claude est gardé à part."""
     tous = []
     for k in ("passe", "tres_proche"):
         for x in listes.get(k, []):
-            rates = [c.get("critere") for c in x.get("criteres") or [] if c.get("critere") in BLOQUANTS and c.get("ok") is False]
-            if rates:  # filet de sécurité : ces critères écartent le titre, même si Claude l'a laissé en finaliste
+            motif = motif_rejet(x)
+            if motif:  # filet de sécurité : ces critères écartent le titre, même si Claude l'a laissé en finaliste
                 listes.setdefault("ecartes", []).append({"ticker": x.get("ticker"), "nom": x.get("nom"),
-                                                         "raison": "Fails a blocking rule: " + ", ".join(rates)})
+                                                         "raison": motif})
                 continue
+            x["non_verifies"] = non_verifies(x)
             x.setdefault("verdict_claude", "passe" if k == "passe" else "très proche")
             tous.append(x)
     pa = lambda x: (x.get("page") or {}).get("p_a")
     tous.sort(key=lambda x: -(pa(x) or 0))
-    listes["passe"] = [x for x in tous if pa(x) is not None and pa(x) >= PAGE_SEUIL]
+    listes["passe"] = [x for x in tous if pa(x) is not None and pa(x) >= PAGE_SEUIL and not x["non_verifies"]]
     listes["tres_proche"] = [x for x in tous if x not in listes["passe"]]
     listes["page_seuil"] = PAGE_SEUIL
     return listes
@@ -173,31 +196,20 @@ def cmd_top():
     dossiers = cmd_suivi()
     prec = load(DATA / "watchlist.json", {})
     positions = load(DATA / "positions.json", {"lignes": []})["lignes"]
-    garder = {x["ticker"] for x in suivis()} | {p["ticker"] for p in positions} | {x["ticker"] for x in prec.get("top10", [])}
-    # Comme le prompt : on part des fondamentaux, pas du graphique. Tous les titres de l'univers qui ont vraiment
-    # baissé sont candidats (aucun tri par score technique, qui écartait par ex. Microsoft) ; les zones ne servent
-    # qu'au signal d'entrée. D'abord ceux qui ont baissé plus que le S&P et leur secteur, puis par ampleur de baisse.
+    # Révision du 01.01 : un seul filtre de prix, +15 % jusqu'au plus haut 52 sem. (frais bancaires), ce qui impose déjà
+    # une baisse d'au moins 13 %. D'abord les titres posés sur une vraie zone de rebond (≥ 3 touches), par distance.
     def pire_que_marche(d):
         b, sp, sec = d["baisse_au_creux_pct"], d.get("sp500_meme_periode_pct"), d.get("secteur_meme_periode_pct")
         return (sp is None or b < sp) and (sec is None or b < sec)
-    dips = sorted([d for d in dossiers.values() if d["baisse_au_creux_pct"] <= SEUIL_BAISSE and not d["ticker"].endswith(".MI")],
-                  key=lambda d: (not pire_que_marche(d), d["baisse_au_creux_pct"]))
-    # demande du 25.12 : la zone de rebond passe en premier ; un titre posé sur un vrai support (≥ 3 touches, à moins
-    # de ~5 %) est candidat même si sa baisse est plus faible
-    def sur_support(d):
-        z = d.get("zone_sous_cours") or {}
-        return d.get("statut") in ("In Zone", "Near Zone") and (z.get("touches") or 0) >= 3 and not d["ticker"].endswith(".MI")
-    zones = sorted([d for d in dossiers.values() if d not in dips and sur_support(d)], key=lambda d: d.get("distance_zone_sous_cours_pct") or 99)
-    candidats = dips + zones + [d for d in dossiers.values() if d["ticker"] in garder and d not in dips and d not in zones]
-    # règle du 27.12 (frais bancaires) : au moins +15 % de potentiel jusqu'au plus haut 52 semaines
     def potentiel(d):
         return (d["plus_haut_52s"] / d["cours"] - 1) * 100 if d.get("plus_haut_52s") and d.get("cours") else None
-    trop_proches = [d for d in candidats if potentiel(d) is not None and potentiel(d) < POTENTIEL_MIN]
-    candidats = [d for d in candidats if d not in trop_proches]
-    pris = {d["ticker"] for d in candidats}
-    ecartes = [{"ticker": t, "nom": d["nom"], "baisse_au_creux_pct": d["baisse_au_creux_pct"]}
-               for t, d in dossiers.items() if t not in pris] + \
-              [{"ticker": d["ticker"], "nom": d["nom"], "raison": f"potentiel jusqu'au plus haut 52 sem. de {potentiel(d):.1f} % seulement (< {POTENTIEL_MIN:.0f} %)"}
+    def ordre(d):
+        z, dist = d.get("zone_sous_cours") or {}, d.get("distance_zone_sous_cours_pct")
+        return (0, dist) if (z.get("touches") or 0) >= 3 and dist is not None else (1, d["baisse_au_creux_pct"])
+    admis = [d for d in dossiers.values() if not d["ticker"].endswith(".MI")]
+    trop_proches = [d for d in admis if potentiel(d) is not None and potentiel(d) < POTENTIEL_MIN]
+    candidats = sorted([d for d in admis if d not in trop_proches], key=ordre)
+    ecartes = [{"ticker": d["ticker"], "nom": d["nom"], "raison": f"potentiel jusqu'au plus haut 52 sem. de {potentiel(d):.1f} % seulement (< {POTENTIEL_MIN:.0f} %)"}
                for d in trop_proches]
     scan = load(DOCS / "scan.json", {})
     payload = {"date": today, "precedents": {k: [x.get("ticker") for x in prec.get(k, [])] for k in ("passe", "tres_proche")},

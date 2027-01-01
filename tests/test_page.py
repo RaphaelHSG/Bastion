@@ -75,3 +75,22 @@ class TestBloquants(unittest.TestCase):
         self.assertEqual([x["ticker"] for x in L["passe"]], ["AXP"])
         self.assertEqual(L["tres_proche"], [])
         self.assertEqual({e["ticker"] for e in L["ecartes"]}, {"ISRG", "MSFT"})
+
+    def test_criteres_revises(self):
+        import run
+        def fiche(t, **ko):
+            noms = run.BLOQUANTS + run.TOLERES
+            return {"ticker": t, "page": {"p_a": 0.7}, "criteres": [{"critere": n, "ok": ko.get(n.replace(" ", "_"), True)} for n in noms]}
+        L = run.page_decide({"passe": [
+            fiche("OK"), fiche("UN", Manageable_debt=False),
+            fiche("DEUX", Manageable_debt=False, Reasonable_price=False),
+            fiche("DUR", Estimates_holding=False), fiche("NV", Results_and_guidance=None)], "tres_proche": []})
+        self.assertEqual({x["ticker"] for x in L["passe"]}, {"OK", "UN"})
+        self.assertEqual([x["ticker"] for x in L["tres_proche"]], ["NV"])
+        self.assertEqual({e["ticker"] for e in L["ecartes"]}, {"DEUX", "DUR"})
+
+    def test_noms_des_criteres_dans_le_prompt(self):
+        import run
+        prompt = (run.ROOT / "prompts" / "machine.md").read_text("utf-8")
+        for n in run.BLOQUANTS + run.TOLERES:
+            self.assertIn(n, prompt)
