@@ -1,45 +1,10 @@
 [
  {
   "date": "2027-01-01",
-  "ticker": "CFR.SW",
-  "nom": "Richemont (Cartier)",
-  "type": "dans_zone",
-  "texte": "Arrivé dans la zone 164.14-166.27 (3 touches). Pas encore de signal de rebond."
- },
- {
-  "date": "2027-01-01",
-  "ticker": "RACE",
-  "nom": "Ferrari",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 66 · zone 400.41-406.70"
- },
- {
-  "date": "2027-01-01",
   "ticker": "AXP",
   "nom": "American Express",
   "type": "dans_zone",
   "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
- },
- {
-  "date": "2027-01-01",
-  "ticker": "HD",
-  "nom": "Home Depot",
-  "type": "score",
-  "texte": "Score 90 → 62 (Emerging)"
- },
- {
-  "date": "2027-01-01",
-  "ticker": "DECK",
-  "nom": "Deckers (Hoka, UGG)",
-  "type": "statut_In Zone",
-  "texte": "In Zone · score 61 · zone 70.73-72.22"
- },
- {
-  "date": "2027-01-01",
-  "ticker": "SPGI",
-  "nom": "S&P Global (S&P 500 index, ratings)",
-  "type": "statut_Near Zone",
-  "texte": "Near Zone · score 70 · zone 437.41-445.43"
  },
  {
   "date": "2026-12-31",

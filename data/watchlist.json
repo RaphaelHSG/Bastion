@@ -2622,6 +2622,590 @@
    "pas_achat_des": "2027-01-15",
    "pourquoi": "Sitting on a 9-touch zone; needs a quarter that also beats on revenue.",
    "verdict_claude": "très proche",
+   "page": {
+    "version": "page-v1",
+    "question": {
+     "A": "A: within 12 months from today, American Express (AXP) closes at or above 343.61 USD (+15% from 298.79) before it has 3 consecutive weekly closes below its support zone (below 296.28).",
+     "B": "B: anything else (it closes 3 weeks in a row below 296.28 first, or never reaches 343.61 within 12 months)."
+    },
+    "faits": [
+     "1. Last close 298.79 USD on 2026-12-31.",
+     "2. 52-week high 382.81 on 2026-01-06; trough 286.0 on 2026-12-16.",
+     "3. Drop at the trough -25.3%; S&P 500 over the same period -8.7%; sector ETF XLF -14.8%.",
+     "4. Support zone 296.28-301.28, touched 9 times (5 on weekly bars), price 0.0% above it.",
+     "5. 200-day moving average 319.66 (price -6.5% from it).",
+     "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=True.",
+     "7. Why it dropped (web check): Worst year since 2015 despite record profits: a stretched valuation unwinding, plus job cuts, a regulatory fine, slower fee growth and fears about AI shopping agents.",
+     "8. Quality: met. Premium card leader; gross debt/EBITDA ~2.2x ($59.95bn / $26.89bn, Motley Fool data)",
+     "9. 10y vs S&P: met. 10y total return +341% (FinanceCharts) vs +289% for the S&P 500 (Exent)",
+     "10. Drop ≥15%: met. -25.3% at the low",
+     "11. Worse than S&P and sector: met. S&P -8.7%, XLF -14.8%",
+     "12. Last quarter beat: not met. Adj. EPS $4.68 vs $4.49 beat, but revenue $20.1bn about $20m below the $20.12bn consensus (Investing.com)",
+     "13. Guidance: met. Full-year EPS guidance raised (Investing.com)",
+     "14. No real bad news: met. Fine and job cuts are minor",
+     "15. P/E below 5y average: met. P/E 17.3 vs 5y average 18.8 (Public.com)",
+     "16. Upside to 52w high ≥15%: met. +28.1% to $382.81",
+     "17. What blocks: Revenue in line / slightly below consensus last quarter.",
+     "18. Entry signal: not triggered. In the zone and stabilising, but no higher low yet; it closed below the zone on Dec 16. Trigger: close above 312.43 or a higher low.",
+     "19. Next earnings: 2027-01-29."
+    ],
+    "recits": [
+     {
+      "issue": "A",
+      "tirage": 0,
+      "texte": "At the end of 2026, American Express sat at 298.79, right on a support zone tested nine times, after its worst year since 2015. The drop came from valuation unwinding, a fine, job cuts and AI-agent fears, not from weaker profits. January opened shakily, and some days dipped under 296.28, but the stock never posted three weekly closes below it in a row. Then the January 29 earnings landed: revenue beat consensus this time, and the raised EPS guidance held. The price cleared 312.43, formed the missing higher low and reclaimed its 200-day average. With the P/E still below its five-year average, buyers returned through spring, and AXP closed above 343.61 before the deadline.",
+      "dette": 18.0,
+      "affirmations": [
+       {
+        "texte": "American Express ended 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price sat right on a support zone that had been tested nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was the worst year for the stock since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The drop came from valuation unwinding, a fine, job cuts and AI-agent fears.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The drop was not caused by weaker profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "January opened shakily for the stock.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Some days in January the stock dipped below 296.28.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock never had three consecutive weekly closes below 296.28.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The January 29 earnings report took place.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Revenue beat consensus in the January earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The raised EPS guidance held after the earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The price rose above 312.43.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock formed a higher low.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock reclaimed its 200-day moving average.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The P/E remained below its five-year average.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Buyers returned and the stock rose through spring.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "AXP closed at or above 343.61 within the 12-month deadline.",
+        "type": "H",
+        "invraisemblance": 3
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "A",
+      "tirage": 1,
+      "texte": "American Express ended 2026 at 298.79, resting on a support zone tested nine times after its worst year since 2015. That slide came from a stretched valuation unwinding, not from broken profits. In January, dips toward 296 kept getting bought, and a higher low formed above the December 16 trough of 286. The January 29 earnings did the rest. Revenue edged past consensus, the raised guidance held, and fears about AI shopping agents faded as card spending stayed firm. The stock closed above 312.43, then reclaimed its 200-day average near 320. With the P/E still below its five-year norm, buyers kept coming, and by late spring it closed above 343.61, still short of the old 382.81 high.",
+      "dette": 20.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price rests on a support zone tested nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was AXP's worst year since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The slide came from a stretched valuation unwinding.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The slide did not come from broken profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "In January, dips toward 296 kept getting bought.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "A higher low formed above the December 16 trough of 286.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Earnings were reported on January 29.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Q4 revenue edged past consensus.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The raised guidance was maintained at the January earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents faded.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Card spending stayed firm.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock closed above 312.43.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock reclaimed its 200-day average near 320.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The P/E remained below its five-year average.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Buyers kept coming and the rally continued.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "By late spring the stock closed above 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock stayed below the 382.81 prior high.",
+        "type": "H",
+        "invraisemblance": 1
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "A",
+      "tirage": 2,
+      "texte": "On the last trading day of 2026, AXP closed at 298.79, right on a support zone that had held nine times, after its worst year since 2015 despite record profits. In early January the stock drifted lower but never strung together weekly closes below 296.28, and it stayed clear of the December 16 low of 286. On January 29, revenue finally came in above consensus and management confirmed its raised full-year guidance. The stock closed above 312.43, then set a higher low. At a P/E of 17.3, below its five-year average, buyers returned as fears about AI shopping agents faded. It reclaimed the 200-day average and later closed above 343.61.",
+      "dette": 21.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed at 298.79 on the last trading day of 2026",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The close was right on a support zone that had held nine times",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was AXP's worst year since 2015 despite record profits",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "In early January the stock drifted lower",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock never had 3 consecutive weekly closes below 296.28",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock stayed above the December 16 low of 286",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "On January 29 AXP reported earnings",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Revenue came in above consensus",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management confirmed its raised full-year guidance",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock closed above 312.43",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock then set a higher low",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "P/E is 17.3, below its five-year average",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Buyers returned to the stock",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents faded",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock reclaimed the 200-day moving average",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock later closed above 343.61",
+        "type": "H",
+        "invraisemblance": 3
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 0,
+      "texte": "Through early January, American Express drifted inside its 296.28 to 301.28 support zone, stabilising as it had before, yet it never carved a higher low or closed above 312.43, so no entry signal fired. The market still leaned on the stock's record profits and raised guidance. Then came the January 29 earnings. Earnings per share beat again, but revenue landed just short of consensus for a second straight quarter, and management flagged slower fee growth. Worries about AI shopping agents resurfaced in analyst notes. The stock slipped under 296.28 the following week and stayed there for three consecutive weekly closes. A zone tested nine times had finally given way, long before 343.61 came into view.",
+      "dette": 18.0,
+      "affirmations": [
+       {
+        "texte": "In early January the stock drifted inside the 296.28-301.28 support zone",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock was stabilising in the zone",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock made no higher low and no close above 312.43 in early January, so no entry signal fired",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The market leaned on record profits and raised guidance",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Earnings were released on January 29",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "EPS beat consensus at the January earnings",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Revenue fell just short of consensus for a second straight quarter",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management flagged slower fee growth",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Worries about AI shopping agents resurfaced in analyst notes",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock fell below 296.28 the week after earnings",
+        "type": "H",
+        "invraisemblance": 3
+       },
+       {
+        "texte": "The stock posted three consecutive weekly closes below 296.28",
+        "type": "H",
+        "invraisemblance": 3
+       },
+       {
+        "texte": "The stock did not come near 343.61",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The support zone had been tested nine times",
+        "type": "F",
+        "invraisemblance": 0
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 1,
+      "texte": "American Express ended 2026 at 298.79, sitting right on a support zone it had touched nine times, still without a higher low and well below its 200-day average near 319.66. Record profits and a raised EPS outlook had not prevented its worst year since 2015. On January 29 the company again beat on earnings, but revenue came in softer than hoped. Worries about slowing fee growth and AI shopping agents resurfaced. The stock slipped back under 296.28, as it had on December 16, and this time it stayed there. Three straight weekly closes below the zone arrived in February, long before any run toward 343.61.",
+      "dette": 9.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price sits right on a support zone touched nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock has not yet made a higher low.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price is well below its 200-day moving average near 319.66.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The company had record profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The company raised its EPS guidance.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was the stock's worst year since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "On January 29 the company reported an earnings beat.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "In the January 29 report, revenue came in below expectations.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Worries about slowing fee growth and AI shopping agents came back after the report.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock had closed below the zone on December 16.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock fell back below 296.28 after the report and stayed there.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Three consecutive weekly closes below the zone happened in February, before any approach to 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 2,
+      "texte": "The year opened with American Express sitting right on its 296.28–301.28 support zone. It was stabilising, but it had no higher low and no close above 312.43 to trigger an entry. The January 29 earnings settled the matter. Profits beat again, but revenue once more landed slightly short of consensus, and management flagged slower fee growth. Fears about AI shopping agents resurfaced, and investors who had already unwound a stretched valuation saw no reason to pay up. The stock slipped under 296.28 and stayed there for three straight weekly closes, drifting back toward December's 286 low. The support that had held nine times gave way long before 343.61 came into view.",
+      "dette": 15.0,
+      "affirmations": [
+       {
+        "texte": "At the start of the year AXP sat right on its 296.28-301.28 support zone.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock was stabilising in the zone.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "There was no higher low and no close above 312.43 to trigger an entry.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "January 29 earnings were decisive for the stock.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Profits beat consensus again at the January 29 earnings.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Revenue again came in slightly below consensus at the January 29 earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management flagged slower fee growth.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents resurfaced.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Investors had already unwound a stretched valuation.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Investors saw no reason to pay up for the stock after earnings.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock fell below 296.28 and had three consecutive weekly closes below it.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock drifted back toward the December low of 286.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "December's low was 286.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The support zone had been touched nine times before.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The support broke before the price came near 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       }
+      ],
+      "exclu": false
+     }
+    ],
+    "parametres": {
+     "b1": 0.15,
+     "bornes": [
+      0.2,
+      0.8
+     ],
+     "n": 3,
+     "gain_pct": 15.0,
+     "horizon": "12 months",
+     "semaines": 3,
+     "narrateur": "claude-opus-5-5",
+     "verificateur": "claude-sonnet-5-5",
+     "reprise": "claude-opus-5-5"
+    },
+    "problemes": [
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"\"}]}",
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"\"}]}",
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"x\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"x\"}]}"
+    ],
+    "dette_a": 19.67,
+    "dette_b": 14.0,
+    "ecart": -5.67,
+    "p_a": 0.2994,
+    "ecarts_par_tirage": [
+     0.0,
+     -11.0,
+     -6.0
+    ],
+    "meme_sens": false,
+    "recits_ecartes": 0,
+    "inventions_a": [
+     "AXP closed at or above 343.61 within the 12-month deadline.",
+     "The stock later closed above 343.61",
+     "Revenue beat consensus in the January earnings."
+    ],
+    "inventions_b": [
+     "The stock fell below 296.28 the week after earnings",
+     "The stock posted three consecutive weekly closes below 296.28",
+     "Revenue fell just short of consensus for a second straight quarter"
+    ]
+   },
    "rang": 5,
    "verdict": "très proche",
    "mouvement": "="
@@ -5238,7 +5822,591 @@
    "prochains_resultats": "2027-01-29",
    "pas_achat_des": "2027-01-15",
    "pourquoi": "Sitting on a 9-touch zone; needs a quarter that also beats on revenue.",
-   "verdict_claude": "très proche"
+   "verdict_claude": "très proche",
+   "page": {
+    "version": "page-v1",
+    "question": {
+     "A": "A: within 12 months from today, American Express (AXP) closes at or above 343.61 USD (+15% from 298.79) before it has 3 consecutive weekly closes below its support zone (below 296.28).",
+     "B": "B: anything else (it closes 3 weeks in a row below 296.28 first, or never reaches 343.61 within 12 months)."
+    },
+    "faits": [
+     "1. Last close 298.79 USD on 2026-12-31.",
+     "2. 52-week high 382.81 on 2026-01-06; trough 286.0 on 2026-12-16.",
+     "3. Drop at the trough -25.3%; S&P 500 over the same period -8.7%; sector ETF XLF -14.8%.",
+     "4. Support zone 296.28-301.28, touched 9 times (5 on weekly bars), price 0.0% above it.",
+     "5. 200-day moving average 319.66 (price -6.5% from it).",
+     "6. Rebound signal: creux_plus_haut=False, cassure_resistance_locale=False, stabilise_dans_zone=True.",
+     "7. Why it dropped (web check): Worst year since 2015 despite record profits: a stretched valuation unwinding, plus job cuts, a regulatory fine, slower fee growth and fears about AI shopping agents.",
+     "8. Quality: met. Premium card leader; gross debt/EBITDA ~2.2x ($59.95bn / $26.89bn, Motley Fool data)",
+     "9. 10y vs S&P: met. 10y total return +341% (FinanceCharts) vs +289% for the S&P 500 (Exent)",
+     "10. Drop ≥15%: met. -25.3% at the low",
+     "11. Worse than S&P and sector: met. S&P -8.7%, XLF -14.8%",
+     "12. Last quarter beat: not met. Adj. EPS $4.68 vs $4.49 beat, but revenue $20.1bn about $20m below the $20.12bn consensus (Investing.com)",
+     "13. Guidance: met. Full-year EPS guidance raised (Investing.com)",
+     "14. No real bad news: met. Fine and job cuts are minor",
+     "15. P/E below 5y average: met. P/E 17.3 vs 5y average 18.8 (Public.com)",
+     "16. Upside to 52w high ≥15%: met. +28.1% to $382.81",
+     "17. What blocks: Revenue in line / slightly below consensus last quarter.",
+     "18. Entry signal: not triggered. In the zone and stabilising, but no higher low yet; it closed below the zone on Dec 16. Trigger: close above 312.43 or a higher low.",
+     "19. Next earnings: 2027-01-29."
+    ],
+    "recits": [
+     {
+      "issue": "A",
+      "tirage": 0,
+      "texte": "At the end of 2026, American Express sat at 298.79, right on a support zone tested nine times, after its worst year since 2015. The drop came from valuation unwinding, a fine, job cuts and AI-agent fears, not from weaker profits. January opened shakily, and some days dipped under 296.28, but the stock never posted three weekly closes below it in a row. Then the January 29 earnings landed: revenue beat consensus this time, and the raised EPS guidance held. The price cleared 312.43, formed the missing higher low and reclaimed its 200-day average. With the P/E still below its five-year average, buyers returned through spring, and AXP closed above 343.61 before the deadline.",
+      "dette": 18.0,
+      "affirmations": [
+       {
+        "texte": "American Express ended 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price sat right on a support zone that had been tested nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was the worst year for the stock since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The drop came from valuation unwinding, a fine, job cuts and AI-agent fears.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The drop was not caused by weaker profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "January opened shakily for the stock.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Some days in January the stock dipped below 296.28.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock never had three consecutive weekly closes below 296.28.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The January 29 earnings report took place.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Revenue beat consensus in the January earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The raised EPS guidance held after the earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The price rose above 312.43.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock formed a higher low.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock reclaimed its 200-day moving average.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The P/E remained below its five-year average.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Buyers returned and the stock rose through spring.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "AXP closed at or above 343.61 within the 12-month deadline.",
+        "type": "H",
+        "invraisemblance": 3
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "A",
+      "tirage": 1,
+      "texte": "American Express ended 2026 at 298.79, resting on a support zone tested nine times after its worst year since 2015. That slide came from a stretched valuation unwinding, not from broken profits. In January, dips toward 296 kept getting bought, and a higher low formed above the December 16 trough of 286. The January 29 earnings did the rest. Revenue edged past consensus, the raised guidance held, and fears about AI shopping agents faded as card spending stayed firm. The stock closed above 312.43, then reclaimed its 200-day average near 320. With the P/E still below its five-year norm, buyers kept coming, and by late spring it closed above 343.61, still short of the old 382.81 high.",
+      "dette": 20.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price rests on a support zone tested nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was AXP's worst year since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The slide came from a stretched valuation unwinding.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The slide did not come from broken profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "In January, dips toward 296 kept getting bought.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "A higher low formed above the December 16 trough of 286.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Earnings were reported on January 29.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Q4 revenue edged past consensus.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The raised guidance was maintained at the January earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents faded.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Card spending stayed firm.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock closed above 312.43.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock reclaimed its 200-day average near 320.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The P/E remained below its five-year average.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Buyers kept coming and the rally continued.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "By late spring the stock closed above 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock stayed below the 382.81 prior high.",
+        "type": "H",
+        "invraisemblance": 1
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "A",
+      "tirage": 2,
+      "texte": "On the last trading day of 2026, AXP closed at 298.79, right on a support zone that had held nine times, after its worst year since 2015 despite record profits. In early January the stock drifted lower but never strung together weekly closes below 296.28, and it stayed clear of the December 16 low of 286. On January 29, revenue finally came in above consensus and management confirmed its raised full-year guidance. The stock closed above 312.43, then set a higher low. At a P/E of 17.3, below its five-year average, buyers returned as fears about AI shopping agents faded. It reclaimed the 200-day average and later closed above 343.61.",
+      "dette": 21.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed at 298.79 on the last trading day of 2026",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The close was right on a support zone that had held nine times",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was AXP's worst year since 2015 despite record profits",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "In early January the stock drifted lower",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock never had 3 consecutive weekly closes below 296.28",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock stayed above the December 16 low of 286",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "On January 29 AXP reported earnings",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Revenue came in above consensus",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management confirmed its raised full-year guidance",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock closed above 312.43",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock then set a higher low",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "P/E is 17.3, below its five-year average",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Buyers returned to the stock",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents faded",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock reclaimed the 200-day moving average",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock later closed above 343.61",
+        "type": "H",
+        "invraisemblance": 3
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 0,
+      "texte": "Through early January, American Express drifted inside its 296.28 to 301.28 support zone, stabilising as it had before, yet it never carved a higher low or closed above 312.43, so no entry signal fired. The market still leaned on the stock's record profits and raised guidance. Then came the January 29 earnings. Earnings per share beat again, but revenue landed just short of consensus for a second straight quarter, and management flagged slower fee growth. Worries about AI shopping agents resurfaced in analyst notes. The stock slipped under 296.28 the following week and stayed there for three consecutive weekly closes. A zone tested nine times had finally given way, long before 343.61 came into view.",
+      "dette": 18.0,
+      "affirmations": [
+       {
+        "texte": "In early January the stock drifted inside the 296.28-301.28 support zone",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock was stabilising in the zone",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock made no higher low and no close above 312.43 in early January, so no entry signal fired",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The market leaned on record profits and raised guidance",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Earnings were released on January 29",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "EPS beat consensus at the January earnings",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Revenue fell just short of consensus for a second straight quarter",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management flagged slower fee growth",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Worries about AI shopping agents resurfaced in analyst notes",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock fell below 296.28 the week after earnings",
+        "type": "H",
+        "invraisemblance": 3
+       },
+       {
+        "texte": "The stock posted three consecutive weekly closes below 296.28",
+        "type": "H",
+        "invraisemblance": 3
+       },
+       {
+        "texte": "The stock did not come near 343.61",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The support zone had been tested nine times",
+        "type": "F",
+        "invraisemblance": 0
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 1,
+      "texte": "American Express ended 2026 at 298.79, sitting right on a support zone it had touched nine times, still without a higher low and well below its 200-day average near 319.66. Record profits and a raised EPS outlook had not prevented its worst year since 2015. On January 29 the company again beat on earnings, but revenue came in softer than hoped. Worries about slowing fee growth and AI shopping agents resurfaced. The stock slipped back under 296.28, as it had on December 16, and this time it stayed there. Three straight weekly closes below the zone arrived in February, long before any run toward 343.61.",
+      "dette": 9.0,
+      "affirmations": [
+       {
+        "texte": "AXP closed 2026 at 298.79.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price sits right on a support zone touched nine times.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock has not yet made a higher low.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The price is well below its 200-day moving average near 319.66.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The company had record profits.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The company raised its EPS guidance.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "2026 was the stock's worst year since 2015.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "On January 29 the company reported an earnings beat.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "In the January 29 report, revenue came in below expectations.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Worries about slowing fee growth and AI shopping agents came back after the report.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock had closed below the zone on December 16.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock fell back below 296.28 after the report and stayed there.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Three consecutive weekly closes below the zone happened in February, before any approach to 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       }
+      ],
+      "exclu": false
+     },
+     {
+      "issue": "B",
+      "tirage": 2,
+      "texte": "The year opened with American Express sitting right on its 296.28–301.28 support zone. It was stabilising, but it had no higher low and no close above 312.43 to trigger an entry. The January 29 earnings settled the matter. Profits beat again, but revenue once more landed slightly short of consensus, and management flagged slower fee growth. Fears about AI shopping agents resurfaced, and investors who had already unwound a stretched valuation saw no reason to pay up. The stock slipped under 296.28 and stayed there for three straight weekly closes, drifting back toward December's 286 low. The support that had held nine times gave way long before 343.61 came into view.",
+      "dette": 15.0,
+      "affirmations": [
+       {
+        "texte": "At the start of the year AXP sat right on its 296.28-301.28 support zone.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The stock was stabilising in the zone.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "There was no higher low and no close above 312.43 to trigger an entry.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "January 29 earnings were decisive for the stock.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Profits beat consensus again at the January 29 earnings.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "Revenue again came in slightly below consensus at the January 29 earnings.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Management flagged slower fee growth.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Fears about AI shopping agents resurfaced.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "Investors had already unwound a stretched valuation.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "Investors saw no reason to pay up for the stock after earnings.",
+        "type": "H",
+        "invraisemblance": 1
+       },
+       {
+        "texte": "The stock fell below 296.28 and had three consecutive weekly closes below it.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "The stock drifted back toward the December low of 286.",
+        "type": "H",
+        "invraisemblance": 2
+       },
+       {
+        "texte": "December's low was 286.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The support zone had been touched nine times before.",
+        "type": "F",
+        "invraisemblance": 0
+       },
+       {
+        "texte": "The support broke before the price came near 343.61.",
+        "type": "H",
+        "invraisemblance": 2
+       }
+      ],
+      "exclu": false
+     }
+    ],
+    "parametres": {
+     "b1": 0.15,
+     "bornes": [
+      0.2,
+      0.8
+     ],
+     "n": 3,
+     "gain_pct": 15.0,
+     "horizon": "12 months",
+     "semaines": 3,
+     "narrateur": "claude-opus-5-5",
+     "verificateur": "claude-sonnet-5-5",
+     "reprise": "claude-opus-5-5"
+    },
+    "problemes": [
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"\"}]}",
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"\"}]}",
+     "vérificateur claude-sonnet-5-5: trop peu d'affirmations · réponse: {\"affirmations\":[{\"texte\":\"x\",\"type\":\"F\",\"invraisemblance\":0,\"justification\":\"x\"}]}"
+    ],
+    "dette_a": 19.67,
+    "dette_b": 14.0,
+    "ecart": -5.67,
+    "p_a": 0.2994,
+    "ecarts_par_tirage": [
+     0.0,
+     -11.0,
+     -6.0
+    ],
+    "meme_sens": false,
+    "recits_ecartes": 0,
+    "inventions_a": [
+     "AXP closed at or above 343.61 within the 12-month deadline.",
+     "The stock later closed above 343.61",
+     "Revenue beat consensus in the January earnings."
+    ],
+    "inventions_b": [
+     "The stock fell below 296.28 the week after earnings",
+     "The stock posted three consecutive weekly closes below 296.28",
+     "Revenue fell just short of consensus for a second straight quarter"
+    ]
+   }
   }
  ],
  "ecartes": [
