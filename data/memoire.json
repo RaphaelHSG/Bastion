@@ -30,11 +30,11 @@
     "meilleur_63j": 2.9
    },
    "bas": 83.0264,
-   "haut": 85.71,
-   "touches": 14,
+   "haut": 85.0669,
+   "touches": 11,
    "role": "support et résistance",
    "invalidation": 81.3659,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 40
   },
@@ -71,7 +71,7 @@
    "touches": 6,
    "role": "ancien support devenu résistance",
    "invalidation": 117.8548,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 39
   },
@@ -114,16 +114,16 @@
    "perf": {
     "j5": 6.2,
     "pire_63j": 0.1,
-    "meilleur_63j": 7.3
+    "meilleur_63j": 7.7
    },
    "bas": 79.6597,
    "haut": 81.0115,
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 78.0665,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 74
+   "score": 73
   },
   {
    "id": "GIVN.SW-261218-1",
@@ -207,7 +207,7 @@
    },
    "perf": {
     "j5": -0.4,
-    "pire_63j": -0.9,
+    "pire_63j": -1.5,
     "meilleur_63j": 1.2
    },
    "bas": 164.1367,
@@ -215,9 +215,9 @@
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 160.854,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
-   "score": 59
+   "score": 60
   },
   {
    "id": "UHR.SW-261218-1",
@@ -258,7 +258,7 @@
    "touches": 10,
    "role": "support et résistance",
    "invalidation": 204.7576,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 40
   },
@@ -283,7 +283,7 @@
    "touches": 5,
    "role": "support et résistance",
    "invalidation": 181.1621,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 30
   },
@@ -353,7 +353,7 @@
    "touches": 13,
    "role": "support et résistance",
    "invalidation": 106.2456,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 40
   },
@@ -384,7 +384,7 @@
    "perf": {
     "j5": 1.9,
     "pire_63j": -0.8,
-    "meilleur_63j": 2.0
+    "meilleur_63j": 2.2
    },
    "bas": 309.6,
    "haut": 312.9414,
@@ -475,7 +475,7 @@
    "touches": 6,
    "role": "support et résistance",
    "invalidation": 559.8648,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 73
   },
@@ -506,7 +506,7 @@
    "perf": {
     "j5": 2.5,
     "pire_63j": -1.0,
-    "meilleur_63j": 2.6
+    "meilleur_63j": 3.6
    },
    "bas": 213.4,
    "haut": 216.947,
@@ -596,7 +596,7 @@
    "touches": 4,
    "role": "support et résistance",
    "invalidation": 153.8183,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 9
   },
@@ -621,9 +621,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 26.3228,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 57
+   "score": 60
   },
   {
    "id": "RMS.PA-261218-1",
@@ -748,9 +748,9 @@
    "touches": 9,
    "role": "support et résistance",
    "invalidation": 135.534,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 63
+   "score": 62
   },
   {
    "id": "SU.PA-261218-1",
@@ -791,9 +791,9 @@
    "touches": 11,
    "role": "ancienne résistance devenue support",
    "invalidation": 214.8837,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 77
+   "score": 78
   },
   {
    "id": "DSY.PA-261218-1",
@@ -895,6 +895,12 @@
      "Emerging",
      51,
      856.7
+    ],
+    [
+     "2027-01-01",
+     "Near Zone",
+     53,
+     846.0
     ]
    ],
    "entree": {
@@ -911,9 +917,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 787.136,
-   "derniere_vue": "2026-12-31",
-   "statut": "Emerging",
-   "score": 51
+   "derniere_vue": "2027-01-01",
+   "statut": "Near Zone",
+   "score": 53
   },
   {
    "id": "HEIA.AS-261218-1",
@@ -979,7 +985,7 @@
    "touches": 18,
    "role": "support et résistance",
    "invalidation": 77.8455,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 40
   },
@@ -1067,7 +1073,7 @@
    "perf": {
     "j5": 3.2,
     "pire_63j": -0.1,
-    "meilleur_63j": 3.5
+    "meilleur_63j": 4.9
    },
    "bas": 184.78,
    "haut": 187.9427,
@@ -1084,7 +1090,7 @@
    "ticker": "NOVO-B.CO",
    "nom": "Novo Nordisk",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
@@ -1109,6 +1115,12 @@
      "Emerging",
      52,
      282.05
+    ],
+    [
+     "2027-01-01",
+     "Inactive",
+     52,
+     283.2
     ]
    ],
    "entree": null,
@@ -1120,7 +1132,8 @@
    "invalidation": 255.045,
    "derniere_vue": "2026-12-31",
    "statut": "Emerging",
-   "score": 52
+   "score": 52,
+   "fin": "2027-01-01"
   },
   {
    "id": "ITX.MC-261218-1",
@@ -1170,12 +1183,12 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 1842.2123,
+   "bas": 1842.2122,
    "haut": 1874.4999,
    "touches": 5,
    "role": "support et résistance",
-   "invalidation": 1805.3681,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 1805.368,
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 38
   },
@@ -1360,9 +1373,9 @@
    "touches": 5,
    "role": "support et résistance",
    "invalidation": 551.0344,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 57
+   "score": 56
   },
   {
    "id": "AAPL-261218-1",
@@ -1390,7 +1403,7 @@
    },
    "perf": {
     "j5": 2.0,
-    "pire_63j": -0.3,
+    "pire_63j": -0.5,
     "meilleur_63j": 3.3
    },
    "bas": 334.4472,
@@ -1424,7 +1437,7 @@
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 361.6529,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 62
   },
@@ -1445,11 +1458,11 @@
    "entree": null,
    "perf": {},
    "bas": 183.9973,
-   "haut": 187.0211,
+   "haut": 187.0212,
    "touches": 3,
    "role": "support",
    "invalidation": 180.3173,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 45
   },
@@ -1506,7 +1519,7 @@
    "touches": 6,
    "role": "support",
    "invalidation": 560.0251,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 59
   },
@@ -1522,6 +1535,12 @@
      "Emerging",
      45,
      139.37
+    ],
+    [
+     "2027-01-01",
+     "Near Zone",
+     55,
+     134.85
     ]
    ],
    "entree": null,
@@ -1531,9 +1550,9 @@
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 123.8008,
-   "derniere_vue": "2026-12-31",
-   "statut": "Emerging",
-   "score": 53
+   "derniere_vue": "2027-01-01",
+   "statut": "Near Zone",
+   "score": 55
   },
   {
    "id": "NFLX-261218-1",
@@ -1612,7 +1631,7 @@
    },
    "perf": {
     "j5": -1.0,
-    "pire_63j": -3.1,
+    "pire_63j": -4.8,
     "meilleur_63j": 2.0
    },
    "bas": 154.2626,
@@ -1676,7 +1695,7 @@
    "touches": 3,
    "role": "support",
    "invalidation": 253.0025,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 42
   },
@@ -1700,8 +1719,8 @@
    "haut": 345.4228,
    "touches": 4,
    "role": "ancien support devenu résistance",
-   "invalidation": 334.2571,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 334.257,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 42
   },
@@ -1732,9 +1751,9 @@
    "touches": 4,
    "role": "support",
    "invalidation": 305.0347,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 64
+   "score": 65
   },
   {
    "id": "TXN-261218-1",
@@ -1789,9 +1808,9 @@
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 348.4112,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 36
+   "score": 30
   },
   {
    "id": "MA-261218-1",
@@ -1814,7 +1833,7 @@
    "touches": 9,
    "role": "ancienne résistance devenue support",
    "invalidation": 544.114,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 36
   },
@@ -1856,7 +1875,7 @@
    },
    "perf": {
     "j5": 1.1,
-    "pire_63j": -1.7,
+    "pire_63j": -2.1,
     "meilleur_63j": 1.6
    },
    "bas": 296.2836,
@@ -1864,7 +1883,7 @@
    "touches": 9,
    "role": "ancienne résistance devenue support",
    "invalidation": 290.358,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 82
   },
@@ -1892,18 +1911,24 @@
      "Emerging",
      69,
      470.15
+    ],
+    [
+     "2027-01-01",
+     "Near Zone",
+     70,
+     466.76
     ]
    ],
    "entree": null,
    "perf": {},
    "bas": 437.4059,
-   "haut": 445.4302,
+   "haut": 445.4303,
    "touches": 6,
    "role": "support",
    "invalidation": 428.6578,
-   "derniere_vue": "2026-12-31",
-   "statut": "Emerging",
-   "score": 69
+   "derniere_vue": "2027-01-01",
+   "statut": "Near Zone",
+   "score": 70
   },
   {
    "id": "MCO-261218-1",
@@ -1928,12 +1953,12 @@
     "pire_63j": -0.5,
     "meilleur_63j": 2.9
    },
-   "bas": 469.2936,
+   "bas": 469.2937,
    "haut": 481.332,
    "touches": 10,
    "role": "ancienne résistance devenue support",
    "invalidation": 459.9078,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 90
   },
@@ -1998,11 +2023,11 @@
    "entree": null,
    "perf": {},
    "bas": 946.8067,
-   "haut": 969.9015,
+   "haut": 969.9014,
    "touches": 15,
    "role": "ancienne résistance devenue support",
    "invalidation": 927.8705,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 70
   },
@@ -2105,12 +2130,12 @@
     "pire_63j": 0.0,
     "meilleur_63j": 4.4
    },
-   "bas": 132.9463,
+   "bas": 132.9464,
    "haut": 137.088,
    "touches": 10,
    "role": "support et résistance",
    "invalidation": 130.2874,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 83
   },
@@ -2190,7 +2215,7 @@
    },
    "perf": {
     "j5": 0.6,
-    "pire_63j": -1.4,
+    "pire_63j": -1.7,
     "meilleur_63j": 1.6
    },
    "bas": 92.7931,
@@ -2198,7 +2223,7 @@
    "touches": 8,
    "role": "ancienne résistance devenue support",
    "invalidation": 90.9373,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 40
   },
@@ -2241,7 +2266,7 @@
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 40.229,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 58
   },
@@ -2314,16 +2339,16 @@
     "cours": 63.06
    },
    "perf": {
-    "j5": 2.0,
-    "pire_63j": -1.3,
-    "meilleur_63j": 2.5
+    "j5": 1.2,
+    "pire_63j": -2.1,
+    "meilleur_63j": 1.6
    },
-   "bas": 61.3955,
-   "haut": 62.7251,
+   "bas": 60.8901,
+   "haut": 62.2088,
    "touches": 11,
    "role": "ancienne résistance devenue support",
-   "invalidation": 60.1676,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 59.6723,
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 81
   },
@@ -2332,13 +2357,19 @@
    "ticker": "HD",
    "nom": "Home Depot",
    "premiere_detection": "2026-12-18",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-18",
      "In Zone",
      90,
      332.72
+    ],
+    [
+     "2027-01-01",
+     "Inactive",
+     90,
+     319.86
     ]
    ],
    "entree": {
@@ -2347,7 +2378,7 @@
    },
    "perf": {
     "j5": -0.4,
-    "pire_63j": -2.7,
+    "pire_63j": -4.9,
     "meilleur_63j": 0.2
    },
    "bas": 324.1245,
@@ -2357,7 +2388,8 @@
    "invalidation": 317.642,
    "derniere_vue": "2026-12-31",
    "statut": "In Zone",
-   "score": 90
+   "score": 90,
+   "fin": "2027-01-01"
   },
   {
    "id": "SBUX-261218-1",
@@ -2399,9 +2431,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 99.9192,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 60
+   "score": 58
   },
   {
    "id": "MCD-261218-1",
@@ -2495,7 +2527,7 @@
    "touches": 5,
    "role": "support et résistance",
    "invalidation": 26.3434,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 59
   },
@@ -2523,13 +2555,16 @@
     "date": "2026-12-30",
     "cours": 146.78
    },
-   "perf": {},
+   "perf": {
+    "pire_63j": -1.8,
+    "meilleur_63j": 0.0
+   },
    "bas": 142.9896,
    "haut": 145.8747,
    "touches": 7,
    "role": "ancienne résistance devenue support",
    "invalidation": 140.1298,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 78
   },
@@ -2545,6 +2580,12 @@
      "Emerging",
      61,
      184.3
+    ],
+    [
+     "2027-01-01",
+     "Emerging",
+     71,
+     178.1
     ]
    ],
    "entree": null,
@@ -2554,9 +2595,9 @@
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 159.9752,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 68
+   "score": 71
   },
   {
    "id": "UBER-261218-1",
@@ -2712,7 +2753,7 @@
    "touches": 8,
    "role": "ancienne résistance devenue support",
    "invalidation": 381.3278,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 62
   },
@@ -2732,12 +2773,12 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 1127.1301,
+   "bas": 1127.1302,
    "haut": 1146.0648,
    "touches": 4,
    "role": "ancienne résistance devenue support",
-   "invalidation": 1104.5875,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 1104.5876,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 43
   },
@@ -2825,9 +2866,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 76.6559,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 52
+   "score": 53
   },
   {
    "id": "IDXX-261218-1",
@@ -2907,7 +2948,7 @@
    "touches": 3,
    "role": "support et résistance",
    "invalidation": 170.02,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 25
   },
@@ -3023,11 +3064,11 @@
    "entree": null,
    "perf": {},
    "bas": 8227.333,
-   "haut": 8324.8611,
+   "haut": 8324.8607,
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 8062.7863,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 43
   },
@@ -3179,7 +3220,7 @@
    "touches": 12,
    "role": "support et résistance",
    "invalidation": 19529.1838,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 40
   },
@@ -3243,11 +3284,11 @@
    "entree": null,
    "perf": {},
    "bas": 7502.0,
-   "haut": 7605.5062,
+   "haut": 7605.5067,
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 7351.96,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 57
   },
@@ -3272,7 +3313,7 @@
    "touches": 3,
    "role": "support",
    "invalidation": 2878.1682,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 44
   },
@@ -3297,9 +3338,9 @@
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 3841.9005,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 38
+   "score": 37
   },
   {
    "id": "SCHP.SW-261218-2",
@@ -3334,9 +3375,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 284.1016,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 29
+   "score": 30
   },
   {
    "id": "SOON.SW-261218-2",
@@ -3418,12 +3459,12 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 552.3489,
+   "bas": 552.349,
    "haut": 559.5765,
    "touches": 17,
    "role": "support et résistance",
-   "invalidation": 541.3019,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 541.302,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 40
   },
@@ -3448,7 +3489,7 @@
    "touches": 15,
    "role": "support et résistance",
    "invalidation": 363.3989,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 35
   },
@@ -3473,7 +3514,7 @@
    "touches": 9,
    "role": "ancienne résistance devenue support",
    "invalidation": 157.59,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 32
   },
@@ -3498,7 +3539,7 @@
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 840.9079,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 53
   },
@@ -3531,11 +3572,11 @@
    "entree": null,
    "perf": {},
    "bas": 4815.7155,
-   "haut": 4971.0491,
+   "haut": 4971.0486,
    "touches": 11,
    "role": "support et résistance",
    "invalidation": 4719.4012,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 86
   },
@@ -3647,8 +3688,8 @@
    "haut": 190.1876,
    "touches": 6,
    "role": "ancienne résistance devenue support",
-   "invalidation": 181.9806,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 181.9807,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 58
   },
@@ -3669,11 +3710,11 @@
    "entree": null,
    "perf": {},
    "bas": 537.6457,
-   "haut": 549.1136,
+   "haut": 549.1137,
    "touches": 16,
    "role": "ancienne résistance devenue support",
    "invalidation": 526.8928,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 67
   },
@@ -3726,11 +3767,11 @@
    "entree": null,
    "perf": {},
    "bas": 140.9271,
-   "haut": 144.6698,
+   "haut": 144.6699,
    "touches": 19,
    "role": "ancienne résistance devenue support",
    "invalidation": 138.1085,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 35
   },
@@ -3799,7 +3840,7 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 29.3706,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 47
   },
@@ -4183,7 +4224,7 @@
    "touches": 5,
    "role": "support et résistance",
    "invalidation": 65.1498,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 69
   },
@@ -4215,7 +4256,7 @@
    "touches": 3,
    "role": "support",
    "invalidation": 956.48,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 67
   },
@@ -4231,6 +4272,12 @@
      "Emerging",
      49,
      376.03
+    ],
+    [
+     "2027-01-01",
+     "Emerging",
+     60,
+     389.99
     ]
    ],
    "entree": null,
@@ -4240,9 +4287,9 @@
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 336.728,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 55
+   "score": 60
   },
   {
    "id": "PYPL-261219-1",
@@ -4276,7 +4323,7 @@
    },
    "perf": {
     "j5": 5.4,
-    "pire_63j": -0.1,
+    "pire_63j": -0.7,
     "meilleur_63j": 6.0
    },
    "bas": 54.2089,
@@ -4284,9 +4331,9 @@
    "touches": 7,
    "role": "support et résistance",
    "invalidation": 53.1247,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
-   "score": 78
+   "score": 79
   },
   {
    "id": "GRMN-261219-1",
@@ -4315,9 +4362,9 @@
    "touches": 5,
    "role": "support",
    "invalidation": 256.2488,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 71
+   "score": 72
   },
   {
    "id": "EL-261219-1",
@@ -4356,7 +4403,7 @@
     "cours": 101.5
    },
    "perf": {
-    "pire_63j": -0.9,
+    "pire_63j": -1.7,
     "meilleur_63j": 0.9
    },
    "bas": 98.7861,
@@ -4364,9 +4411,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 96.8104,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
-   "score": 60
+   "score": 61
   },
   {
    "id": "BEI.DE-261219-1",
@@ -4408,7 +4455,7 @@
    "touches": 4,
    "role": "support",
    "invalidation": 73.1276,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 71
   },
@@ -4445,9 +4492,9 @@
    "touches": 8,
    "role": "ancienne résistance devenue support",
    "invalidation": 24.9214,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 79
+   "score": 78
   },
   {
    "id": "RL-261219-1",
@@ -4481,7 +4528,7 @@
    },
    "perf": {
     "j5": 1.3,
-    "pire_63j": -1.4,
+    "pire_63j": -3.6,
     "meilleur_63j": 5.0
    },
    "bas": 363.165,
@@ -4489,9 +4536,9 @@
    "touches": 10,
    "role": "ancienne résistance devenue support",
    "invalidation": 355.9017,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
-   "score": 93
+   "score": 88
   },
   {
    "id": "CROX-261219-1",
@@ -4514,7 +4561,7 @@
    "touches": 4,
    "role": "support et résistance",
    "invalidation": 112.919,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 56
   },
@@ -4538,8 +4585,8 @@
    "haut": 309.4258,
    "touches": 5,
    "role": "ancienne résistance devenue support",
-   "invalidation": 296.1822,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 296.1823,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 48
   },
@@ -4634,7 +4681,7 @@
    "perf": {
     "j5": 4.4,
     "pire_63j": -0.2,
-    "meilleur_63j": 5.3
+    "meilleur_63j": 6.3
    },
    "bas": 207.744,
    "haut": 210.4017,
@@ -4743,7 +4790,7 @@
    "touches": 15,
    "role": "support et résistance",
    "invalidation": 59.6367,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 40
   },
@@ -4774,7 +4821,7 @@
    "perf": {
     "j5": 0.9,
     "pire_63j": -1.0,
-    "meilleur_63j": 1.9
+    "meilleur_63j": 2.0
    },
    "bas": 162.2045,
    "haut": 164.7838,
@@ -4804,6 +4851,12 @@
      "Near Zone",
      74,
      409.68
+    ],
+    [
+     "2027-01-01",
+     "In Zone",
+     66,
+     408.39
     ]
    ],
    "entree": {
@@ -4812,16 +4865,16 @@
    },
    "perf": {
     "j5": 1.8,
-    "pire_63j": 0.5,
+    "pire_63j": 0.1,
     "meilleur_63j": 3.2
    },
-   "bas": 400.4122,
+   "bas": 400.4121,
    "haut": 406.6973,
    "touches": 6,
    "role": "ancien support devenu résistance",
    "invalidation": 392.4039,
-   "derniere_vue": "2026-12-31",
-   "statut": "Near Zone",
+   "derniere_vue": "2027-01-01",
+   "statut": "In Zone",
    "score": 66
   },
   {
@@ -4856,15 +4909,15 @@
    },
    "perf": {
     "j5": 0.4,
-    "pire_63j": -1.1,
+    "pire_63j": -2.0,
     "meilleur_63j": 1.7
    },
    "bas": 334.4472,
    "haut": 340.56,
    "touches": 3,
    "role": "ancienne résistance devenue support",
-   "invalidation": 327.7583,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 327.7582,
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 41
   },
@@ -4904,11 +4957,11 @@
     "meilleur_63j": 2.3
    },
    "bas": 4150.8568,
-   "haut": 4248.311,
+   "haut": 4248.3115,
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 4067.8396,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 60
   },
@@ -4969,14 +5022,14 @@
    "perf": {
     "j5": 7.1,
     "pire_63j": 0.0,
-    "meilleur_63j": 7.1
+    "meilleur_63j": 7.9
    },
    "bas": 58.32,
    "haut": 59.3,
    "touches": 10,
    "role": "ancien support devenu résistance",
    "invalidation": 57.1536,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 73
   },
@@ -5007,9 +5060,9 @@
    "touches": 7,
    "role": "ancienne résistance devenue support",
    "invalidation": 42.633,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 69
+   "score": 68
   },
   {
    "id": "SAP.DE-261222-3",
@@ -5050,16 +5103,16 @@
    "perf": {
     "j5": 3.2,
     "pire_63j": -0.1,
-    "meilleur_63j": 3.5
+    "meilleur_63j": 4.9
    },
    "bas": 184.78,
    "haut": 187.9427,
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 181.0844,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 60
+   "score": 63
   },
   {
    "id": "LSEG.L-261222-3",
@@ -5088,7 +5141,7 @@
    "touches": 5,
    "role": "support et résistance",
    "invalidation": 9926.7768,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 38
   },
@@ -5117,15 +5170,16 @@
     "cours": 214.4
    },
    "perf": {
+    "j5": 3.0,
     "pire_63j": 0.2,
-    "meilleur_63j": 3.1
+    "meilleur_63j": 4.1
    },
    "bas": 213.4,
    "haut": 216.947,
    "touches": 7,
    "role": "ancienne résistance devenue support",
    "invalidation": 209.132,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 77
   },
@@ -5150,7 +5204,7 @@
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 286.5824,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 40
   },
@@ -5175,9 +5229,9 @@
    "touches": 7,
    "role": "support et résistance",
    "invalidation": 21.805,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 78
+   "score": 77
   },
   {
    "id": "ADS.DE-261223-3",
@@ -5243,7 +5297,7 @@
    },
    "perf": {
     "j5": -0.1,
-    "pire_63j": -1.4,
+    "pire_63j": -2.5,
     "meilleur_63j": 4.2
    },
    "bas": 61.39,
@@ -5251,7 +5305,7 @@
    "touches": 4,
    "role": "ancien support devenu résistance",
    "invalidation": 60.1622,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 63
   },
@@ -5294,7 +5348,7 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 72794.4,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 72
   },
@@ -5353,15 +5407,16 @@
     "cours": 38.04
    },
    "perf": {
+    "j5": 4.9,
     "pire_63j": 0.8,
-    "meilleur_63j": 5.2
+    "meilleur_63j": 5.4
    },
    "bas": 37.09,
    "haut": 37.661,
    "touches": 4,
    "role": "support",
    "invalidation": 36.3482,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 74
   },
@@ -5390,7 +5445,7 @@
     "cours": 86900.0
    },
    "perf": {
-    "pire_63j": -1.3,
+    "pire_63j": -1.5,
     "meilleur_63j": 0.8
    },
    "bas": 86000.0,
@@ -5398,7 +5453,7 @@
    "touches": 7,
    "role": "ancien support devenu résistance",
    "invalidation": 84280.0,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 80
   },
@@ -5423,9 +5478,9 @@
    "touches": 4,
    "role": "ancienne résistance devenue support",
    "invalidation": 237.6696,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 62
+   "score": 58
   },
   {
    "id": "HSY-261224-2",
@@ -5452,6 +5507,7 @@
     "cours": 172.0
    },
    "perf": {
+    "j5": 2.5,
     "pire_63j": -0.8,
     "meilleur_63j": 5.9
    },
@@ -5460,7 +5516,7 @@
    "touches": 14,
    "role": "support et résistance",
    "invalidation": 164.4269,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 82
   },
@@ -5488,18 +5544,27 @@
      "Near Zone",
      57,
      74.92
+    ],
+    [
+     "2027-01-01",
+     "In Zone",
+     61,
+     72.54
     ]
    ],
-   "entree": null,
+   "entree": {
+    "date": "2026-12-31",
+    "cours": 72.54
+   },
    "perf": {},
    "bas": 70.7267,
    "haut": 72.2183,
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 69.3121,
-   "derniere_vue": "2026-12-31",
-   "statut": "Near Zone",
-   "score": 60
+   "derniere_vue": "2027-01-01",
+   "statut": "In Zone",
+   "score": 61
   },
   {
    "id": "DIS-261224-3",
@@ -5522,9 +5587,9 @@
    "touches": 3,
    "role": "support",
    "invalidation": 120.7377,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 33
+   "score": 30
   },
   {
    "id": "7203.T-261224-3",
@@ -5542,12 +5607,12 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 3236.8684,
+   "bas": 3236.8686,
    "haut": 3295.1659,
    "touches": 4,
    "role": "support",
-   "invalidation": 3172.131,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 3172.1313,
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 59
   },
@@ -5604,7 +5669,7 @@
    "touches": 12,
    "role": "ancienne résistance devenue support",
    "invalidation": 578.4496,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 40
   },
@@ -5629,9 +5694,9 @@
    "touches": 6,
    "role": "ancienne résistance devenue support",
    "invalidation": 286.8774,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
-   "score": 30
+   "score": 31
   },
   {
    "id": "REL.L-261224-2",
@@ -5653,14 +5718,14 @@
    },
    "perf": {
     "pire_63j": -1.9,
-    "meilleur_63j": 1.3
+    "meilleur_63j": 2.0
    },
-   "bas": 3318.1375,
-   "haut": 3398.8813,
+   "bas": 3318.1373,
+   "haut": 3398.8809,
    "touches": 7,
    "role": "ancien support devenu résistance",
-   "invalidation": 3251.7748,
-   "derniere_vue": "2026-12-31",
+   "invalidation": 3251.7746,
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 40
   },
@@ -5669,13 +5734,19 @@
    "ticker": "MC.PA",
    "nom": "LVMH",
    "premiere_detection": "2026-12-25",
-   "etat": "active",
+   "etat": "inactive",
    "historique": [
     [
      "2026-12-25",
      "In Zone",
      55,
      372.3
+    ],
+    [
+     "2027-01-01",
+     "Inactive",
+     55,
+     370.75
     ]
    ],
    "entree": {
@@ -5683,7 +5754,7 @@
     "cours": 372.3
    },
    "perf": {
-    "pire_63j": -0.3,
+    "pire_63j": -0.5,
     "meilleur_63j": 1.2
    },
    "bas": 370.7745,
@@ -5693,7 +5764,8 @@
    "invalidation": 363.359,
    "derniere_vue": "2026-12-31",
    "statut": "In Zone",
-   "score": 55
+   "score": 55,
+   "fin": "2027-01-01"
   },
   {
    "id": "ADS.DE-261225-4",
@@ -5715,16 +5787,16 @@
    },
    "perf": {
     "pire_63j": 0.2,
-    "meilleur_63j": 2.0
+    "meilleur_63j": 2.1
    },
-   "bas": 162.2044,
-   "haut": 164.7837,
+   "bas": 162.2045,
+   "haut": 164.7838,
    "touches": 10,
    "role": "support et résistance",
    "invalidation": 158.9604,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
-   "score": 83
+   "score": 82
   },
   {
    "id": "ITX.MC-261225-2",
@@ -5747,7 +5819,7 @@
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 56.0999,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 29
   },
@@ -5772,9 +5844,9 @@
    "touches": 5,
    "role": "ancienne résistance devenue support",
    "invalidation": 115.9144,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 72
+   "score": 73
   },
   {
    "id": "MCD-261225-3",
@@ -5824,12 +5896,12 @@
    ],
    "entree": null,
    "perf": {},
-   "bas": 247.3209,
+   "bas": 247.3208,
    "haut": 249.91,
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 242.3744,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 55
   },
@@ -5866,9 +5938,9 @@
    "touches": 3,
    "role": "support",
    "invalidation": 17.6694,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 60
+   "score": 59
   },
   {
    "id": "CRM-261225-3",
@@ -5895,7 +5967,7 @@
     "cours": 156.67
    },
    "perf": {
-    "pire_63j": -2.4,
+    "pire_63j": -4.2,
     "meilleur_63j": 1.3
    },
    "bas": 154.2626,
@@ -5967,7 +6039,7 @@
    "touches": 6,
    "role": "support et résistance",
    "invalidation": 63.7684,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 72
   },
@@ -5992,9 +6064,9 @@
    "touches": 3,
    "role": "support",
    "invalidation": 1124.0987,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
-   "score": 51
+   "score": 52
   },
   {
    "id": "KO-261229-3",
@@ -6008,18 +6080,27 @@
      "Near Zone",
      26,
      94.86
+    ],
+    [
+     "2027-01-01",
+     "In Zone",
+     23,
+     93.24
     ]
    ],
-   "entree": null,
+   "entree": {
+    "date": "2026-12-31",
+    "cours": 93.24
+   },
    "perf": {},
    "bas": 91.4106,
    "haut": 92.4862,
    "touches": 3,
    "role": "ancienne résistance devenue support",
    "invalidation": 89.5823,
-   "derniere_vue": "2026-12-31",
-   "statut": "Near Zone",
-   "score": 22
+   "derniere_vue": "2027-01-01",
+   "statut": "In Zone",
+   "score": 23
   },
   {
    "id": "6861.T-261229-2",
@@ -6048,7 +6129,7 @@
    "touches": 4,
    "role": "ancien support devenu résistance",
    "invalidation": 15166.48,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 64
   },
@@ -6077,7 +6158,7 @@
     "cours": 290.14
    },
    "perf": {
-    "pire_63j": -0.6,
+    "pire_63j": -1.4,
     "meilleur_63j": 0.2
    },
    "bas": 288.88,
@@ -6111,7 +6192,7 @@
    "touches": 13,
    "role": "ancienne résistance devenue support",
    "invalidation": 267.4388,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Near Zone",
    "score": 85
   },
@@ -6136,7 +6217,7 @@
    "touches": 3,
    "role": "support",
    "invalidation": 136.7072,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "Emerging",
    "score": 37
   },
@@ -6158,15 +6239,68 @@
     "date": "2026-12-30",
     "cours": 81.02
    },
-   "perf": {},
+   "perf": {
+    "pire_63j": -1.8,
+    "meilleur_63j": 0.8
+   },
    "bas": 80.9588,
    "haut": 81.7724,
    "touches": 5,
    "role": "ancien support devenu résistance",
    "invalidation": 79.3396,
-   "derniere_vue": "2026-12-31",
+   "derniere_vue": "2027-01-01",
    "statut": "In Zone",
    "score": 67
+  },
+  {
+   "id": "NOVO-B.CO-270101-2",
+   "ticker": "NOVO-B.CO",
+   "nom": "Novo Nordisk (Ozempic)",
+   "premiere_detection": "2027-01-01",
+   "etat": "active",
+   "historique": [
+    [
+     "2027-01-01",
+     "Near Zone",
+     56,
+     283.2
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 267.45,
+   "haut": 271.3434,
+   "touches": 3,
+   "role": "support",
+   "invalidation": 262.101,
+   "derniere_vue": "2027-01-01",
+   "statut": "Near Zone",
+   "score": 56
+  },
+  {
+   "id": "HD-270101-2",
+   "ticker": "HD",
+   "nom": "Home Depot",
+   "premiere_detection": "2027-01-01",
+   "etat": "active",
+   "historique": [
+    [
+     "2027-01-01",
+     "Emerging",
+     62,
+     319.86
+    ]
+   ],
+   "entree": null,
+   "perf": {},
+   "bas": 279.9511,
+   "haut": 284.4916,
+   "touches": 7,
+   "role": "ancienne résistance devenue support",
+   "invalidation": 274.3521,
+   "derniere_vue": "2027-01-01",
+   "statut": "Emerging",
+   "score": 62
   }
  ]
 }
