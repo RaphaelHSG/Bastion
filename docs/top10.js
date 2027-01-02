@@ -88,7 +88,7 @@ function decisionHTML(x) {
   const head = !p ? `<b>Close</b> · not judged by Page, so it cannot be a Pass`
     : `<b class="amb">${(x.verdict || "").startsWith("passe") ? "Pass" : "Close"}</b> · Page P(A) ${Math.round(p.p_a * 100)}% ${p.p_a >= th / 100 ? "≥" : "<"} ${th}% threshold`;
   return `<div class="why"><span class="amb">Decision</span> ${head}
-    ${nv.length ? `<br>Blocking rule not verified, so it cannot be a Pass: ${esc(nv.join(", "))}` : ""}
+    ${nv.length ? `<br>Not verified, so it cannot be a Pass: ${esc(nv.join(", "))}` : ""}
     ${fails.length ? `<br><b class="dn">Strategy rule not met: ${esc(fails.join(", "))}</b>` : ""}
     ${sig || ear ? `<br>${sig}${ear}. Pass does not mean buy now.` : ""}</div>`;
 }

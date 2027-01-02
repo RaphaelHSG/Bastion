@@ -17,11 +17,11 @@ Acheter une entreprise de grande qualité, que je connais et apprécie, dont le 
 5. **Prévisions qui tiennent** : le consensus de bénéfice par action pour le prochain exercice n'a pas été abaissé de plus de 5 % sur les 90 derniers jours. Si les analystes coupent leurs prévisions, le cours a une raison de baisser.
 
 **Trois critères de solidité et de prix : un seul raté est toléré, deux et le titre est écarté**
-6. **Rentabilité élevée** : ROIC d'environ 15 % ou plus (ROE pour une société financière), cash-flow libre positif, marges stables ou en hausse sur 5 ans.
+6. **Rentabilité élevée** : ROIC hors trésorerie de 15 % ou plus (ROE pour une société financière), cash-flow libre positif, marge opérationnelle au plus 3 points sous sa moyenne récente.
 7. **Dette maîtrisée** : dette nette / EBITDA sous 3x. Pour une société financière, ce ratio ne veut rien dire : regarde son ratio de fonds propres (CET1) par rapport à l'exigence.
-8. **Prix raisonnable** : P/E sur les bénéfices attendus sous sa médiane 5 ans (à défaut, P/E sur les 12 derniers mois).
+8. **Prix raisonnable** : P/E sur les 12 derniers mois sous sa médiane des dernières années (environ 4 ans de données).
 
-- Un critère bloquant qu'on n'a pas pu vérifier empêche le « passe » : le titre reste au mieux « très proche ».
+- Un critère bloquant qu'on n'a pas pu vérifier empêche le « passe » : le titre reste au mieux « très proche ». Même chose si deux des critères 6 à 8 sont ratés ou non vérifiés.
 - Cas admis : une action qui glisse avant ses résultats par simple positionnement du marché, sans mauvaise nouvelle.
 - Pour information seulement, jamais pour écarter : la baisse comparée au secteur et au S&P, et la performance sur 10 ans.
 

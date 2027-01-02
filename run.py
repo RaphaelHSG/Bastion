@@ -62,7 +62,7 @@ def compact(d, pire):
             "support_sous_le_cours": zone, "distance_support_pct": d.get("distance_zone_sous_cours_pct"),
             "resistance_au_dessus": [r.get("bas"), r.get("haut")] if r else None,
             "signal_rebond": d.get("signal"), "statut_zone": d.get("statut"),
-            "prochains_resultats_yahoo": d.get("prochains_resultats")}
+            "prochains_resultats_yahoo": d.get("prochains_resultats"), "criteres_calcules": d.get("criteres_calcules")}
 
 
 def page_classer(listes, compacts):
@@ -105,11 +105,13 @@ def motif_rejet(x):
 
 
 def non_verifies(x):
-    """Critères bloquants sans réponse : le titre ne peut pas être Pass. Vide pour un rapport d'avant la révision."""
+    """Critères sans réponse qui empêchent le Pass : tout bloquant, et les tolérés dès que deux sont ratés ou sans réponse. Vide pour un rapport d'avant la révision."""
     vus = {c.get("critere"): c.get("ok") for c in x.get("criteres") or []}
     if not any(n in vus for n in ("Durable advantage", "Results and guidance", "Estimates holding") + TOLERES):
         return []
-    return [n for n in BLOQUANTS if vus.get(n) is None]
+    flous = [n for n in TOLERES if vus.get(n) is None]
+    rates = [n for n in TOLERES if vus.get(n) is False]
+    return [n for n in BLOQUANTS if vus.get(n) is None] + (flous if len(flous) + len(rates) >= 2 else [])
 
 
 def page_decide(listes):
@@ -191,7 +193,7 @@ def cmd_page_en():
 
 def cmd_top():
     """Scan complet (comme suivi), puis Claude classe le Top 10 du jour et écrit le rapport."""
-    from qdip import analyste
+    from qdip import analyste, fondamentaux
     today = date.today().isoformat()
     dossiers = cmd_suivi()
     prec = load(DATA / "watchlist.json", {})
@@ -212,10 +214,16 @@ def cmd_top():
     ecartes = [{"ticker": d["ticker"], "nom": d["nom"], "raison": f"potentiel jusqu'au plus haut 52 sem. de {potentiel(d):.1f} % seulement (< {POTENTIEL_MIN:.0f} %)"}
                for d in trop_proches]
     scan = load(DOCS / "scan.json", {})
+    for d in candidats:  # critères 6 à 8 : calculés, donc aucune recherche web à dépenser dessus
+        try:
+            d["criteres_calcules"] = fondamentaux.criteres(d["ticker"])
+        except Exception as e:
+            print("fondamentaux", d["ticker"], e)
     payload = {"date": today, "precedents": {k: [x.get("ticker") for x in prec.get(k, [])] for k in ("passe", "tres_proche")},
                "positions": positions, "candidats": [compact(d, pire_que_marche(d)) for d in candidats],
                "ecartes_technique": ecartes, "cours_indisponibles": scan.get("indisponibles", [])}
     rapport, listes, usage = analyste.top(payload)
+    fondamentaux.completer(listes, {d["ticker"]: d.get("criteres_calcules") for d in candidats})
     # Page (27.12, demande de Raphael) : la « dette d'hypothèses » départage les finalistes, sans jamais repêcher
     # un titre écarté par les règles. Méthode en test ; PAGE=0 la coupe.
     if listes and os.environ.get("PAGE", "1") != "0":

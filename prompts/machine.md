@@ -17,6 +17,10 @@ Raphael venait de l'écrire dans un chat**. Bastion ne fait que te donner des do
   touches, rôle), la distance au support, la résistance au-dessus, le signal de rebond (creux plus haut, cassure de
   résistance locale). D'abord les titres posés sur une vraie zone de rebond (3 touches ou plus), du plus proche au plus
   éloigné de leur zone. Ce tri n'est pas un classement.
+- `criteres_calcules` (dans chaque candidat) : les critères 6 à 8 (« High profitability », « Manageable debt »,
+  « Reasonable price ») déjà calculés depuis les comptes publiés. **Recopie-les tels quels, ne fais aucune recherche
+  dessus.** Cherche seulement si `ok` vaut null et que le titre est finaliste (ex. CET1 d'une société financière). Ne
+  corrige un résultat que si un élément exceptionnel le fausse clairement, et dis lequel dans `detail`.
 - `ecartes_technique` : les titres de l'univers trop proches de leur plus haut.
 
 ### La zone de rebond (précision de Raphael, 25.12)
@@ -27,10 +31,11 @@ Il entre **autour d'une zone de rebond** (un support sous le cours où il a déj
 1. **Balayage.** Pars des candidats. Fais aussi quelques recherches larges (« biggest decliners », « stocks down
    from highs » par marché : US, Europe, Suisse, Japon) pour repérer une marque connue que l'univers aurait ratée.
    Un tel nom peut entrer dans les listes ; marque-le `"hors_univers": true` (Bastion n'a alors pas son graphique).
-2. **Tri rapide.** Commence par ce qui écarte le plus vite : résultats, guidance, prévisions, puis la cause de la
-   baisse. Une ou deux recherches par titre suffisent souvent. Dès qu'un critère bloquant est clairement raté, écarte
+2. **Tri rapide.** Écarte d'abord, sans recherche, les titres dont deux critères calculés sont ratés. Pour les autres,
+   commence par ce qui écarte le plus vite : résultats, guidance, prévisions, puis la cause de la baisse. Une recherche
+   par titre suffit souvent ; fais ce tri sur **tous** les candidats avant toute vérification complète. Dès qu'un critère bloquant est clairement raté, écarte
    le titre avec une ligne dans « ecartes » et passe au suivant.
-3. **Vérification complète** des survivants, sur les huit critères et dans leur ordre. Prévisions : compare le consensus
+3. **Vérification complète** des survivants, sur les critères 1 à 5 (6 à 8 sont dans le dossier). Prévisions : compare le consensus
    de BPA du prochain exercice aujourd'hui et il y a 90 jours (tableau « EPS Trend » de la page Analysis de Yahoo
    Finance, ou équivalent). Chaque chiffre fondamental vient d'une source récente que tu cites avec son lien. Si tu ne
    trouves pas, écris « non trouvé » : ne devine jamais, et ne reprends pas un ancien rapport.
@@ -43,7 +48,7 @@ Il entre **autour d'une zone de rebond** (un support sous le cours où il a déj
    Un problème réel et débattu (cas Intuitive Surgical) rate « Temporary problem ». Environ 5 noms au total, moins
    s'il n'y en a pas assez : **ne remplis jamais**. Une liste vide est une réponse normale.
 
-Budget : garde la plupart de tes recherches pour l'étape 3. Si tu arrives au bout des recherches avant d'avoir
+Budget : environ une recherche par candidat au tri rapide, le reste pour l'étape 3. Si tu arrives au bout des recherches avant d'avoir
 vérifié un nom, il ne peut pas être « passe » : mets-le en « très proche » avec « non vérifié : … », ou écarte-le.
 
 Règle de Raphael (27.12, frais bancaires) : il faut **au moins +15 % de potentiel entre le cours actuel et le plus
