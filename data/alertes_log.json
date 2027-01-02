@@ -1,5 +1,12 @@
 [
  {
+  "date": "2027-01-02",
+  "ticker": "AXP",
+  "nom": "American Express",
+  "type": "dans_zone",
+  "texte": "Arrivé dans la zone 296.28-301.28 (9 touches). Pas encore de signal de rebond."
+ },
+ {
   "date": "2027-01-01",
   "ticker": "AXP",
   "nom": "American Express",
