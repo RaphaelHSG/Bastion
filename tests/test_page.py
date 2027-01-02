@@ -94,3 +94,9 @@ class TestBloquants(unittest.TestCase):
         prompt = (run.ROOT / "prompts" / "machine.md").read_text("utf-8")
         for n in run.BLOQUANTS + run.TOLERES:
             self.assertIn(n, prompt)
+
+    def test_deux_toleres_flous_empechent_le_pass(self):
+        import run
+        f = lambda *flous: {"criteres": [{"critere": n, "ok": None if n in flous else True} for n in run.BLOQUANTS + run.TOLERES]}
+        self.assertEqual(run.non_verifies(f("Manageable debt")), [])
+        self.assertEqual(run.non_verifies(f("Manageable debt", "Reasonable price")), ["Manageable debt", "Reasonable price"])
